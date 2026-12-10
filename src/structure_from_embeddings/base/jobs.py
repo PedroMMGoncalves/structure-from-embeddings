@@ -304,7 +304,7 @@ class Job:
         new = _plain(dict(stamps))
         if force:
             if self._finished_units(command):
-                self.log(f"--force: the finished units of `{command}` are cleared")
+                self.log(f"the finished units of `{command}` are cleared: the run starts again")
             self.clear(command)
         elif previous is not None and previous != new:
             if self._finished_units(command):

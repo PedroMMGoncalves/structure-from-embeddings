@@ -1,15 +1,12 @@
 """Run the package commands of a toolbox tool in the package's own Python.
 
-Standard library only, importable by ArcGIS Pro's Python and tested without
-ArcGIS. The runner reads and saves the toolbox settings (the Python, the
-workspace and the threads, in ``toolbox.json``), builds the child's
-environment (ArcGIS's Python and GDAL variables removed, UTF-8 output, every
-numeric library capped at the thread count, 1 by default), starts each
-command as ``<python> -m structure_from_embeddings.cli --run-dir <run>
---progress events --threads <n> <group> <command> ...``, streams its lines to
-the caller and to ``run.log`` in the run folder, passes its ``@@sfe`` events
-on (the progressor), reads the JSON result each command writes
-(``--json-out``) and writes the tool's ``summary.json``.
+Standard library only, importable by ArcGIS Pro's Python and tested without ArcGIS. The runner reads and saves the
+toolbox settings (the Python, the workspace and the threads, in ``toolbox.json``), builds the child's environment
+(ArcGIS's Python and GDAL variables removed, UTF-8 output, every numeric library capped at the thread count, 1 by
+default), starts each command as ``<python> -m structure_from_embeddings.cli --run-dir <run> --progress events
+--threads <n> <group> <command> ...``, streams its lines to the caller and to ``run.log`` in the run folder,
+passes its ``@@sfe`` events on (the progressor), reads the JSON result each command writes (``--json-out``) and
+writes the tool's ``summary.json``.
 
 Secrets (the password of tool 0.2) never reach an argument list, a log or
 a file: the caller gives them per call (``run_calls(secrets=...)``), the
@@ -111,6 +108,7 @@ class Outcome:
     progress: dict[str, object] | None = None  # the last progress event
     peak_memory_gb: float | None = None
     missed: list[str] = field(default_factory=list)  # the by-products that were not made, one warning each
+    shown: list[str] = field(default_factory=list)  # the lines and warnings shown while it ran: not shown again
 
 
 def settings_path(environ: Mapping[str, str] | None = None) -> Path:
@@ -417,22 +415,17 @@ def run_calls(
     ``secrets`` maps the number of a call to the variables only its child
     gets (the module docstring); every entry is dropped when the calls end.
 
-    ``prefix`` starts every command (``command_line(python, [], run_dir=...)``).
-    Every call must carry ``--json-out``: one without it is an internal
-    error of the tool (exit 1, naming the call), and nothing runs. Each
-    command line is echoed, its lines are shown (at most ``MAX_MESSAGES`` in
-    all) and logged to ``run.log``; its ``--json-out`` result is read. Exit 0
-    without that result, or with a listed output that does not exist, is an
-    internal error. A ``cancel.request`` left by an earlier run is removed
-    first. The tool's ``summary.json`` is written at the end, whatever the
-    outcome.
+    ``prefix`` starts every command (``command_line(python, [], run_dir=...)``). Every call must carry
+    ``--json-out``: one without it is an internal error of the tool (exit 1, naming the call), and nothing runs.
+    Each command line is echoed, its lines are shown (at most ``MAX_MESSAGES`` in all) and logged to ``run.log``;
+    its ``--json-out`` result is read. Exit 0 without that result, or with a listed output that does not exist, is
+    an internal error. A ``cancel.request`` left by an earlier run is removed first. The tool's ``summary.json``
+    is written at the end, whatever the outcome.
 
-    ``byproducts`` holds one text for each of the last calls, which make
-    something drawn from the tool's outputs (the sheet of 3.3). When such a
-    call fails or is cancelled, or the run is cancelled before it, the
-    outputs made before it stand: the run keeps their exit (0, Done), and
-    ``"<reason> (exit n): <text>"`` joins ``missed``, shown as a warning and
-    recorded in ``summary.json``. A cancel also skips the by-products after it.
+    ``byproducts`` holds one text for each of the last calls, which make something drawn from the tool's outputs
+    (the sheet of 3.3). When such a call fails or is cancelled, or the run is cancelled before it, the outputs
+    made before it stand: the run keeps their exit (0, Done), and ``"<reason> (exit n): <text>"`` joins
+    ``missed``, shown as a warning and recorded in ``summary.json``. A cancel also skips the by-products after it.
     """
     if len(byproducts) > len(calls):
         raise ValueError(f"{len(byproducts)} by-products for {len(calls)} calls")
@@ -454,11 +447,20 @@ def run_calls(
     shown = [0]
 
     def show(text: str) -> None:
+        if text.lower().startswith(WARNING_PREFIX):  # a command prints its warnings: one warning each
+            return warn(text[len(WARNING_PREFIX):])
         shown[0] += 1
         if shown[0] < MAX_MESSAGES:
             on_message("message", text)
+            outcome.shown.append(text)
         elif shown[0] == MAX_MESSAGES:
             on_message("message", f"... more lines in {log}")
+
+    def warn(text: str) -> None:
+        if text not in warned:  # each command may repeat a note on the same registry
+            warned.append(text)
+            outcome.shown.append(text)
+            on_message("warning", text)
 
     outcome = Outcome(0, header(0), log=str(log))
     warned: list[str] = []
@@ -470,9 +472,7 @@ def run_calls(
             peak = float(record["peak_memory_gb"])
             outcome.peak_memory_gb = max(peak, outcome.peak_memory_gb or 0.0)
         elif record.get("event") == "warning" and record.get("message"):
-            if str(record["message"]) not in warned:  # each command may repeat a note on the same registry
-                warned.append(str(record["message"]))
-                on_message("warning", warned[-1])
+            warn(str(record["message"]))
         if on_event is not None:
             on_event(record)
 
@@ -587,9 +587,9 @@ def final_messages(outcome: Outcome, tool: str | None = None) -> list[tuple[str,
         out += [("error", line) for line in [*outcome.tail, *in_pro_words(outcome.tail, tool)]]
     else:
         out.append(("message", outcome.header))
-    collected = _collect(outcome)
-    out += [("message", line) for line in collected["summary"]]
-    out += [("warning", text) for text in collected["warnings"]]  # the by-products not made come first
+    collected = _collect(outcome)  # without what the run showed already: Pro listed it twice (Pro check)
+    out += [("message", line) for line in collected["summary"] if line not in outcome.shown]
+    out += [("warning", text) for text in collected["warnings"] if text not in outcome.shown]  # missed first
     if collected["limits"]:  # one heading and numbered lines, as on the map sheet
         out.append(("message", f"Limits of this {'model' if tool in MODEL_TOOLS else 'map'}:"))
         out += [("message", f"{number}. {line}") for number, line in enumerate(collected["limits"], 1)]

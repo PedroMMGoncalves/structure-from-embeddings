@@ -67,14 +67,19 @@ def structure_limits(test: Mapping[str, Any] | None) -> list[str]:
     return [LIMIT_TEXTS["L1"], evidence_line(test)]
 
 
+def _years(count: int) -> str:
+    """``1 year`` or ``<n> years``: 3.6 said "1 years is outside that range" (Pro check)."""
+    return f"{count} year" if count == 1 else f"{count} years"
+
+
 def update_line(*, survey: int, year: int, pairs: int, intervals: Sequence[int], extrapolation: bool) -> str:
     """The limit of an updated LiDAR map: the years it bridges, the pairs it learnt from, and their intervals."""
     spans = sorted(set(intervals))
     if not spans:
         apart = " (their intervals are not recorded)"
     else:
-        apart = f" ({spans[0]} years apart)" if len(spans) == 1 else f" ({spans[0]}-{spans[-1]} years apart)"
-    beyond = f"; {year - survey} years is outside that range: an extrapolation" if extrapolation else ""
+        apart = f" ({_years(spans[0])} apart)" if len(spans) == 1 else f" ({spans[0]}-{spans[-1]} years apart)"
+    beyond = f"; {_years(year - survey)} is outside that range: an extrapolation" if extrapolation else ""
     return UPDATE_LIMIT.format(survey=survey, year=year, pairs=pairs, apart=apart, beyond=beyond)
 
 
