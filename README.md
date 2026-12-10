@@ -156,8 +156,8 @@ the package, not a model that ships with it.
 
 | Retained model, forest cells of landscapes not used in training | Group 4 found | Group 4 precision | Agreement | Height RMSE (m) |
 | --- | --- | --- | --- | --- |
-| Confirmation: 100 held-out landscapes, 2 seeds | 0.630 (0.560–0.682) | 0.484 (0.440–0.528) | 0.908 (0.899–0.917) | 2.13 (1.98–2.28) |
-| Panel: 25 landscapes, 5 folds, seed 0 | 0.616 (0.492–0.692) | 0.497 (0.386–0.566) | 0.924 (0.909–0.939) | 2.26 (1.96–2.56) |
+| Confirmation: 100 landscapes not used in training or in any modelling choice, mean of 2 training runs | 0.630 (0.560–0.682) | 0.484 (0.440–0.528) | 0.908 (0.899–0.917) | 2.13 (1.98–2.28) |
+| Panel: 25 landscapes in 5 groups, each predicted by a model trained without it, 1 training run | 0.616 (0.492–0.692) | 0.497 (0.386–0.566) | 0.924 (0.909–0.939) | 2.26 (1.96–2.56) |
 | Panel, Sentinel-2 analogue (Sentinel-2 summary, ETH 2020 height, context) | 0.218 (0.144–0.281) | 0.260 (0.179–0.393) | 0.871 (0.848–0.894) | 3.43 (3.10–3.76) |
 
 Group 4 is the highest structural hazard group (closed, low stands): "found" is the share of its

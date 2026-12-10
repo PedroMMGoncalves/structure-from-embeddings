@@ -794,6 +794,9 @@ each, and [docs/CLI.md](docs/CLI.md) every command, option and default.
   section points to the issues and CONTRIBUTING.md. The messages of the
   commands removed in 0.3.0 and `docs/CLI.md` no longer name a tag of the
   development history, which is not public.
+- The CI and release workflows use `actions/checkout@v7` and
+  `actions/setup-python@v7`, which run on Node.js 24; GitHub deprecates the
+  Node.js 20 of the versions before.
 - TESSERA is read from a pinned store, variant `v1.1-dclimate`
   (`data.embeddings.TESSERA_STORE`), not from the default of the installed
   geotessera, and a model folder records the store and the variant (#4).
