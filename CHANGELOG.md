@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 (unreleased)
+## 0.3.0 (2026-12-10)
 
 The licence changes from Apache-2.0 to the GNU General Public License,
 version 3 or later (GPL-3.0-or-later); earlier releases keep the licence
