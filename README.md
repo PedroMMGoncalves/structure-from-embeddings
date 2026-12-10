@@ -9,6 +9,7 @@
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Checked with mypy](https://www.mypy-lang.org/static/mypy_badge.svg)](https://mypy-lang.org/)
 [![Status: alpha](https://img.shields.io/badge/status-alpha-orange)](CHANGELOG.md)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25070547.svg)](https://doi.org/10.5281/zenodo.25070547)
 
 **Canopy structure and structural fire hazard maps of any study area and year, from frozen satellite
 embeddings and a model calibrated on airborne LiDAR.**
@@ -211,8 +212,9 @@ form of an issue are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Citation
 
-If you use the package, cite it with the metadata in [CITATION.cff](CITATION.cff) (on GitHub: "Cite
-this repository"), and cite the data sources a map lists on its sheet ([docs/CREDITS.md](docs/CREDITS.md)).
+If you use the package, cite release 0.3.0, archived on Zenodo as
+[doi:10.5281/zenodo.25070547](https://doi.org/10.5281/zenodo.25070547), with the metadata in [CITATION.cff](CITATION.cff) (on GitHub:
+"Cite this repository"), and cite the data sources a map lists on its sheet ([docs/CREDITS.md](docs/CREDITS.md)).
 
 ## Licence and attribution
 
