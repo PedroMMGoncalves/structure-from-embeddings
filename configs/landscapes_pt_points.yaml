@@ -1,0 +1,36 @@
+# The 25 Portuguese landscapes again, with terrain and surface gridded from the DGT
+# point clouds as for the Spanish surveys, instead of the published DGT models.
+# For testing whether Portuguese and Spanish targets differ by definition.
+# `laz_dir` is a placeholder relative path: set it to the folder that holds the point clouds on the
+# machine that builds these landscapes (docs/LOCAL_LIDAR.md).
+defaults: &pts
+  source: local
+  crs: "EPSG:3763"
+  test_only: true
+
+landscapes:
+  arga_pts: {<<: *pts, label: "Serra de Arga (point terrain)", year: 2025, bbox: [-8.735, 41.775, -8.685, 41.820], laz_dir: "local_lidar/dgt_pt/arga"}
+  geres_pts: {<<: *pts, label: "Serra do Gerês (point terrain)", year: 2025, bbox: [-8.200, 41.700, -8.150, 41.745], laz_dir: "local_lidar/dgt_pt/geres"}
+  alvao_pts: {<<: *pts, label: "Serra do Alvão (point terrain)", year: 2024, bbox: [-7.850, 41.330, -7.800, 41.375], laz_dir: "local_lidar/dgt_pt/alvao"}
+  montesinho_pts: {<<: *pts, label: "Montesinho (point terrain)", year: 2024, bbox: [-6.800, 41.900, -6.750, 41.945], laz_dir: "local_lidar/dgt_pt/montesinho"}
+  estrela_pts: {<<: *pts, label: "Serra da Estrela (point terrain)", year: 2024, bbox: [-7.560, 40.380, -7.510, 40.425], laz_dir: "local_lidar/dgt_pt/estrela"}
+  lousa_pts: {<<: *pts, label: "Serra da Lousã (point terrain)", year: 2024, bbox: [-8.245, 40.065, -8.195, 40.110], laz_dir: "local_lidar/dgt_pt/lousa"}
+  serta_pts: {<<: *pts, label: "Sertã (point terrain)", year: 2024, bbox: [-8.120, 39.780, -8.070, 39.825], laz_dir: "local_lidar/dgt_pt/serta"}
+  leiria_pts: {<<: *pts, label: "Pinhal de Leiria (point terrain)", year: 2024, bbox: [-8.980, 39.800, -8.930, 39.845], laz_dir: "local_lidar/dgt_pt/leiria"}
+  saomamede_pts: {<<: *pts, label: "Serra de São Mamede (point terrain)", year: 2024, bbox: [-7.380, 39.300, -7.330, 39.345], laz_dir: "local_lidar/dgt_pt/saomamede"}
+  montemor_pts: {<<: *pts, label: "Montemor-o-Novo (point terrain)", year: 2024, bbox: [-8.150, 38.600, -8.100, 38.645], laz_dir: "local_lidar/dgt_pt/montemor"}
+  grandola_pts: {<<: *pts, label: "Serra de Grândola (point terrain)", year: 2024, bbox: [-8.660, 38.130, -8.610, 38.175], laz_dir: "local_lidar/dgt_pt/grandola"}
+  odemira_pts: {<<: *pts, label: "Odemira (point terrain)", year: 2024, bbox: [-8.600, 37.600, -8.550, 37.645], laz_dir: "local_lidar/dgt_pt/odemira"}
+  monchique_pts: {<<: *pts, label: "Serra de Monchique (point terrain)", year: 2024, bbox: [-8.620, 37.300, -8.570, 37.345], laz_dir: "local_lidar/dgt_pt/monchique"}
+  caldeirao_pts: {<<: *pts, label: "Serra do Caldeirão (point terrain)", year: 2024, bbox: [-7.950, 37.280, -7.900, 37.325], laz_dir: "local_lidar/dgt_pt/caldeirao"}
+  pedrogao_pts: {<<: *pts, label: "Pedrógão Grande (point terrain)", year: 2024, bbox: [-8.220, 39.900, -8.170, 39.945], laz_dir: "local_lidar/dgt_pt/pedrogao"}
+  macao_pts: {<<: *pts, label: "Mação (point terrain)", year: 2024, bbox: [-8.020, 39.580, -7.970, 39.625], laz_dir: "local_lidar/dgt_pt/macao"}
+  quiaios_pts: {<<: *pts, label: "Dunas de Quiaios (point terrain)", year: 2024, bbox: [-8.870, 40.220, -8.820, 40.265], laz_dir: "local_lidar/dgt_pt/quiaios"}
+  barroso_pts: {<<: *pts, label: "Barroso (point terrain)", year: 2024, bbox: [-7.850, 41.750, -7.800, 41.795], laz_dir: "local_lidar/dgt_pt/barroso"}
+  caramulo_pts: {<<: *pts, label: "Serra do Caramulo (point terrain)", year: 2024, bbox: [-8.200, 40.550, -8.150, 40.595], laz_dir: "local_lidar/dgt_pt/caramulo"}
+  malcata_pts: {<<: *pts, label: "Serra da Malcata (point terrain)", year: 2024, bbox: [-7.100, 40.250, -7.050, 40.295], laz_dir: "local_lidar/dgt_pt/malcata"}
+  aire_pts: {<<: *pts, label: "Serra de Aire (point terrain)", year: 2024, bbox: [-8.750, 39.500, -8.700, 39.545], laz_dir: "local_lidar/dgt_pt/aire"}
+  sintra_pts: {<<: *pts, label: "Serra de Sintra (point terrain)", year: 2024, bbox: [-9.450, 38.770, -9.400, 38.815], laz_dir: "local_lidar/dgt_pt/sintra"}
+  arrabida_pts: {<<: *pts, label: "Serra da Arrábida (point terrain)", year: 2024, bbox: [-9.000, 38.480, -8.950, 38.525], laz_dir: "local_lidar/dgt_pt/arrabida"}
+  comporta_pts: {<<: *pts, label: "Comporta (point terrain)", year: 2024, bbox: [-8.750, 38.300, -8.700, 38.345], laz_dir: "local_lidar/dgt_pt/comporta"}
+  mertola_pts: {<<: *pts, label: "Mértola (point terrain)", year: 2024, bbox: [-7.700, 37.650, -7.650, 37.695], laz_dir: "local_lidar/dgt_pt/mertola"}

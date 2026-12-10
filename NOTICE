@@ -1,0 +1,43 @@
+structure-from-embeddings
+Copyright 2026 LNEG - Laboratorio Nacional de Energia e Geologia
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. It is distributed without any warranty. See the file LICENSE.
+
+This product includes software adapted from Soil@Int
+(https://github.com/PedroMMGoncalves/soil-int), Copyright 2026 LNEG /
+Pedro Goncalves, licensed under the Apache License, Version 2.0, and
+included here under the terms of the GNU General Public License, version 3
+or later, with which that licence is compatible.
+
+Adapted modules:
+- src/structure_from_embeddings/catalog/alphaearth.py (from soilint/core/catalogs/alphaearth.py)
+- src/structure_from_embeddings/validation.py (design from soilint/core/soc/validation.py)
+
+The DGT CDD downloader in src/structure_from_embeddings/catalog/dgt.py and
+src/structure_from_embeddings/catalog/dgt_client.py is ported from
+lidar-terrain-arcgis-tools, Tool 01 Download DGT Data
+(https://github.com/PedroMMGoncalves/lidar-terrain-arcgis-tools),
+Copyright 2026 Pedro Goncalves, GPL-3.0-or-later,
+DOI 10.5281/zenodo.20694266.
+
+The port is distributed under the same licence as that toolbox,
+GPL-3.0-or-later. It does not include a credential file. At runtime it
+reads credentials from the layered settings: environment variables first, then
+the project-local config/local/credentials.toml, then the user profile
+credentials.toml. See docs/CONFIGURATION.md.
+
+Portions of src/structure_from_embeddings/base/manifest.py (the redaction and serialisation of
+manifest arguments) are adapted from mpm-toolbox (https://github.com/PedroMMGoncalves/mpm-toolbox),
+Copyright 2026 LNEG / Pedro Goncalves, licensed under the Apache License 2.0.
+
+This package ships no point clouds, rasters or embeddings. The data it reads
+and their licences are listed in docs/CREDITS.md: AlphaEarth Foundations
+Satellite Embedding
+(Google and Google DeepMind, CC BY 4.0); the LiDAR surveys of DGT, IGN/CNIG
+(PNOA), ICGC, geoEuskadi and Gobierno de Navarra (CC BY 4.0); COS (DGT, CC BY
+4.0); ESA WorldCover and the ETH global canopy height (CC BY 4.0); burnt areas
+of ICNF (open data terms of the provider); Copernicus Sentinel data; the TESSERA
+embeddings (University of Cambridge, CC0).

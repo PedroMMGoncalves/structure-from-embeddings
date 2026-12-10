@@ -1,0 +1,250 @@
+# The variants of the hazard-head battery (`sfe evaluate hazard-heads`).
+#
+# Converted from the scratch battery of 2026-11/12 (phase 1, phase 2 and the confirmation) without change of
+# any value: the files they wrote (hat_<name>.parquet, confirm_<name>.parquet) are reproduced by fitting the
+# same name. Keys of a variant:
+#   kind     trees (when absent), mlp (the network, needs torch), fine (trees on 10 m cells), derived (written
+#            by another variant, only read by the report), reference (the reference trees on panel + reserve)
+#   fits     trees: what is fitted, in order: cover and height (regressions), low (closed and low, yes or no),
+#            four (the four structures)
+#   x        predictor blocks: emb, ctx (3 x 3 neighbourhood mean of the embeddings), traj (yearly trend, spread
+#            and change of every year 2017-2025; superseded, see below), trajpast (the same of the years up to
+#            and including the survey year only: the trajectory of the retained head), ae or te (AlphaEarth or TESSERA
+#            columns of emb only), s2 (Sentinel-2 summary), chm (ETH 2020 canopy height), s2ctx (the Sentinel-2
+#            mean of the 8 neighbours), type (forest type, one-hot), fire (fire history), terrain   [default: emb]
+#   base     b_ (panel + 150 reserve landscapes), c_ (panel + every reserve landscape), bn_ (b_ + the Navarra
+#            landscapes of the transfer base; diagnostic: never with a transfer to Navarra), bt_ (b_ + the
+#            targeted landscapes of #104) or ct_ (c_ + the targeted landscapes: the base of the retained head)
+#            [default: b_]
+#   weight   balanced, boundary or none; absent: closed and low cells x8
+#   model    trees: settings of HistGradientBoosting (default max_iter 200, learning_rate 0.1)
+#   rows     trees: closed (train on the closed cells only)
+#   quantile trees: the height as this quantile;  log: trees: height fitted as log(1 + h)
+#   seed     network: added as 1000 x seed to the torch seed of each fold                  [default: 0]
+#   half     network: the standardised predictors kept as 16-bit floats (wide bases)
+#   pinball  network: the height loss as this quantile;  bce: weight of the closed-and-low loss [default 0.2]
+#   epochs   network [default 30];  reserve: the first N reserve landscapes of the fixed order only
+#   holdout  confirmation (network or temporal head): one model, scored on the last N random reserve landscapes of
+#            the fixed order; the targeted landscapes are never held out, so every base holds out the same 100
+#   transfer one model on every cell of the base, scored on every cell of the base given (t_: the transfer regions);
+#            refused when the training holds a landscape of that base, unless the run is marked diagnostic: true
+#   needs    files of the work folder that must exist before the worker takes the variant
+#   gb       memory (GiB) the fit takes; every fit waits for gb + 4 GiB free           [default: 14]
+#   d, heads, layers, ff, buffer_rows, chunk   the temporal head (kind temporal, #103)
+#
+# The trajectory: traj took every year 2017-2025, so a 2024 flight saw 2025, a year a map of 2024 cannot have
+# (#103). The variants with traj are kept to reproduce the earlier rows and are superseded: every row of a table
+# that holds one says "superseded" in its label. The retained head
+# uses trajpast (mlp_context_trajpast_full on the panel, c_context_trajpast for the confirmation,
+# x_context_trajpast for the transfer).
+# The retained model (#103, #104): the temporal head (years up to the survey) with the context, trained on ct_
+# (panel, random reserve and the 180 targeted landscapes): temporal_final_full on the panel, ct_temporal and
+# ct_temporal_s1 for the confirmation. The transfer is reported with the network on the embeddings only.
+# The order of `variants` is the order in which the worker takes them and the order of the report.
+
+registries:
+  panel: configs/landscapes.yaml
+  reserve: [configs/landscapes_pool.yaml, configs/landscapes_pool_pt2.yaml]
+
+# reserve landscapes whose point targets were built after the fixed order of the reserve was drawn (pool of
+# 2026-12-01 19:41, 485 landscapes; these 15 finished between 19:49 and 02:26). None lies within 500 m of the panel.
+# They are training cells of the full bases (c_, ct_) only: never in the fixed order, so b_ (its first 150) and the
+# 100 held-out confirmation landscapes (its last 100) are those of the results reported before they were added.
+reserve_late: [p113, p114, p115, p116, p117, p159, p160, p161, p162, p163, p164, s125, s136, s175, s176]
+
+# the transfer base t_: registry -> region (never trained on by a run whose transfer is reported)
+transfer_regions:
+  configs/landscapes_spain.yaml: Spain (Castilla y Leon)
+  configs/landscapes_pool_navarra.yaml: Navarra
+  configs/landscapes_canarias.yaml: Canary Islands
+
+# the reference row: trees on the embeddings of the panel and the first 150 reserve landscapes
+# (writes reserve_hat_150.parquet and results_reserve_150.json)
+reference:
+  reference: {kind: reference, reserve: 150}
+
+variants:
+  # phase 1
+  mlp: {kind: mlp}
+  logheight: {fits: [height], log: true}
+  closedonly: {fits: [height], rows: closed}
+  q30: {fits: [height], quantile: 0.3}
+  clf_low: {fits: [low]}
+  trees1000: {fits: [height, cover], model: {max_iter: 1000}}
+  leaves127: {fits: [height, cover], model: {max_iter: 600, learning_rate: 0.05, max_leaf_nodes: 127}}
+  terrain: {fits: [height, cover], x: [emb, terrain]}
+  balanced: {fits: [height, cover], weight: balanced}
+  boundary: {fits: [height, cover], weight: boundary}
+  q40: {fits: [height], quantile: 0.4}
+  context: {fits: [height, cover], x: [emb, type, ctx, fire, terrain]}
+  clf4: {fits: [four]}
+  context_q30: {fits: [height], x: [emb, type, ctx, fire, terrain], quantile: 0.3}
+  # phase 2
+  traj: {fits: [height, cover], x: [emb, traj], needs: [b_traj.npy], gb: 34}
+  fine10: {kind: fine, needs: [f_meta.parquet, f_emb.npy], gb: 24}
+  fine10_top: {kind: derived}  # written by fine10: height of a 40 m cell = mean of its 4 tallest 10 m cells
+  mlp_context_traj_full_s1: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain, traj], half: true, needs: [c_traj.npy], gb: 26, seed: 1}
+  mlp_context_traj_full_q40: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain, traj], half: true, needs: [c_traj.npy], gb: 26, pinball: 0.4}
+  mlp_context_traj_full_s2: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain, traj], half: true, needs: [c_traj.npy], gb: 26, seed: 2}
+  mlp_context_traj_full_s3: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain, traj], half: true, needs: [c_traj.npy], gb: 26, seed: 3}
+  mlp_context_traj_full_s4: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain, traj], half: true, needs: [c_traj.npy], gb: 26, seed: 4}
+  mlp_context_traj_full: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain, traj], half: true, needs: [c_traj.npy], gb: 26}
+  mlp_context_full_s3: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain], seed: 3, gb: 26}
+  mlp_context_full_s4: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain], seed: 4, gb: 26}
+  mlp_context_s1: {kind: mlp, x: [emb, type, ctx, fire, terrain], seed: 1, gb: 9}
+  mlp_context_s2: {kind: mlp, x: [emb, type, ctx, fire, terrain], seed: 2, gb: 9}
+  mlp_context_s3: {kind: mlp, x: [emb, type, ctx, fire, terrain], seed: 3, gb: 9}
+  mlp_context_s4: {kind: mlp, x: [emb, type, ctx, fire, terrain], seed: 4, gb: 9}
+  mlp_s1: {kind: mlp, seed: 1, gb: 6}
+  mlp_s2: {kind: mlp, seed: 2, gb: 6}
+  mlp_context: {kind: mlp, x: [emb, type, ctx, fire, terrain], gb: 14}
+  mlp_traj: {kind: mlp, x: [emb, traj], gb: 16}
+  mlp_context_traj: {kind: mlp, x: [emb, type, ctx, fire, terrain, traj], gb: 22}
+  mlp_full: {kind: mlp, base: c_, gb: 16}
+  mlp_context_full: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain], gb: 30}
+  mlp_60epochs: {kind: mlp, epochs: 60, gb: 10}
+  mlp_context_r75: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain], reserve: 75, gb: 10}
+  mlp_context_r300: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain], reserve: 300, gb: 20}
+  mlp_context_full_s1: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain], seed: 1, gb: 26}
+  mlp_context_full_s2: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain], seed: 2, gb: 26}
+  mlp_context_q40: {kind: mlp, x: [emb, type, ctx, fire, terrain], pinball: 0.4, gb: 9}
+  mlp_context_q35: {kind: mlp, x: [emb, type, ctx, fire, terrain], pinball: 0.35, gb: 9}
+  mlp_context_low1: {kind: mlp, x: [emb, type, ctx, fire, terrain], bce: 1.0, gb: 9}
+  mlp_context_boundary: {kind: mlp, x: [emb, type, ctx, fire, terrain], weight: boundary, gb: 9}
+  mlp_context_low1_boundary: {kind: mlp, x: [emb, type, ctx, fire, terrain], bce: 1.0, weight: boundary, gb: 9}
+  # 2026-12-04: Sentinel-2 and the ETH 2020 height as predictors (prepare --steps baselines, baselines-full), one
+  # embedding product alone, and the Navarra pilot of #106 (base bn_, diagnostic). The scratch name of
+  # mlp_sentinel2 was mlp_s2, which replaced the network of seed 2 above (same name) in the scratch file.
+  mlp_sentinel2: {kind: mlp, x: [s2], needs: [b_baselines.npy], gb: 12}
+  mlp_s2_chm: {kind: mlp, x: [s2, chm], needs: [b_baselines.npy], gb: 12}
+  mlp_s2_chm_tab: {kind: mlp, x: [s2, chm, type, fire, terrain], needs: [b_baselines.npy], gb: 12}
+  mlp_emb_chm: {kind: mlp, x: [emb, chm], needs: [b_baselines.npy], gb: 12}
+  mlp_emb_tab: {kind: mlp, x: [emb, type, fire, terrain], needs: [b_baselines.npy], gb: 12}
+  mlp_ae: {kind: mlp, x: [ae]}
+  mlp_te: {kind: mlp, x: [te]}
+  mlp_context_nav: {kind: mlp, base: bn_, x: [emb, type, ctx, fire, terrain], gb: 14}
+  mlp_context_nav_s1: {kind: mlp, base: bn_, x: [emb, type, ctx, fire, terrain], seed: 1, gb: 14}
+  mlp_context_nav_s2: {kind: mlp, base: bn_, x: [emb, type, ctx, fire, terrain], seed: 2, gb: 14}
+  mlp_s2_context_full: {kind: mlp, base: c_, x: [s2, s2ctx, chm, type, fire, terrain], needs: [c_baselines.npy], gb: 16}
+  # 2026-12-05: #104 (150 + the targeted landscapes, base bt_, against 287 random reserve landscapes of c_), the
+  # trajectory up to the survey year (trajpast; traj with two more seeds to compare) and its retained head
+  mlp_context_bt: {kind: mlp, base: bt_, x: [emb, type, ctx, fire, terrain], gb: 18}
+  mlp_context_r287: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain], reserve: 287, gb: 26}
+  mlp_context_bt_s1: {kind: mlp, base: bt_, x: [emb, type, ctx, fire, terrain], seed: 1, gb: 18}
+  mlp_context_r287_s1: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain], reserve: 287, seed: 1, gb: 26}
+  mlp_context_bt_s2: {kind: mlp, base: bt_, x: [emb, type, ctx, fire, terrain], seed: 2, gb: 18}
+  mlp_context_r287_s2: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain], reserve: 287, seed: 2, gb: 26}
+  mlp_context_trajpast: {kind: mlp, x: [emb, type, ctx, fire, terrain, trajpast], gb: 22}
+  mlp_context_traj_s1: {kind: mlp, x: [emb, type, ctx, fire, terrain, traj], seed: 1, gb: 22}
+  mlp_context_trajpast_s1: {kind: mlp, x: [emb, type, ctx, fire, terrain, trajpast], seed: 1, gb: 22}
+  mlp_context_traj_s2: {kind: mlp, x: [emb, type, ctx, fire, terrain, traj], seed: 2, gb: 22}
+  mlp_context_trajpast_s2: {kind: mlp, x: [emb, type, ctx, fire, terrain, trajpast], seed: 2, gb: 22}
+  mlp_context_trajpast_full: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain, trajpast], half: true, gb: 26}
+  # the temporal head of #103: a transformer over the yearly vectors up to the survey (prepare --steps seq)
+  temporal_context: {kind: temporal, base: b_, x: [emb, type, ctx, fire, terrain], needs: [b_seq.npy, b_seqmask.npy, b_seqflight.npy], d: 128, heads: 4, layers: 2, ff: 256, buffer_rows: 300000, gb: 10, seed: 0}
+  temporal_context_s1: {kind: temporal, base: b_, x: [emb, type, ctx, fire, terrain], needs: [b_seq.npy, b_seqmask.npy, b_seqflight.npy], d: 128, heads: 4, layers: 2, ff: 256, buffer_rows: 300000, gb: 10, seed: 1}
+  temporal_context_s2: {kind: temporal, base: b_, x: [emb, type, ctx, fire, terrain], needs: [b_seq.npy, b_seqmask.npy, b_seqflight.npy], d: 128, heads: 4, layers: 2, ff: 256, buffer_rows: 300000, gb: 10, seed: 2}
+  # the retained model: the temporal head on ct_ (prepare --steps seq-full,targeted-seq,ct)
+  temporal_final_full: {kind: temporal, base: ct_, x: [emb, type, ctx, fire, terrain], needs: [ct_seq.npy], d: 128, heads: 4, layers: 2, ff: 256, buffer_rows: 300000, gb: 12, seed: 0}
+
+# confirmation runs: one model each, scored on the 100 reserve landscapes last in the fixed order, kept out of
+# every training and every choice; fitted by `confirm` (never by the worker, never in the report)
+confirm:
+  c_emb: {kind: mlp, base: c_, holdout: 100}
+  c_context: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain], holdout: 100}
+  c_context_traj: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain, traj], half: true, holdout: 100}
+  c_context_traj_s1: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain, traj], half: true, holdout: 100, seed: 1}
+  c_context_traj_q40: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain, traj], half: true, holdout: 100, pinball: 0.4}
+  c_context_trajpast: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain, trajpast], half: true, holdout: 100, gb: 26}
+  c_context_trajpast_s1: {kind: mlp, base: c_, x: [emb, type, ctx, fire, terrain, trajpast], half: true, holdout: 100, gb: 26, seed: 1}
+  # the temporal head (#103) on c_, and on ct_ (c_ + the targeted landscapes of #104: the retained model)
+  c_temporal: {kind: temporal, base: c_, x: [emb, type, ctx, fire, terrain], needs: [c_seq.npy, c_seqmask.npy, c_seqflight.npy], d: 128, heads: 4, layers: 2, ff: 256, buffer_rows: 300000, gb: 12, holdout: 100, seed: 0}
+  c_temporal_s1: {kind: temporal, base: c_, x: [emb, type, ctx, fire, terrain], needs: [c_seq.npy, c_seqmask.npy, c_seqflight.npy], d: 128, heads: 4, layers: 2, ff: 256, buffer_rows: 300000, gb: 12, holdout: 100, seed: 1}
+  ct_temporal: {kind: temporal, base: ct_, x: [emb, type, ctx, fire, terrain], needs: [ct_seq.npy], d: 128, heads: 4, layers: 2, ff: 256, buffer_rows: 300000, gb: 12, holdout: 100, seed: 0}
+  ct_temporal_s1: {kind: temporal, base: ct_, x: [emb, type, ctx, fire, terrain], needs: [ct_seq.npy], d: 128, heads: 4, layers: 2, ff: 256, buffer_rows: 300000, gb: 12, holdout: 100, seed: 1}
+
+# transfer runs: one model on every cell of the base (Portugal only), scored on every cell of the transfer base t_
+# (prepare --steps transfer); fitted by `transfer`, which writes transfer.csv (structure measures by region)
+transfer:
+  x_emb: {kind: mlp, base: c_, transfer: t_, gb: 18}
+  x_context: {kind: mlp, base: c_, x: [emb, ctx], transfer: t_, gb: 22}
+  x_context_traj: {kind: mlp, base: c_, x: [emb, ctx, traj], half: true, transfer: t_, gb: 26}
+  x_context_trajpast: {kind: mlp, base: c_, x: [emb, ctx, trajpast], half: true, transfer: t_, gb: 26}
+
+# the rows of confirm.csv: label -> the confirmation runs whose cover and height are averaged
+confirm_table:
+  embeddings: [c_emb]
+  context: [c_context]
+  "context + trajectory (all years, superseded)": [c_context_traj]
+  "context + trajectory (all years, superseded), seed 1": [c_context_traj_s1]
+  "context + trajectory (all years, superseded), mean of 2 seeds": [c_context_traj, c_context_traj_s1]
+  "context + trajectory (all years, superseded), quantile 0.40": [c_context_traj_q40]
+  context + trajectory up to survey: [c_context_trajpast]
+  context + trajectory up to survey, seed 1: [c_context_trajpast_s1]
+  context + trajectory up to survey, mean of 2 seeds: [c_context_trajpast, c_context_trajpast_s1]
+  context + temporal head, mean of 2 seeds: [c_temporal, c_temporal_s1]
+  context + temporal head + targeted (retained), mean of 2 seeds: [ct_temporal, ct_temporal_s1]
+
+# landscape-block bootstrap (intervals_panel.csv, intervals_confirm.csv): label -> the runs averaged; each
+# difference is paired with the row `against`
+intervals:
+  panel:
+    against: reference (trees, 150 reserve)
+    rows:
+      reference (trees, 150 reserve): [reference]
+      network, embeddings (150 reserve): [mlp]
+      # the 485-reserve rows with context are seed 0, refitted with the corrected fire columns. The mean of 5 seeds
+      # and the quantile 0.40 of 2026-12-03/04 used the earlier fire columns, were not refitted and are in no
+      # table of this file (#105)
+      network + context (485), seed 0: [mlp_context_full]
+      network + context + trajectory all years (485), seed 0, superseded: [mlp_context_traj_full]
+      network + context + trajectory up to the survey (485), seed 0: [mlp_context_trajpast_full]
+      "S2 analogue: S2 + S2 nbhd + ETH + tabular (485)": [mlp_s2_context_full]
+      "retained: context + temporal head (485 + 180 targeted), seed 0": [temporal_final_full]
+    pairs:
+      - ["retained: context + temporal head (485 + 180 targeted), seed 0", "S2 analogue: S2 + S2 nbhd + ETH + tabular (485)"]
+      - ["retained: context + temporal head (485 + 180 targeted), seed 0", "network + context + trajectory up to the survey (485), seed 0"]
+      - ["network + context + trajectory up to the survey (485), seed 0", "S2 analogue: S2 + S2 nbhd + ETH + tabular (485)"]
+  confirm:
+    against: embeddings
+    rows:
+      embeddings: [c_emb]
+      context: [c_context]
+      "context + trajectory (all years, superseded)": [c_context_traj]
+      "context + trajectory (all years, superseded), mean of 2 seeds": [c_context_traj, c_context_traj_s1]
+      "context + trajectory (all years, superseded), quantile 0.40": [c_context_traj_q40]
+      context + trajectory up to survey, mean of 2 seeds: [c_context_trajpast, c_context_trajpast_s1]
+      context + temporal head, mean of 2 seeds: [c_temporal, c_temporal_s1]
+      context + temporal head + targeted (retained), mean of 2 seeds: [ct_temporal, ct_temporal_s1]
+    pairs:
+      - ["context + temporal head, mean of 2 seeds", "context + trajectory up to survey, mean of 2 seeds"]
+      - ["context + temporal head + targeted (retained), mean of 2 seeds", "context + temporal head, mean of 2 seeds"]
+      - ["context + temporal head + targeted (retained), mean of 2 seeds", "context + trajectory up to survey, mean of 2 seeds"]
+
+# compare.csv (`compare`): the panel measures of the mean prediction of each row's runs (seed means), and the paired
+# landscape-block intervals of the first row of each pair minus the second (the scoring of 2026-12-05)
+compare:
+  rows:
+    "#60 AlphaEarth only (150)": [mlp_ae]
+    "#60 TESSERA only (150)": [mlp_te]
+    "#60 both, 3 seeds (150)": [mlp, mlp_s1, mlp_s2]
+    context, 3 seeds (150): [mlp_context, mlp_context_s1, mlp_context_s2]
+    "#106 context + Navarra, 3 seeds (150 + 50 Navarra)": [mlp_context_nav, mlp_context_nav_s1, mlp_context_nav_s2]
+    "#103 context + trajectory all years, 3 seeds (150), superseded": [mlp_context_traj, mlp_context_traj_s1, mlp_context_traj_s2]
+    "#103 context + trajectory up to survey, 3 seeds (150)": [mlp_context_trajpast, mlp_context_trajpast_s1, mlp_context_trajpast_s2]
+    "#104 context + 137 targeted, seed 0 (150 + 137)": [mlp_context_bt]
+    "#104 context, 287 random, seed 0": [mlp_context_r287]
+    context, 485 (seed 0): [mlp_context_full]
+    "context + trajectory all years, 485 (seed 0), superseded": [mlp_context_traj_full]
+    context + trajectory up to survey, 485 (seed 0): [mlp_context_trajpast_full]
+    "S2 analogue: S2 + S2 nbhd + ETH + tabular, 485": [mlp_s2_context_full]
+    "retained: context + temporal head, 485 + 180 targeted (seed 0)": [temporal_final_full]
+  pairs:
+    - ["#103 context + trajectory up to survey, 3 seeds (150)", "#103 context + trajectory all years, 3 seeds (150), superseded"]
+    - ["#103 context + trajectory up to survey, 3 seeds (150)", "context, 3 seeds (150)"]
+    - ["#106 context + Navarra, 3 seeds (150 + 50 Navarra)", "context, 3 seeds (150)"]
+    - ["#104 context + 137 targeted, seed 0 (150 + 137)", "#104 context, 287 random, seed 0"]
+    - ["context + trajectory all years, 485 (seed 0), superseded", "S2 analogue: S2 + S2 nbhd + ETH + tabular, 485"]
+    - ["#60 AlphaEarth only (150)", "#60 TESSERA only (150)"]
+    - ["retained: context + temporal head, 485 + 180 targeted (seed 0)", "S2 analogue: S2 + S2 nbhd + ETH + tabular, 485"]
+    - ["retained: context + temporal head, 485 + 180 targeted (seed 0)", "context + trajectory up to survey, 485 (seed 0)"]

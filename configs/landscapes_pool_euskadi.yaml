@@ -1,0 +1,53 @@
+# Scaling pool: landscapes drawn at random, never moved, never tested.
+# Drawn by `sfe sample-landscapes` with seed 2027; ESA WorldCover 2021 and geoEuskadi LiDAR 2017 (anonymous FTP, about 3 points/m2); min wild cover 50%, 5 km from existing boxes.
+# See structure_from_embeddings/sampling.py for the rules. The boxes were fixed before
+# any score was computed on them.
+defaults: &pool
+  pool: true
+  source: "index"
+  laz_index: "configs/indexes/euskadi_2017.txt"
+  crs: "EPSG:25830"
+  min_returns: 1000
+  tile_km: 0.5
+
+landscapes:
+  v001: {<<: *pool, label: Pool Euskadi 001 (north-forest), year: 2017, bbox: [-2.969, 43.376, -2.919, 43.421]}  # wild cover 59%
+  v002: {<<: *pool, label: Pool Euskadi 002 (north-forest), year: 2017, bbox: [-2.632, 43.359, -2.582, 43.404]}  # wild cover 61%
+  v003: {<<: *pool, label: Pool Euskadi 003 (north-forest), year: 2017, bbox: [-2.731, 43.329, -2.681, 43.374]}  # wild cover 79%
+  v004: {<<: *pool, label: Pool Euskadi 004 (north-forest), year: 2017, bbox: [-1.845, 43.325, -1.795, 43.370]}  # wild cover 54%
+  v005: {<<: *pool, label: Pool Euskadi 005 (north-forest), year: 2017, bbox: [-2.904, 43.321, -2.854, 43.366]}  # wild cover 56%
+  v006: {<<: *pool, label: Pool Euskadi 006 (north-forest), year: 2017, bbox: [-2.814, 43.316, -2.764, 43.361]}  # wild cover 65%
+  v007: {<<: *pool, label: Pool Euskadi 007 (north-forest), year: 2017, bbox: [-2.518, 43.312, -2.468, 43.357]}  # wild cover 72%
+  v008: {<<: *pool, label: Pool Euskadi 008 (north-forest), year: 2017, bbox: [-1.946, 43.291, -1.896, 43.336]}  # wild cover 55%
+  v009: {<<: *pool, label: Pool Euskadi 009 (north-forest), year: 2017, bbox: [-2.648, 43.286, -2.598, 43.331]}  # wild cover 87%
+  v010: {<<: *pool, label: Pool Euskadi 010 (north-forest), year: 2017, bbox: [-3.185, 43.262, -3.135, 43.307]}  # wild cover 85%
+  v011: {<<: *pool, label: Pool Euskadi 011 (north-forest), year: 2017, bbox: [-2.760, 43.244, -2.710, 43.289]}  # wild cover 90%
+  v012: {<<: *pool, label: Pool Euskadi 012 (north-forest), year: 2017, bbox: [-2.542, 43.243, -2.492, 43.288]}  # wild cover 64%
+  v013: {<<: *pool, label: Pool Euskadi 013 (north-forest), year: 2017, bbox: [-3.301, 43.231, -3.251, 43.276]}  # wild cover 66%
+  v014: {<<: *pool, label: Pool Euskadi 014 (north-forest), year: 2017, bbox: [-2.332, 43.229, -2.282, 43.274]}  # wild cover 69%
+  v015: {<<: *pool, label: Pool Euskadi 015 (north-forest), year: 2017, bbox: [-1.869, 43.227, -1.819, 43.272]}  # wild cover 90%
+  v016: {<<: *pool, label: Pool Euskadi 016 (north-forest), year: 2017, bbox: [-2.198, 43.223, -2.148, 43.268]}  # wild cover 69%
+  v017: {<<: *pool, label: Pool Euskadi 017 (north-forest), year: 2017, bbox: [-2.682, 43.215, -2.632, 43.260]}  # wild cover 77%
+  v018: {<<: *pool, label: Pool Euskadi 018 (north-forest), year: 2017, bbox: [-2.058, 43.203, -2.008, 43.248]}  # wild cover 75%
+  v019: {<<: *pool, label: Pool Euskadi 019 (north-forest), year: 2017, bbox: [-2.935, 43.174, -2.885, 43.219]}  # wild cover 78%
+  v020: {<<: *pool, label: Pool Euskadi 020 (north-forest), year: 2017, bbox: [-3.403, 43.157, -3.353, 43.202]}  # wild cover 71%
+  v021: {<<: *pool, label: Pool Euskadi 021 (north-forest), year: 2017, bbox: [-2.701, 43.137, -2.651, 43.182]}  # wild cover 78%
+  v022: {<<: *pool, label: Pool Euskadi 022 (north-forest), year: 2017, bbox: [-2.797, 43.136, -2.747, 43.181]}  # wild cover 73%
+  v023: {<<: *pool, label: Pool Euskadi 023 (north-forest), year: 2017, bbox: [-2.881, 43.116, -2.831, 43.161]}  # wild cover 87%
+  v024: {<<: *pool, label: Pool Euskadi 024 (north-forest), year: 2017, bbox: [-2.092, 43.115, -2.042, 43.160]}  # wild cover 60%
+  v025: {<<: *pool, label: Pool Euskadi 025 (north-forest), year: 2017, bbox: [-2.167, 43.112, -2.117, 43.157]}  # wild cover 72%
+  v026: {<<: *pool, label: Pool Euskadi 026 (north-forest), year: 2017, bbox: [-2.257, 43.103, -2.207, 43.148]}  # wild cover 79%
+  v027: {<<: *pool, label: Pool Euskadi 027 (north-forest), year: 2017, bbox: [-2.696, 43.071, -2.646, 43.116]}  # wild cover 87%
+  v028: {<<: *pool, label: Pool Euskadi 028 (north-forest), year: 2017, bbox: [-2.566, 43.065, -2.516, 43.110]}  # wild cover 86%
+  v029: {<<: *pool, label: Pool Euskadi 029 (north-forest), year: 2017, bbox: [-2.953, 43.057, -2.903, 43.102]}  # wild cover 86%
+  v030: {<<: *pool, label: Pool Euskadi 030 (north-forest), year: 2017, bbox: [-2.048, 43.038, -1.998, 43.083]}  # wild cover 86%
+  v031: {<<: *pool, label: Pool Euskadi 031 (north-forest), year: 2017, bbox: [-2.782, 43.017, -2.732, 43.062]}  # wild cover 74%
+  v032: {<<: *pool, label: Pool Euskadi 032 (north-forest), year: 2017, bbox: [-3.056, 42.988, -3.006, 43.033]}  # wild cover 50%
+  v033: {<<: *pool, label: Pool Euskadi 033 (north-forest), year: 2017, bbox: [-2.850, 42.988, -2.800, 43.033]}  # wild cover 93%
+  v034: {<<: *pool, label: Pool Euskadi 034 (north-forest), year: 2017, bbox: [-2.650, 42.964, -2.600, 43.009]}  # wild cover 75%
+  v035: {<<: *pool, label: Pool Euskadi 035 (north-forest), year: 2017, bbox: [-2.947, 42.944, -2.897, 42.989]}  # wild cover 51%
+  v036: {<<: *pool, label: Pool Euskadi 036 (north-forest), year: 2017, bbox: [-2.802, 42.892, -2.752, 42.937]}  # wild cover 74%
+  v037: {<<: *pool, label: Pool Euskadi 037 (north-forest), year: 2017, bbox: [-3.111, 42.817, -3.061, 42.862]}  # wild cover 59%
+  v038: {<<: *pool, label: Pool Euskadi 038 (north-forest), year: 2017, bbox: [-2.906, 42.816, -2.856, 42.861]}  # wild cover 54%
+  v039: {<<: *pool, label: Pool Euskadi 039 (north-forest), year: 2017, bbox: [-2.994, 42.799, -2.944, 42.844]}  # wild cover 63%
+  v040: {<<: *pool, label: Pool Euskadi 040 (north-forest), year: 2017, bbox: [-2.488, 42.739, -2.438, 42.784]}  # wild cover 57%

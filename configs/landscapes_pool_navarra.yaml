@@ -1,0 +1,63 @@
+# Scaling pool: landscapes drawn at random, never moved, never tested.
+# Drawn by `sfe sample-landscapes` with seed 2027; ESA WorldCover 2021 and Navarra 2024 regional survey (filescartografia.navarra.es, CC BY 4.0); min wild cover 50%, 5 km from existing boxes.
+# See structure_from_embeddings/sampling.py for the rules. The boxes were fixed before
+# any score was computed on them.
+defaults: &pool
+  pool: true
+  source: "index"
+  laz_index: "configs/indexes/navarra_2024.txt"
+  crs: "EPSG:25830"
+  min_returns: 2000
+  tile_km: 1.0
+
+landscapes:
+  n001: {<<: *pool, label: Pool Navarra 001 (north-forest), year: 2024, bbox: [-1.652, 43.194, -1.602, 43.239]}  # wild cover 87%
+  n002: {<<: *pool, label: Pool Navarra 002 (north-forest), year: 2024, bbox: [-1.430, 43.154, -1.380, 43.199]}  # wild cover 65%
+  n003: {<<: *pool, label: Pool Navarra 003 (north-forest), year: 2024, bbox: [-1.756, 43.149, -1.706, 43.194]}  # wild cover 74%
+  n004: {<<: *pool, label: Pool Navarra 004 (north-forest), year: 2024, bbox: [-1.935, 43.138, -1.885, 43.183]}  # wild cover 81%
+  n005: {<<: *pool, label: Pool Navarra 005 (north-forest), year: 2024, bbox: [-1.841, 43.131, -1.791, 43.176]}  # wild cover 76%
+  n006: {<<: *pool, label: Pool Navarra 006 (north-forest), year: 2024, bbox: [-1.534, 43.125, -1.484, 43.170]}  # wild cover 62%
+  n007: {<<: *pool, label: Pool Navarra 007 (north-forest), year: 2024, bbox: [-1.704, 43.075, -1.654, 43.120]}  # wild cover 78%
+  n008: {<<: *pool, label: Pool Navarra 008 (north-forest), year: 2024, bbox: [-1.785, 43.026, -1.735, 43.071]}  # wild cover 93%
+  n009: {<<: *pool, label: Pool Navarra 009 (north-forest), year: 2024, bbox: [-1.488, 43.013, -1.438, 43.058]}  # wild cover 86%
+  n010: {<<: *pool, label: Pool Navarra 010 (north-forest), year: 2024, bbox: [-1.342, 43.004, -1.292, 43.049]}  # wild cover 86%
+  n011: {<<: *pool, label: Pool Navarra 011 (north-forest), year: 2024, bbox: [-1.705, 42.984, -1.655, 43.029]}  # wild cover 70%
+  n012: {<<: *pool, label: Pool Navarra 012 (north-forest), year: 2024, bbox: [-1.248, 42.975, -1.198, 43.020]}  # wild cover 83%
+  n013: {<<: *pool, label: Pool Navarra 013 (north-forest), year: 2024, bbox: [-1.058, 42.966, -1.008, 43.011]}  # wild cover 63%
+  n014: {<<: *pool, label: Pool Navarra 014 (north-forest), year: 2024, bbox: [-1.608, 42.930, -1.558, 42.975]}  # wild cover 80%
+  n015: {<<: *pool, label: Pool Navarra 015 (north-forest), year: 2024, bbox: [-0.837, 42.925, -0.787, 42.970]}  # wild cover 51%
+  n016: {<<: *pool, label: Pool Navarra 016 (north-forest), year: 2024, bbox: [-1.966, 42.924, -1.916, 42.969]}  # wild cover 82%
+  n017: {<<: *pool, label: Pool Navarra 017 (north-forest), year: 2024, bbox: [-1.337, 42.922, -1.287, 42.967]}  # wild cover 76%
+  n018: {<<: *pool, label: Pool Navarra 018 (north-forest), year: 2024, bbox: [-2.119, 42.914, -2.069, 42.959]}  # wild cover 99%
+  n019: {<<: *pool, label: Pool Navarra 019 (north-forest), year: 2024, bbox: [-1.049, 42.903, -0.999, 42.948]}  # wild cover 85%
+  n020: {<<: *pool, label: Pool Navarra 020 (north-forest), year: 2024, bbox: [-1.118, 42.892, -1.068, 42.937]}  # wild cover 69%
+  n021: {<<: *pool, label: Pool Navarra 021 (north-forest), year: 2024, bbox: [-1.260, 42.889, -1.210, 42.934]}  # wild cover 70%
+  n022: {<<: *pool, label: Pool Navarra 022 (north-forest), year: 2024, bbox: [-1.484, 42.885, -1.434, 42.930]}  # wild cover 88%
+  n023: {<<: *pool, label: Pool Navarra 023 (north-forest), year: 2024, bbox: [-2.275, 42.883, -2.225, 42.928]}  # wild cover 89%
+  n024: {<<: *pool, label: Pool Navarra 024 (north-forest), year: 2024, bbox: [-1.708, 42.879, -1.658, 42.924]}  # wild cover 52%
+  n025: {<<: *pool, label: Pool Navarra 025 (north-forest), year: 2024, bbox: [-1.824, 42.869, -1.774, 42.914]}  # wild cover 57%
+  n026: {<<: *pool, label: Pool Navarra 026 (north-forest), year: 2024, bbox: [-1.363, 42.849, -1.313, 42.894]}  # wild cover 81%
+  n027: {<<: *pool, label: Pool Navarra 027 (north-forest), year: 2024, bbox: [-1.644, 42.846, -1.594, 42.891]}  # wild cover 62%
+  n028: {<<: *pool, label: Pool Navarra 028 (north-forest), year: 2024, bbox: [-1.910, 42.840, -1.860, 42.885]}  # wild cover 50%
+  n029: {<<: *pool, label: Pool Navarra 029 (north-forest), year: 2024, bbox: [-1.171, 42.834, -1.121, 42.879]}  # wild cover 95%
+  n030: {<<: *pool, label: Pool Navarra 030 (north-forest), year: 2024, bbox: [-2.117, 42.828, -2.067, 42.873]}  # wild cover 87%
+  n031: {<<: *pool, label: Pool Navarra 031 (north-forest), year: 2024, bbox: [-1.480, 42.827, -1.430, 42.872]}  # wild cover 89%
+  n032: {<<: *pool, label: Pool Navarra 032 (north-forest), year: 2024, bbox: [-1.322, 42.792, -1.272, 42.837]}  # wild cover 97%
+  n033: {<<: *pool, label: Pool Navarra 033 (north-forest), year: 2024, bbox: [-1.415, 42.790, -1.365, 42.835]}  # wild cover 67%
+  n034: {<<: *pool, label: Pool Navarra 034 (north-forest), year: 2024, bbox: [-2.266, 42.789, -2.216, 42.834]}  # wild cover 90%
+  n035: {<<: *pool, label: Pool Navarra 035 (north-forest), year: 2024, bbox: [-1.241, 42.787, -1.191, 42.832]}  # wild cover 91%
+  n036: {<<: *pool, label: Pool Navarra 036 (north-forest), year: 2024, bbox: [-2.057, 42.771, -2.007, 42.816]}  # wild cover 68%
+  n037: {<<: *pool, label: Pool Navarra 037 (north-forest), year: 2024, bbox: [-1.985, 42.754, -1.935, 42.799]}  # wild cover 56%
+  n038: {<<: *pool, label: Pool Navarra 038 (north-forest), year: 2024, bbox: [-1.008, 42.710, -0.958, 42.755]}  # wild cover 89%
+  n039: {<<: *pool, label: Pool Navarra 039 (north-forest), year: 2024, bbox: [-2.058, 42.700, -2.008, 42.745]}  # wild cover 51%
+  n040: {<<: *pool, label: Pool Navarra 040 (north-forest), year: 2024, bbox: [-1.222, 42.662, -1.172, 42.707]}  # wild cover 78%
+  n041: {<<: *pool, label: Pool Navarra 041 (north-forest), year: 2024, bbox: [-1.056, 42.655, -1.006, 42.700]}  # wild cover 86%
+  n042: {<<: *pool, label: Pool Navarra 042 (north-forest), year: 2024, bbox: [-1.601, 42.653, -1.551, 42.698]}  # wild cover 74%
+  n043: {<<: *pool, label: Pool Navarra 043 (north-forest), year: 2024, bbox: [-1.317, 42.597, -1.267, 42.642]}  # wild cover 59%
+  n044: {<<: *pool, label: Pool Navarra 044 (north-forest), year: 2024, bbox: [-2.357, 42.585, -2.307, 42.630]}  # wild cover 65%
+  n045: {<<: *pool, label: Pool Navarra 045 (north-shrub), year: 2024, bbox: [-2.427, 42.555, -2.377, 42.600]}  # wild cover 55%
+  n046: {<<: *pool, label: Pool Navarra 046 (north-shrub), year: 2024, bbox: [-1.571, 42.498, -1.521, 42.543]}  # wild cover 52%
+  n047: {<<: *pool, label: Pool Navarra 047 (north-shrub), year: 2024, bbox: [-1.491, 42.484, -1.441, 42.529]}  # wild cover 70%
+  n048: {<<: *pool, label: Pool Navarra 048 (north-forest), year: 2024, bbox: [-1.429, 42.432, -1.379, 42.477]}  # wild cover 58%
+  n049: {<<: *pool, label: Pool Navarra 049 (north-forest), year: 2024, bbox: [-1.508, 42.413, -1.458, 42.458]}  # wild cover 66%
+  n050: {<<: *pool, label: Pool Navarra 050 (north-forest), year: 2024, bbox: [-1.385, 42.043, -1.335, 42.088]}  # wild cover 51%

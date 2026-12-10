@@ -1,0 +1,49 @@
+# Scaling pool: landscapes drawn at random, never moved, never tested.
+# Drawn by `sfe sample-landscapes` with seed 2029; ESA WorldCover 2021 and ICGC territorial LiDAR v3 (2021-2023, CC BY 4.0); min wild cover 50%, 5 km from existing boxes.
+# See structure_from_embeddings/sampling.py for the rules. The boxes were fixed before
+# any score was computed on them.
+defaults: &pool
+  pool: true
+  source: "index"
+  laz_index: "configs/indexes/catalunya_2021_2023.txt"
+  crs: "EPSG:25831"
+  min_returns: 2000
+  tile_km: 1.0
+
+landscapes:
+  g001: {<<: *pool, label: Pool Catalunya 001 (north-forest), year: 2023, bbox: [0.925, 42.642, 0.975, 42.687]}  # wild cover 59%
+  g002: {<<: *pool, label: Pool Catalunya 002 (north-forest), year: 2023, bbox: [0.839, 42.632, 0.889, 42.677]}  # wild cover 60%
+  g003: {<<: *pool, label: Pool Catalunya 003 (north-forest), year: 2022, bbox: [1.115, 42.541, 1.165, 42.586]}  # wild cover 78%
+  g004: {<<: *pool, label: Pool Catalunya 004 (north-forest), year: 2021, bbox: [0.956, 42.453, 1.006, 42.498]}  # wild cover 60%
+  g005: {<<: *pool, label: Pool Catalunya 005 (north-forest), year: 2021, bbox: [1.359, 42.419, 1.409, 42.464]}  # wild cover 84%
+  g006: {<<: *pool, label: Pool Catalunya 006 (north-forest), year: 2021, bbox: [2.927, 42.388, 2.977, 42.433]}  # wild cover 73%
+  g007: {<<: *pool, label: Pool Catalunya 007 (north-forest), year: 2023, bbox: [2.441, 42.301, 2.491, 42.346]}  # wild cover 91%
+  g008: {<<: *pool, label: Pool Catalunya 008 (north-forest), year: 2022, bbox: [1.528, 42.266, 1.578, 42.311]}  # wild cover 89%
+  g009: {<<: *pool, label: Pool Catalunya 009 (north-forest), year: 2023, bbox: [2.679, 42.238, 2.729, 42.283]}  # wild cover 98%
+  g010: {<<: *pool, label: Pool Catalunya 010 (north-forest), year: 2021, bbox: [1.357, 42.223, 1.407, 42.268]}  # wild cover 75%
+  g011: {<<: *pool, label: Pool Catalunya 011 (north-forest), year: 2022, bbox: [1.887, 42.223, 1.937, 42.268]}  # wild cover 89%
+  g012: {<<: *pool, label: Pool Catalunya 012 (north-forest), year: 2023, bbox: [2.833, 42.170, 2.883, 42.215]}  # wild cover 55%
+  g013: {<<: *pool, label: Pool Catalunya 013 (north-forest), year: 2022, bbox: [1.856, 42.151, 1.906, 42.196]}  # wild cover 86%
+  g014: {<<: *pool, label: Pool Catalunya 014 (north-forest), year: 2021, bbox: [0.748, 42.137, 0.798, 42.182]}  # wild cover 59%
+  g015: {<<: *pool, label: Pool Catalunya 015 (north-forest), year: 2022, bbox: [1.398, 42.118, 1.448, 42.163]}  # wild cover 80%
+  g016: {<<: *pool, label: Pool Catalunya 016 (north-forest), year: 2022, bbox: [1.414, 42.061, 1.464, 42.106]}  # wild cover 85%
+  g017: {<<: *pool, label: Pool Catalunya 017 (north-forest), year: 2021, bbox: [3.099, 42.058, 3.149, 42.103]}  # wild cover 55%
+  g018: {<<: *pool, label: Pool Catalunya 018 (north-forest), year: 2022, bbox: [0.955, 42.032, 1.005, 42.077]}  # wild cover 66%
+  g019: {<<: *pool, label: Pool Catalunya 019 (north-forest), year: 2022, bbox: [0.687, 42.024, 0.737, 42.069]}  # wild cover 80%
+  g020: {<<: *pool, label: Pool Catalunya 020 (north-forest), year: 2023, bbox: [1.674, 41.923, 1.724, 41.968]}  # wild cover 68%
+  g021: {<<: *pool, label: Pool Catalunya 021 (north-forest), year: 2023, bbox: [1.332, 41.847, 1.382, 41.892]}  # wild cover 53%
+  g022: {<<: *pool, label: Pool Catalunya 022 (north-forest), year: 2021, bbox: [3.030, 41.826, 3.080, 41.871]}  # wild cover 79%
+  g023: {<<: *pool, label: Pool Catalunya 023 (north-forest), year: 2023, bbox: [2.048, 41.764, 2.098, 41.809]}  # wild cover 86%
+  g024: {<<: *pool, label: Pool Catalunya 024 (north-forest), year: 2023, bbox: [2.152, 41.757, 2.202, 41.802]}  # wild cover 87%
+  g025: {<<: *pool, label: Pool Catalunya 025 (north-forest), year: 2023, bbox: [2.399, 41.695, 2.449, 41.740]}  # wild cover 81%
+  g026: {<<: *pool, label: Pool Catalunya 026 (north-forest), year: 2021, bbox: [2.475, 41.684, 2.525, 41.729]}  # wild cover 80%
+  g027: {<<: *pool, label: Pool Catalunya 027 (north-forest), year: 2021, bbox: [2.342, 41.519, 2.392, 41.564]}  # wild cover 87%
+  g028: {<<: *pool, label: Pool Catalunya 028 (north-forest), year: 2021, bbox: [1.230, 41.508, 1.280, 41.553]}  # wild cover 67%
+  g029: {<<: *pool, label: Pool Catalunya 029 (north-forest), year: 2021, bbox: [2.224, 41.469, 2.274, 41.514]}  # wild cover 76%
+  g030: {<<: *pool, label: Pool Catalunya 030 (north-forest), year: 2021, bbox: [1.552, 41.457, 1.602, 41.502]}  # wild cover 66%
+  g031: {<<: *pool, label: Pool Catalunya 031 (north-forest), year: 2021, bbox: [1.822, 41.405, 1.872, 41.450]}  # wild cover 75%
+  g032: {<<: *pool, label: Pool Catalunya 032 (north-forest), year: 2021, bbox: [1.521, 41.333, 1.571, 41.378]}  # wild cover 97%
+  g033: {<<: *pool, label: Pool Catalunya 033 (north-forest), year: 2022, bbox: [1.192, 41.276, 1.242, 41.321]}  # wild cover 58%
+  g034: {<<: *pool, label: Pool Catalunya 034 (north-forest), year: 2021, bbox: [0.766, 40.967, 0.816, 41.012]}  # wild cover 94%
+  g035: {<<: *pool, label: Pool Catalunya 035 (north-forest), year: 2021, bbox: [0.248, 40.709, 0.298, 40.754]}  # wild cover 96%
+  g036: {<<: *pool, label: Pool Catalunya 036 (north-forest), year: 2021, bbox: [0.525, 40.648, 0.575, 40.693]}  # wild cover 81%

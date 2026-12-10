@@ -1,0 +1,39 @@
+# Portugal (mainland): the national LiDAR survey of the Direção-Geral do Território (DGT), served by its
+# Data Center (CDD) after a login. Marks: [tbv] a fact still to be confirmed with the provider, before
+# `verified` holds a date; [measure] a number still to be measured.
+# Coverage: the land polygons of COS 2025 (every class but water), rasterised at 100 m, buffered by 500 m and
+# simplified by 500 m (scripts/provider_coverage.py).
+schema: 1
+id: pt-dgt
+name: Portugal, DGT national LiDAR survey
+country: PT
+priority: 10
+verified: false
+coverage: coverage/pt-mainland.geojson
+# login: the CDD Keycloak login of catalog/dgt_client.DgtCddClient; legacy: the [dgt] table of the old
+# credentials.toml, imported once into the accounts file
+access: {type: account, account: pt-dgt, test: login-search, login: dgt-cdd, legacy: dgt,
+         signup: "https://cdd.dgterritorio.gov.pt"}         # [tbv]
+crs: EPSG:3763
+vertical: EPSG:5780                                       # Cascais [tbv]
+grid_crs: EPSG:3763
+format: laz
+classification: {ground: [2], exclude: [7, 18], withheld: drop}
+year_from: index                                          # the STAC datetime; GPS time as a check
+surveys:
+  - id: national
+    years: [2024, 2025]
+    index:
+      kind: stac
+      url: "https://cdd.dgterritorio.gov.pt/dgt-be/v1/search"    # catalog/dgt.DGT_CDD_SEARCH
+      collection: LAZ                                     # [tbv]
+      page_limit: 1000
+      latest_only: true                                   # keep the highest _vNN revision of a tile
+      fields: {name: id, url: "assets.<laz>.href", date: datetime}    # [tbv]
+tile: {size_m: [1000, 1000], naming: as served}           # 1 km on the 1 km lines, e.g. LO-190345-07-2024.laz (the tiles below)
+limits: {parallel: 1, retries: 3, timeout_s: 600}
+# measured on the 795 tiles of 1 km2 (surveys 2024 and 2025) of 25 landscapes: 219 MB per km2 on average
+# (median 202, 90th percentile 340), 22.6 points per m2 (median 20.6)
+points_per_m2: 23
+bytes_per_km2: 220000000
+licence: {name: "CC BY 4.0", url: "https://snig.dgterritorio.gov.pt/rndg/srv/por/catalog.search#/metadata/077a8c94-8b46-4a8a-8796-0d7fc4662f0c", attribution: "Direção-Geral do Território (DGT)"}  # the SNIG record of the survey

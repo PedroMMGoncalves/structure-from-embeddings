@@ -1,0 +1,42 @@
+# Test-only landscapes in the Canary Islands (La Palma and La Gomera).
+#
+# LiDAR: third Spanish national coverage (PNOA, flown 2023, about 15 points/m2),
+# REGCAN95 / UTM zone 28N. The national download centre cannot be scripted, so
+# the tiles are downloaded by hand; see docs/LOCAL_LIDAR.md. Set `laz_dir` to
+# the folder that holds them. The folder may hold whole islands: only the
+# tiles that overlap each box are read.
+#
+# These landscapes are the test for Macaronesian vegetation (laurel forest,
+# tree heath, Canary pine), the closest available analogue of Madeira:
+#
+#   sfe data build --registry configs/landscapes_canarias.yaml
+#   sfe evaluate structure --registry configs/landscapes.yaml --registry configs/landscapes_canarias.yaml \
+#       --experiments transfer --output outputs/canarias
+#
+# The vegetation notes are what was expected when the boxes were chosen, not
+# read from the data. The boxes were fixed before any score was computed.
+defaults: &canarias
+  source: local
+  laz_dir: "local_lidar/pnoa_canarias/La_Gomera"
+  crs: "EPSG:4083"
+  year: 2023
+  test_only: true
+
+landscapes:
+  # north-east La Palma: laurel forest of Los Tilos, steep wet slopes
+  palma_tilos:      {<<: *canarias, laz_dir: "local_lidar/pnoa_canarias/La_Palma", label: La Palma - Los Tilos,    bbox: [-17.825, 28.770, -17.775, 28.815]}
+  # east La Palma: Canary pine and tree heath below the Cumbre Nueva
+  palma_pinar:      {<<: *canarias, laz_dir: "local_lidar/pnoa_canarias/La_Palma", label: La Palma - Cumbre Nueva, bbox: [-17.820, 28.680, -17.770, 28.725]}
+  # central La Gomera: Garajonay laurel forest and tree heath
+  gomera_garajonay: {<<: *canarias, label: La Gomera - Garajonay,     bbox: [-17.265, 28.105, -17.215, 28.150]}
+  # north La Gomera: forest edge, terraces and scrub below Garajonay
+  gomera_norte:     {<<: *canarias, label: La Gomera - north slopes,  bbox: [-17.250, 28.155, -17.200, 28.200]}
+  # Added to widen the range of Canary vegetation; fixed before any score was computed.
+  # north-east La Palma coast: tree heath and farmland north of Los Tilos
+  palma_barlovento: {<<: *canarias, laz_dir: "local_lidar/pnoa_canarias/La_Palma", label: La Palma - Barlovento, bbox: [-17.830, 28.815, -17.780, 28.860]}
+  # south-east La Palma: pine and farmland on the east flank, east of the 2021 eruption
+  palma_mazo:       {<<: *canarias, laz_dir: "local_lidar/pnoa_canarias/La_Palma", label: La Palma - Mazo,       bbox: [-17.800, 28.580, -17.750, 28.625]}
+  # south-west La Gomera: dry scrub and palm groves above Valle Gran Rey
+  gomera_valle:     {<<: *canarias, label: La Gomera - Valle Gran Rey, bbox: [-17.330, 28.060, -17.280, 28.105]}
+  # east La Gomera: dry scrub inland of San Sebastian
+  gomera_este:      {<<: *canarias, label: La Gomera - east,          bbox: [-17.180, 28.080, -17.130, 28.125]}

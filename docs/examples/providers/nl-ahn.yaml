@@ -1,0 +1,33 @@
+# EXAMPLE, NOT SHIPPED, ENDPOINTS TO BE VERIFIED.
+# The Netherlands, Actueel Hoogtebestand Nederland (AHN): a worked example of a provider entry (SPEC_v1 5.1.2).
+# The package does not ship it and never loads it (`example: true`). Its index kind `template` (a tile grid file
+# and a URL template) has no reader in this version; the reader comes with the first verified entry that needs it.
+# To make it real: check every [tbv] online, make the coverage and tile files, set `verified` to the date of the
+# check and remove `example: true`.
+schema: 1
+id: nl-ahn
+name: Netherlands, Actueel Hoogtebestand Nederland (AHN)
+country: NL
+priority: 10
+verified: false
+example: true
+coverage: coverage/nl.geojson
+access: {type: direct, test: head}
+crs: EPSG:28992                                           # RD New
+vertical: EPSG:5709                                       # NAP [tbv]
+grid_crs: EPSG:28992
+format: laz
+# classes: 1 other, 2 ground, 6 building, 9 water, 26 civil structure [tbv]. AHN leaves its vegetation in class 1,
+# with whatever else is none of the others: without `vegetation: [1]` the ASPRS 3, 4 and 5 are gridded and no
+# canopy is found [tbv]
+classification: {ground: [2], vegetation: [1], exclude: [7, 18], withheld: drop}
+year_from: gps-time
+surveys:
+  - id: ahn4
+    years: [2020, 2022]                                   # [tbv]
+    index: {kind: template, tiles: coverage/nl-ahn-subunits.geojson,   # 1 x 1.25 km sub-units [tbv]
+            url: "https://geotiles.citg.tudelft.nl/AHN4_T/{name}.LAZ"}   # or PDOK [tbv]
+tile: {size_m: [1000, 1250], naming: "<sheet sub-unit>"}  # [tbv]
+limits: {parallel: 2, retries: 3, timeout_s: 600}
+licence: {name: "CC0 1.0 [tbv]", url: "[tbv]", attribution: "AHN"}
+notes: most flights in winter, leaf-off [tbv]

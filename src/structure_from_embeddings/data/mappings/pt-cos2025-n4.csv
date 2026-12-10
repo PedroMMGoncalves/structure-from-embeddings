@@ -1,0 +1,22 @@
+# structure-from-embeddings forest-type mapping table
+# name: pt-cos2025-n4
+# layer: cos2025v1
+# field: cos25v1_n4_c
+# attribution: Direção-Geral do Território (DGT)
+# licence: CC BY 4.0
+# source: the COS 2025 level-4 forest classes and the forest types of Fernandes (2009), as in methods/hazard.FOREST_TYPES
+# hazard types: acacia, cork_oak, deciduous_oak, diverse, eucalypt, maritime_pine, none
+# A value not listed here is not a forest type: its cells are class 0 (not assessed) and are reported.
+# The labels are English names of the classes, not the COS legend.
+value,hazard_type,label
+5.1.1.1,cork_oak,cork oak
+5.1.1.2,diverse,holm oak
+5.1.1.3,deciduous_oak,deciduous oaks
+5.1.1.4,diverse,chestnut
+5.1.1.5,diverse,carob
+5.1.1.6,eucalypt,eucalypt
+5.1.1.7,acacia,acacia
+5.1.1.8,diverse,other broadleaves
+5.1.2.1,maritime_pine,maritime pine
+5.1.2.2,diverse,stone pine
+5.1.2.3,diverse,other conifers

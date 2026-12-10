@@ -1,0 +1,29 @@
+# EXAMPLE, NOT SHIPPED, ENDPOINTS TO BE VERIFIED.
+# France, IGN LiDAR HD: a worked example of a provider entry (SPEC_v1 5.1.2). The package does not ship it and
+# never loads it (`example: true`). Its index kind `wfs` has no reader in this version; the reader comes with the
+# first verified entry that needs it. To make it real: check every [tbv] online, make the coverage file
+# (scripts/provider_coverage.py), set `verified` to the date of the check and remove `example: true`.
+schema: 1
+id: fr-ign-lidarhd
+name: France, IGN LiDAR HD
+country: FR
+priority: 10
+verified: false
+example: true
+coverage: coverage/fr-metropolitan.geojson
+access: {type: direct, test: index-query}
+crs: EPSG:2154                                            # Lambert-93
+vertical: EPSG:5720                                       # NGF-IGN69 [tbv]
+grid_crs: EPSG:2154
+format: copc.laz                                          # [tbv]
+classification: {ground: [2], exclude: [7, 18, 65, 66], withheld: drop}   # 65 artefacts, 66 virtual points [tbv]
+year_from: gps-time
+surveys:
+  - id: lidarhd
+    years: [2021, 2026]                                   # programme years [tbv]
+    index: {kind: wfs, url: "https://data.geopf.fr/wfs/ows", layer: "IGNF_NUAGES-DE-POINTS-LIDAR-HD:dalle",
+            fields: {name: name, url: url}}               # [tbv]
+tile: {size_m: [1000, 1000], naming: "LHD_FXX_{x}_{y}_PTS_C_LAMB93_IGN69.copc.laz"}   # [tbv]
+limits: {parallel: 4, retries: 3, timeout_s: 600}         # [tbv]
+points_per_m2: 10                                         # nominal [tbv]
+licence: {name: "Licence Ouverte Etalab 2.0 [tbv]", url: "[tbv]", attribution: "IGN, LiDAR HD"}

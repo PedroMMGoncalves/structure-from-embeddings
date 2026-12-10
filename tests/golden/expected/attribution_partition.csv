@@ -1,0 +1,12 @@
+response,predictors,r2
+err_height,vegetation alone,-0.5569219996923613
+err_height,climate alone,-0.2669695295189918
+err_height,soil alone,-0.481700155827405
+err_height,terrain alone,-0.39104033160822316
+err_height,novelty alone,-0.5014320079512795
+err_height,all,-0.3655392523780716
+err_height,all but vegetation,-0.2924634066870704
+err_height,all but climate,-0.6480974620190456
+err_height,all but soil,-0.41182001626106723
+err_height,all but terrain,-0.3510232761357044
+err_height,all but novelty,-0.3730766965348211

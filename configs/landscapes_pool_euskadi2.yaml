@@ -1,0 +1,17 @@
+# Scaling pool: landscapes drawn at random, never moved, never tested.
+# Drawn by `sfe sample-landscapes` with seed 2028; ESA WorldCover 2021 and geoEuskadi LiDAR 2017 (anonymous FTP, about 3 points/m2); min wild cover 50%, 5 km from existing boxes.
+# See structure_from_embeddings/sampling.py for the rules. The boxes were fixed before
+# any score was computed on them.
+defaults: &pool
+  pool: true
+  source: "index"
+  laz_index: "configs/indexes/euskadi_2017.txt"
+  crs: "EPSG:25830"
+  min_returns: 1000
+  tile_km: 0.5
+
+landscapes:
+  w001: {<<: *pool, label: Pool Euskadi 001 (north-forest), year: 2017, bbox: [-2.406, 42.904, -2.356, 42.949]}  # wild cover 70%
+  w002: {<<: *pool, label: Pool Euskadi 002 (north-forest), year: 2017, bbox: [-2.494, 42.895, -2.444, 42.940]}  # wild cover 58%
+  w003: {<<: *pool, label: Pool Euskadi 003 (north-forest), year: 2017, bbox: [-2.756, 42.756, -2.706, 42.801]}  # wild cover 59%
+  w004: {<<: *pool, label: Pool Euskadi 004 (north-forest), year: 2017, bbox: [-2.704, 42.558, -2.654, 42.603]}  # wild cover 60%

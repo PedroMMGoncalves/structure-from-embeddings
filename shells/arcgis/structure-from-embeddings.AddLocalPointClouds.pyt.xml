@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xml:lang="en">
+  <Esri>
+    <ArcGISFormat>1.0</ArcGISFormat>
+    <SyncOnce>TRUE</SyncOnce>
+  </Esri>
+  <tool name="AddLocalPointClouds" displayname="1.3 Add Local Point Clouds" toolboxalias="sfe" xmlns="">
+    <arcToolboxHelpPath>c:\program files\arcgis\pro\Resources\Help\gp</arcToolboxHelpPath>
+    <parameters>
+      <param name="folder" displayname="Folder" type="Required" direction="Input" datatype="Folder" expression="folder">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The folder of your LAS, LAZ or COPC point-cloud files. They are read in place and never changed.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The folder of your LAS, LAZ or COPC point-cloud files. They are read in place and never changed.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="name" displayname="Provider name" type="Optional" direction="Input" datatype="String" expression="{name}">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;A short name for this set of point clouds, 3 to 40 lower-case letters, digits or '-'; the provider is named local-&amp;lt;name&amp;gt;. Empty: made from the folder's name.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;A short name for this set of point clouds, 3 to 40 lower-case letters, digits or '-'; the provider is named local-&amp;lt;name&amp;gt;. Empty: made from the folder's name.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="recursive" displayname="Include subfolders" type="Optional" direction="Input" datatype="Boolean" expression="{recursive}">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Also read the files in the subfolders of the folder.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Also read the files in the subfolders of the folder.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="crs" displayname="Coordinate system" type="Optional" direction="Input" datatype="Coordinate System" expression="{crs}">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The coordinate system of the files, for files whose headers do not give one. Empty: each file's own.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The coordinate system of the files, for files whose headers do not give one. Empty: each file's own.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="year" displayname="Year" type="Optional" direction="Input" datatype="Long" expression="{year}">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The year the LiDAR was flown, for files whose headers do not give it. Empty: from the headers.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The year the LiDAR was flown, for files whose headers do not give it. Empty: from the headers.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="ground" displayname="Ground classes" type="Required" direction="Input" datatype="String" expression="ground">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The LAS classification codes of ground points, separated by commas; 2, the standard ground class, by default.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The LAS classification codes of ground points, separated by commas; 2, the standard ground class, by default.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="exclude" displayname="Excluded classes" type="Optional" direction="Input" datatype="String" expression="{exclude}">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The classification codes of points to leave out, separated by commas; 7 and 18 (low and high noise) by default. Empty: none.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The classification codes of points to leave out, separated by commas; 7 and 18 (low and high noise) by default. Empty: none.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+    </parameters>
+    <summary>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Registers a folder of your own LAS, LAZ or COPC files as a LiDAR provider of the workspace, with one footprint per file read from its header. Local point clouds serve their footprints before any other provider. Needs: 0.1 Check Settings first, and the folder. Writes: the provider's entry and its footprints in &amp;lt;workspace&amp;gt;\providers, and adds the footprints to the map. The files are read in place and never changed or deleted.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</summary>
+  </tool>
+  <dataIdInfo>
+    <idCitation>
+      <resTitle>1.3 Add Local Point Clouds</resTitle>
+    </idCitation>
+    <idPurp>Registers a folder of your own LAS, LAZ or COPC files as a LiDAR provider of the workspace, with one footprint per file read from its header. Local point clouds serve their footprints before any other provider. Needs: 0.1 Check Settings first, and the folder. Writes: the provider's entry and its footprints in &lt;workspace&gt;\providers, and adds the footprints to the map. The files are read in place and never changed or deleted.</idPurp>
+  </dataIdInfo>
+  <distInfo>
+    <distributor>
+      <distorFormat>
+        <formatName>ArcToolbox Tool</formatName>
+      </distorFormat>
+    </distributor>
+  </distInfo>
+</metadata>

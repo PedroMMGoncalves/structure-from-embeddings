@@ -1,0 +1,19 @@
+# Scaling pool: landscapes drawn at random, never moved, never tested.
+# Drawn by `sfe sample-landscapes` with seed 2027; ESA WorldCover 2021 and PNOA 3rd coverage 2023, La Gomera; min wild cover 50%, 2 km from existing boxes, boxes 0.5 times the standard size.
+# See structure_from_embeddings/sampling.py for the rules. The boxes were fixed before
+# any score was computed on them.
+# `laz_dir` is a placeholder relative path: set it to the folder that holds the point clouds on the
+# machine that builds these landscapes (docs/LOCAL_LIDAR.md).
+defaults: &pool
+  pool: true
+  source: "local"
+  laz_dir: "local_lidar/pnoa_canarias/La_Gomera"
+  crs: "EPSG:4083"
+  tile_km: 1.0
+
+landscapes:
+  b001: {<<: *pool, label: Pool La Gomera 001 (south-shrub), year: 2023, bbox: [-17.313, 28.176, -17.288, 28.199]}  # wild cover 55%
+  b002: {<<: *pool, label: Pool La Gomera 002 (south-shrub), year: 2023, bbox: [-17.179, 28.148, -17.154, 28.171]}  # wild cover 59%
+  b003: {<<: *pool, label: Pool La Gomera 003 (south-forest), year: 2023, bbox: [-17.318, 28.131, -17.293, 28.154]}  # wild cover 79%
+  b004: {<<: *pool, label: Pool La Gomera 004 (south-shrub), year: 2023, bbox: [-17.228, 28.059, -17.203, 28.082]}  # wild cover 51%
+  b005: {<<: *pool, label: Pool La Gomera 005 (south-shrub), year: 2023, bbox: [-17.272, 28.021, -17.247, 28.043]}  # wild cover 59%

@@ -1,0 +1,30 @@
+# Spain, Catalunya: the territorial LiDAR of the Institut Cartogràfic i Geològic de Catalunya (ICGC), version 3,
+# served as direct links in open HTTP folders. Written from data/regions.INDEX_REGIONS["catalunya"] and checked
+# against it by tests/catalog/test_providers.py. Marks: [tbv] still to be confirmed with the provider; [measure] to
+# be measured. Coverage: the union of the listed tiles, buffered by 500 m and simplified by 500 m
+# (scripts/provider_coverage.py).
+schema: 1
+id: es-catalunya
+name: Spain, Catalunya territorial LiDAR (ICGC)
+country: ES
+region: ES-CT
+priority: 20
+verified: false
+coverage: coverage/es-catalunya.geojson
+access: {type: direct, test: head}
+crs: EPSG:25831
+grid_crs: EPSG:25831
+format: laz
+classification: {ground: [2], exclude: [7, 12, 18], withheld: drop}   # [tbv]
+year_from: gps-time                                       # the names give the campaign only, not the year
+surveys:
+  - {id: v3, years: [2021, 2023], index: {kind: file, url: indexes/catalunya_2021_2023.txt}}
+# e.g. lidar-territorial-v3r1-full1km259514-2021-2023.laz: the lower-left corner in km, x 259 and y 4514 with
+# the thousands of the northing left out (offset_m puts them back)
+tile: {size_m: [1000, 1000], naming: {pattern: "*full1km{x:3}{y:3}*", unit_m: 1000, corner: lower-left,
+                                      offset_m: [0, 4000000]}}
+limits: {parallel: 2, retries: 3, timeout_s: 600}
+points_per_m2: 20                                         # nominal [tbv]
+bytes_per_km2: "[measure]"
+min_returns: 2000
+licence: {name: "CC BY 4.0", url: "https://www.icgc.cat/en/ICGC/Public-Information/Transparency/Re-use-information", attribution: "Institut Cartogràfic i Geològic de Catalunya (ICGC)"}

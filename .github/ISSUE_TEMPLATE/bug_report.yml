@@ -1,0 +1,75 @@
+name: Bug report
+description: Report a reproducible defect in code, data handling or validation.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use precise, technical language. Do not include credentials or restricted data.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Package version, git commit or release tag.
+      placeholder: "0.2.0 / 02bca3b"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What were you doing, and which files or commands are involved?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Minimal commands or code, including input shape and configuration.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What should happen, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Observed behaviour
+      description: Include the full error type and message, without secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python, package extras, data version and hardware if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Test or evidence
+      description: Test that fails, fixture, log excerpt or minimal dataset.
+    validations:
+      required: true
+  - type: textarea
+    id: performance
+    attributes:
+      label: Performance impact
+      description: Runtime, memory or throughput, if the defect affects a runtime path.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: No credentials, tokens or restricted data are included.
+          required: true
+        - label: The report uses impersonal, technical language.
+          required: true

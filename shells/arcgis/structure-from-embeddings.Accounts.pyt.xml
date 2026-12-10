@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xml:lang="en">
+  <Esri>
+    <ArcGISFormat>1.0</ArcGISFormat>
+    <SyncOnce>TRUE</SyncOnce>
+  </Esri>
+  <tool name="Accounts" displayname="0.2 Manage Accounts" toolboxalias="sfe" xmlns="">
+    <arcToolboxHelpPath>c:\program files\arcgis\pro\Resources\Help\gp</arcToolboxHelpPath>
+    <parameters>
+      <param name="action" displayname="Action" type="Required" direction="Input" datatype="String" expression="action">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Show state lists every provider and whether its account is saved and tested; Save and test stores the account given below and logs in once; Test logs in with the saved account; Remove deletes it.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Show state lists every provider and whether its account is saved and tested; Save and test stores the account given below and logs in once; Test logs in with the saved account; Remove deletes it.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="provider" displayname="Provider" type="Optional" direction="Input" datatype="String" expression="{provider}">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The LiDAR provider (the organisation that publishes the point clouds) the account is for, from the provider list of 0.1 Check Settings.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The LiDAR provider (the organisation that publishes the point clouds) the account is for, from the provider list of 0.1 Check Settings.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="user" displayname="User name" type="Optional" direction="Input" datatype="String" expression="{user}">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The user name of your account with the provider, often an e-mail address.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The user name of your account with the provider, often an e-mail address.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="password" displayname="Password" type="Optional" direction="Input" datatype="Encrypted String" expression="{password}">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The password of that account. It is encrypted for your Windows user, kept in your profile, and never shown, logged or written to the project or the workspace.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The password of that account. It is encrypted for your Windows user, kept in your profile, and never shown, logged or written to the project or the workspace.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+    </parameters>
+    <summary>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Saves, tests or removes the account of a LiDAR provider that needs one, or shows the state of every provider's account. Needs: 0.1 Check Settings first; to save an account, the user name and password the provider gave you. Writes: the account in your Windows profile, its password encrypted for your Windows user and never shown, logged or written to the project or the workspace; nothing is added to the map.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</summary>
+  </tool>
+  <dataIdInfo>
+    <idCitation>
+      <resTitle>0.2 Manage Accounts</resTitle>
+    </idCitation>
+    <idPurp>Saves, tests or removes the account of a LiDAR provider that needs one, or shows the state of every provider's account. Needs: 0.1 Check Settings first; to save an account, the user name and password the provider gave you. Writes: the account in your Windows profile, its password encrypted for your Windows user and never shown, logged or written to the project or the workspace; nothing is added to the map.</idPurp>
+  </dataIdInfo>
+  <distInfo>
+    <distributor>
+      <distorFormat>
+        <formatName>ArcToolbox Tool</formatName>
+      </distorFormat>
+    </distributor>
+  </distInfo>
+</metadata>

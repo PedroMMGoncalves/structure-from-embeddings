@@ -1,0 +1,55 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+pytest-of-*/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+
+# Environments and build artefacts
+.venv/
+.deps/
+.deps-test/
+.build/
+build/
+dist/
+*.egg-info/
+.pixi/
+
+# Data and outputs
+/data/
+outputs/
+benchmarks/results/
+*.tif
+*.tiff
+*.las
+*.laz
+*.npz
+*.parquet
+*.npy
+
+# Trained model files (`sfe map train --output models/trees.joblib`)
+models/
+*.joblib
+
+# Secrets: never commit
+config/local/
+credentials*
+!config/credentials.example.toml
+*.local.toml
+*.secret
+.env
+.env.*
+
+# ArcGIS Pro writes these beside a toolbox when it is opened; the version 1 toolbox ships its own, which
+# carry its help (scripts/toolbox_help.py writes them from the registry)
+*.pyt.xml
+!/shells/arcgis/structure-from-embeddings.pyt.xml
+!/shells/arcgis/structure-from-embeddings.*.pyt.xml
+
+# joblib scratch space, written here when the system temp folder is not writable
+joblib_memmapping_folder_*/
+.venv-*/

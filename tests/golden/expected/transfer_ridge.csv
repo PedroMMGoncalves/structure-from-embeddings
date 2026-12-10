@@ -1,0 +1,36 @@
+experiment,test,predictors,model,k,target,metric,value,low,high
+transfer-strata,south,2-5 m,ridge,2,height,rmse,0.3437033013588207,,
+transfer-strata,south,2-5 m,ridge,2,height,bias,0.02287031809921694,,
+transfer-strata,south,2-5 m,ridge,2,height,cells,377.0,,
+transfer-strata,south,2-5 m,ridge,2,cover,rmse,0.017625701543416184,,
+transfer-strata,south,2-5 m,ridge,2,cover,bias,0.0009250926461939723,,
+transfer-strata,south,2-5 m,ridge,2,cover,cells,377.0,,
+transfer-strata,south,5-10 m,ridge,2,height,rmse,0.3219296717411197,,
+transfer-strata,south,5-10 m,ridge,2,height,bias,0.010944115052203359,,
+transfer-strata,south,5-10 m,ridge,2,height,cells,987.0,,
+transfer-strata,south,5-10 m,ridge,2,cover,rmse,0.0168151309773189,,
+transfer-strata,south,5-10 m,ridge,2,cover,bias,0.0005323498207670304,,
+transfer-strata,south,5-10 m,ridge,2,cover,cells,987.0,,
+transfer-strata,south,10-20 m,ridge,2,height,rmse,0.3444405848093605,,
+transfer-strata,south,10-20 m,ridge,2,height,bias,-0.011605783208929094,,
+transfer-strata,south,10-20 m,ridge,2,height,cells,2043.0,,
+transfer-strata,south,10-20 m,ridge,2,cover,rmse,0.01639173117746036,,
+transfer-strata,south,10-20 m,ridge,2,cover,bias,-0.0003895769701173908,,
+transfer-strata,south,10-20 m,ridge,2,cover,cells,2043.0,,
+transfer-strata,south,above 20 m,ridge,2,height,rmse,0.3517723418272734,,
+transfer-strata,south,above 20 m,ridge,2,height,bias,-0.04748393345338879,,
+transfer-strata,south,above 20 m,ridge,2,height,cells,177.0,,
+transfer-strata,south,above 20 m,ridge,2,cover,rmse,0.016936362663448834,,
+transfer-strata,south,above 20 m,ridge,2,cover,bias,-0.0012933625484462228,,
+transfer-strata,south,above 20 m,ridge,2,cover,cells,177.0,,
+transfer,south,embeddings,ridge,2,cover,r2,0.9952510006597249,0.9929742604685655,0.9957303199821145
+transfer,south,embeddings,ridge,2,cover,rmse,0.016677863371243405,0.016419654738926162,0.016944500488179953
+transfer,south,embeddings,ridge,2,cover,bias,-8.360066423032652e-05,-0.0012001595943764297,0.0008869176266420009
+transfer,south,embeddings,ridge,2,height,r2,0.9951670396264948,0.9927778587000227,0.9958124176986296
+transfer,south,embeddings,ridge,2,height,rmse,0.3387831456442096,0.3304542870124561,0.3459733292030616
+transfer,south,embeddings,ridge,2,height,bias,-0.0025743149074848293,-0.012498463742860327,0.007677707968541869
+transfer,south,embeddings,ridge,2,shrub,r2,0.9946066037442859,0.9923201028750441,0.9950897234796071
+transfer,south,embeddings,ridge,2,shrub,rmse,0.0032274371255130705,0.0031087559187957573,0.003317561533640019
+transfer,south,embeddings,ridge,2,shrub,bias,1.129364861950073e-05,-0.0002624529386825605,0.0002115728399541345
+transfer,south,embeddings,ridge,2,stype,exact,0.9169444444444445,0.9063915229885058,0.9235471698113208
+transfer,south,embeddings,ridge,2,stype,within_one,1.0,1.0,1.0

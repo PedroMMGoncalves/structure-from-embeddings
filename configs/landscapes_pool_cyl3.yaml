@@ -1,0 +1,45 @@
+# Scaling pool: landscapes drawn at random, never moved, never tested.
+# Drawn by `sfe sample-landscapes` with seed 2029; ESA WorldCover 2021 and PNOA 2nd coverage (2017-2021) served by the Castilla y Leon portal; min wild cover 50%, 5 km from existing boxes.
+# See structure_from_embeddings/sampling.py for the rules. The boxes were fixed before
+# any score was computed on them.
+defaults: &pool
+  pool: true
+  source: "index"
+  laz_index: "https://ss3.scayle.es/lidarcyl/LidarPNOA2_CyL_URLs_20260205.txt"
+  crs: "EPSG:25830"
+  min_returns: 400
+
+landscapes:
+  h001: {<<: *pool, label: Pool CyL 001 (north-forest), year: 2020, bbox: [-3.282, 43.137, -3.232, 43.182]}  # wild cover 74%
+  h002: {<<: *pool, label: Pool CyL 002 (north-forest), year: 2020, bbox: [-3.503, 43.082, -3.453, 43.127]}  # wild cover 52%
+  h003: {<<: *pool, label: Pool CyL 003 (north-forest), year: 2020, bbox: [-4.024, 42.911, -3.974, 42.956]}  # wild cover 51%
+  h004: {<<: *pool, label: Pool CyL 004 (north-forest), year: 2020, bbox: [-3.427, 42.894, -3.377, 42.939]}  # wild cover 54%
+  h005: {<<: *pool, label: Pool CyL 005 (north-forest), year: 2021, bbox: [-3.464, 42.477, -3.414, 42.522]}  # wild cover 51%
+  h006: {<<: *pool, label: Pool CyL 006 (north-forest), year: 2021, bbox: [-3.546, 42.473, -3.496, 42.518]}  # wild cover 53%
+  h007: {<<: *pool, label: Pool CyL 007 (north-shrub), year: 2021, bbox: [-2.156, 42.037, -2.106, 42.082]}  # wild cover 50%
+  h008: {<<: *pool, label: Pool CyL 008 (north-forest), year: 2021, bbox: [-3.414, 42.035, -3.364, 42.080]}  # wild cover 60%
+  h009: {<<: *pool, label: Pool CyL 009 (north-forest), year: 2019, bbox: [-3.733, 41.945, -3.683, 41.990]}  # wild cover 57%
+  h010: {<<: *pool, label: Pool CyL 010 (north-forest), year: 2021, bbox: [-2.989, 41.809, -2.939, 41.854]}  # wild cover 95%
+  h011: {<<: *pool, label: Pool CyL 011 (north-forest), year: 2021, bbox: [-3.059, 41.803, -3.009, 41.848]}  # wild cover 90%
+  h012: {<<: *pool, label: Pool CyL 012 (north-forest), year: 2017, bbox: [-3.449, 41.640, -3.399, 41.685]}  # wild cover 50%
+  h013: {<<: *pool, label: Pool CyL 013 (north-forest), year: 2017, bbox: [-2.523, 41.640, -2.473, 41.685]}  # wild cover 64%
+  h014: {<<: *pool, label: Pool CyL 014 (north-forest), year: 2019, bbox: [-6.072, 41.585, -6.022, 41.630]}  # wild cover 51%
+  h015: {<<: *pool, label: Pool CyL 015 (north-forest), year: 2018, bbox: [-2.750, 41.513, -2.700, 41.558]}  # wild cover 59%
+  h016: {<<: *pool, label: Pool CyL 016 (north-forest), year: 2018, bbox: [-2.260, 41.503, -2.210, 41.548]}  # wild cover 53%
+  h017: {<<: *pool, label: Pool CyL 017 (north-forest), year: 2018, bbox: [-2.622, 41.470, -2.572, 41.515]}  # wild cover 52%
+  h018: {<<: *pool, label: Pool CyL 018 (north-forest), year: 2017, bbox: [-2.996, 41.422, -2.946, 41.467]}  # wild cover 61%
+  h019: {<<: *pool, label: Pool CyL 019 (north-forest), year: 2017, bbox: [-3.243, 41.394, -3.193, 41.439]}  # wild cover 79%
+  h020: {<<: *pool, label: Pool CyL 020 (north-forest), year: 2018, bbox: [-2.688, 41.362, -2.638, 41.407]}  # wild cover 50%
+  h021: {<<: *pool, label: Pool CyL 021 (north-forest), year: 2018, bbox: [-3.954, 41.340, -3.904, 41.385]}  # wild cover 52%
+  h022: {<<: *pool, label: Pool CyL 022 (north-forest), year: 2017, bbox: [-4.248, 41.335, -4.198, 41.380]}  # wild cover 61%
+  h023: {<<: *pool, label: Pool CyL 023 (north-forest), year: 2018, bbox: [-4.237, 41.267, -4.187, 41.312]}  # wild cover 53%
+  h024: {<<: *pool, label: Pool CyL 024 (north-forest), year: 2019, bbox: [-5.886, 41.199, -5.836, 41.244]}  # wild cover 57%
+  h025: {<<: *pool, label: Pool CyL 025 (north-forest), year: 2018, bbox: [-4.458, 41.128, -4.408, 41.173]}  # wild cover 50%
+  h026: {<<: *pool, label: Pool CyL 026 (north-forest), year: 2018, bbox: [-4.553, 40.900, -4.503, 40.945]}  # wild cover 57%
+  h027: {<<: *pool, label: Pool CyL 027 (north-forest), year: 2018, bbox: [-4.573, 40.748, -4.523, 40.793]}  # wild cover 52%
+  h028: {<<: *pool, label: Pool CyL 028 (north-forest), year: 2020, bbox: [-6.523, 40.631, -6.473, 40.676]}  # wild cover 62%
+  h029: {<<: *pool, label: Pool CyL 029 (north-forest), year: 2020, bbox: [-5.898, 40.510, -5.848, 40.555]}  # wild cover 51%
+  h030: {<<: *pool, label: Pool CyL 030 (centre-forest), year: 2019, bbox: [-5.998, 40.455, -5.948, 40.500]}  # wild cover 93%
+  h031: {<<: *pool, label: Pool CyL 031 (centre-forest), year: 2019, bbox: [-5.986, 40.391, -5.936, 40.436]}  # wild cover 53%
+  h032: {<<: *pool, label: Pool CyL 032 (centre-forest), year: 2020, bbox: [-5.753, 40.381, -5.703, 40.426]}  # wild cover 50%
+  h033: {<<: *pool, label: Pool CyL 033 (centre-forest), year: 2020, bbox: [-6.594, 40.256, -6.544, 40.301]}  # wild cover 92%

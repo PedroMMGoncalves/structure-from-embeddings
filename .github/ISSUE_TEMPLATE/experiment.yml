@@ -1,0 +1,91 @@
+name: Experiment
+description: Define a scientific experiment with a hypothesis, design and uncertainty.
+title: "[Experiment]: "
+labels: ["science"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        State the estimand, unit of analysis and what the result will not show.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Current version or commit.
+      placeholder: "0.2.0 / 02bca3b"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Scientific question, current evidence and relevant modules.
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis and estimand
+      description: Directional hypothesis, unit of analysis and target quantity.
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data and design
+      description: Data source, version, licence, sample size, support and validation design.
+    validations:
+      required: true
+  - type: textarea
+    id: metrics
+    attributes:
+      label: Metrics and uncertainty
+      description: Primary and secondary metrics, uncertainty interval and resampling unit.
+    validations:
+      required: true
+  - type: textarea
+    id: controls
+    attributes:
+      label: Controls and negative cases
+      description: Null model, negative control, baseline or permutation test.
+    validations:
+      required: true
+  - type: textarea
+    id: analysis
+    attributes:
+      label: Analysis plan
+      description: Folds, model probes, aggregation and stopping rule.
+    validations:
+      required: true
+  - type: textarea
+    id: performance
+    attributes:
+      label: Performance measurement
+      description: Expected runtime, memory and dataset size; benchmark protocol.
+    validations:
+      required: true
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Limitations and interpretation
+      description: What the result will not show; sources of bias and leakage.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: What must be reported, including negative results.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: Data licence and provenance are stated.
+          required: true
+        - label: No field-validation or causal claim is made without evidence.
+          required: true
+        - label: No credentials or restricted data are included.
+          required: true

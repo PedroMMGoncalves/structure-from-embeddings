@@ -1,0 +1,30 @@
+# Spain, Castilla y León: the second national coverage (PNOA, flown 2017-2021) as the regional portal lists it,
+# one direct link per 2 x 2 km tile, with no login. Written from data/regions.INDEX_REGIONS["castilla-leon"] and
+# checked against it by tests/catalog/test_providers.py. The list is a dated file on the portal, read from there.
+# Some quadrants are listed but refused (check_served). Marks: [tbv] still to be confirmed with the provider;
+# [measure] to be measured. Coverage: the union of the tiles of a copy of the list, buffered by 500 m and
+# simplified by 500 m, less the land of mainland Portugal (scripts/provider_coverage.py).
+schema: 1
+id: es-castilla-leon
+name: Spain, Castilla y León PNOA LiDAR (second coverage)
+country: ES
+region: ES-CL
+priority: 20
+verified: false
+coverage: coverage/es-castilla-leon.geojson
+access: {type: direct, test: head}
+crs: EPSG:25830
+grid_crs: EPSG:25830
+format: laz
+classification: {ground: [2], exclude: [7, 12, 18], withheld: drop}   # PNOA; 12 overlap [tbv]
+year_from: index                                          # the flight year is in each file name
+surveys:
+  - id: pnoa2
+    years: [2017, 2021]
+    index: {kind: file, url: "https://ss3.scayle.es/lidarcyl/LidarPNOA2_CyL_URLs_20260205.txt", check_served: true}
+# e.g. PNOA_2019_CYL_SW_200-4622_ORT_CLR_RGBI.laz (or with "-"): the upper-left corner in km, between "-" or "_"
+tile: {size_m: [2000, 2000], naming: {pattern: "*[-_]{x:3}[-_]{y:4}[-_]*", unit_m: 1000, corner: upper-left}}
+limits: {parallel: 2, retries: 3, timeout_s: 600}
+bytes_per_km2: 75000000                                   # about 300 MB per tile of 4 km2 [measure]
+min_returns: 400                                          # a sparse survey
+licence: {name: "CC BY", url: "https://open.scayle.es/dataset/lidar-pnoa", attribution: "Convenio Lidar PNOA: IGN-JCYL-ITACYL"}  # as the portal states them

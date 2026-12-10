@@ -1,0 +1,37 @@
+# Scaling pool: landscapes drawn at random, never moved, never tested.
+# Drawn by `sfe sample-landscapes` with seed 2027; ESA WorldCover 2021 and PNOA 3rd coverage 2023, La Palma; min wild cover 50%, 2 km from existing boxes, boxes 0.5 times the standard size.
+# See structure_from_embeddings/sampling.py for the rules. The boxes were fixed before
+# any score was computed on them.
+# `laz_dir` is a placeholder relative path: set it to the folder that holds the point clouds on the
+# machine that builds these landscapes (docs/LOCAL_LIDAR.md).
+defaults: &pool
+  pool: true
+  source: "local"
+  laz_dir: "local_lidar/pnoa_canarias/La_Palma"
+  crs: "EPSG:4083"
+  tile_km: 1.0
+
+landscapes:
+  a001: {<<: *pool, label: Pool La Palma 001 (south-forest), year: 2023, bbox: [-17.934, 28.822, -17.909, 28.844]}  # wild cover 83%
+  a002: {<<: *pool, label: Pool La Palma 002 (south-forest), year: 2023, bbox: [-17.880, 28.815, -17.855, 28.837]}  # wild cover 77%
+  a003: {<<: *pool, label: Pool La Palma 003 (south-shrub), year: 2023, bbox: [-17.977, 28.799, -17.952, 28.821]}  # wild cover 52%
+  a004: {<<: *pool, label: Pool La Palma 004 (south-forest), year: 2023, bbox: [-17.938, 28.778, -17.913, 28.800]}  # wild cover 79%
+  a005: {<<: *pool, label: Pool La Palma 005 (south-forest), year: 2023, bbox: [-17.901, 28.767, -17.876, 28.790]}  # wild cover 87%
+  a006: {<<: *pool, label: Pool La Palma 006 (south-shrub), year: 2023, bbox: [-17.990, 28.756, -17.965, 28.778]}  # wild cover 63%
+  a007: {<<: *pool, label: Pool La Palma 007 (south-forest), year: 2023, bbox: [-17.755, 28.739, -17.730, 28.761]}  # wild cover 74%
+  a008: {<<: *pool, label: Pool La Palma 008 (south-forest), year: 2023, bbox: [-17.952, 28.736, -17.927, 28.758]}  # wild cover 80%
+  a009: {<<: *pool, label: Pool La Palma 009 (south-forest), year: 2023, bbox: [-17.891, 28.723, -17.866, 28.746]}  # wild cover 69%
+  a010: {<<: *pool, label: Pool La Palma 010 (south-shrub), year: 2023, bbox: [-17.974, 28.701, -17.949, 28.723]}  # wild cover 69%
+  a011: {<<: *pool, label: Pool La Palma 011 (south-forest), year: 2023, bbox: [-17.931, 28.691, -17.906, 28.713]}  # wild cover 72%
+  a012: {<<: *pool, label: Pool La Palma 012 (south-forest), year: 2023, bbox: [-17.892, 28.689, -17.867, 28.712]}  # wild cover 65%
+  a013: {<<: *pool, label: Pool La Palma 013 (south-forest), year: 2023, bbox: [-17.919, 28.658, -17.894, 28.680]}  # wild cover 57%
+  a014: {<<: *pool, label: Pool La Palma 014 (south-forest), year: 2023, bbox: [-17.883, 28.653, -17.858, 28.675]}  # wild cover 57%
+  a015: {<<: *pool, label: Pool La Palma 015 (south-forest), year: 2023, bbox: [-17.956, 28.650, -17.931, 28.673]}  # wild cover 63%
+  a016: {<<: *pool, label: Pool La Palma 016 (south-forest), year: 2023, bbox: [-17.841, 28.639, -17.816, 28.661]}  # wild cover 86%
+  a017: {<<: *pool, label: Pool La Palma 017 (south-shrub), year: 2023, bbox: [-17.900, 28.617, -17.875, 28.640]}  # wild cover 53%
+  a018: {<<: *pool, label: Pool La Palma 018 (south-forest), year: 2023, bbox: [-17.846, 28.600, -17.821, 28.622]}  # wild cover 95%
+  a019: {<<: *pool, label: Pool La Palma 019 (south-forest), year: 2023, bbox: [-17.857, 28.561, -17.832, 28.583]}  # wild cover 67%
+  a020: {<<: *pool, label: Pool La Palma 020 (south-shrub), year: 2023, bbox: [-17.893, 28.558, -17.868, 28.580]}  # wild cover 52%
+  a021: {<<: *pool, label: Pool La Palma 021 (south-shrub), year: 2023, bbox: [-17.818, 28.521, -17.793, 28.544]}  # wild cover 73%
+  a022: {<<: *pool, label: Pool La Palma 022 (south-forest), year: 2023, bbox: [-17.855, 28.510, -17.830, 28.532]}  # wild cover 63%
+  a023: {<<: *pool, label: Pool La Palma 023 (south-shrub), year: 2023, bbox: [-17.846, 28.475, -17.821, 28.498]}  # wild cover 59%

@@ -1,0 +1,30 @@
+# Spain, Navarra: the regional LiDAR surveys, served as direct links in open HTTP folders
+# (filescartografia.navarra.es). Written from data/regions.INDEX_REGIONS["navarra"] and checked against it by
+# tests/catalog/test_providers.py. Marks: [tbv] still to be confirmed with the provider; [measure] to be measured.
+# Coverage: the union of the tiles of both lists, buffered by 500 m and simplified by 500 m
+# (scripts/provider_coverage.py).
+schema: 1
+id: es-navarra
+name: Spain, Navarra regional LiDAR
+country: ES
+region: ES-NC                                             # the autonomous community [tbv]
+priority: 20
+verified: false
+coverage: coverage/es-navarra.geojson
+access: {type: direct, test: head}
+crs: EPSG:25830
+grid_crs: EPSG:25830
+format: laz
+classification: {ground: [2], exclude: [7, 12, 18], withheld: drop}   # ASPRS; 12 overlap [tbv]
+year_from: survey
+surveys:
+  - {id: "2017", years: [2017, 2017], index: {kind: file, url: indexes/navarra_2017.txt}}
+  - {id: "2024", years: [2024, 2024], index: {kind: file, url: indexes/navarra_2024.txt}}
+# e.g. las_cam_536-4713_2024_NAV_EPSG25830.laz (2017: las_cam_536_4713_2017_...): the upper-left corner in km
+tile: {size_m: [1000, 1000], naming: {pattern: "*[-_]{x:3}[-_]{y:4}[-_]*", unit_m: 1000, corner: upper-left}}
+limits: {parallel: 2, retries: 3, timeout_s: 600}
+points_per_m2: 10                                         # the 2024 survey, nominal [tbv]
+bytes_per_km2: "[measure]"
+min_returns: 2000                                         # returns a 40 m cell needs to be scored
+licence: {name: "CC BY 4.0", url: "https://filescartografia.navarra.es/", attribution: "Gobierno de Navarra"}  # the portal's terms of use, default licence
+notes: ellipsoidal heights; heights above ground do not depend on the datum

@@ -1,0 +1,10 @@
+experiment,test,predictors,model,k,target,metric,value,low,high
+heightmap-direct,north,chm2020_mean,none,,height,r2,0.9336630306686563,,
+heightmap-direct,north,chm2020_mean,none,,height,rmse,1.2616187555758922,,
+heightmap-direct,north,chm2020_mean,none,,height,bias,-0.7949379353075193,,
+heightmap-direct,north,chm2020_mean,none,,height,cells_without_value,400.0,,
+heightmap-direct,centre,chm2020_mean,none,,height,r2,0.9337948060537493,,
+heightmap-direct,centre,chm2020_mean,none,,height,rmse,1.2578167671445866,,
+heightmap-direct,centre,chm2020_mean,none,,height,bias,-0.7913434969592944,,
+heightmap-direct,centre,chm2020_mean,none,,height,cells_without_value,400.0,,
+heightmap-direct,south,chm2020_mean,none,,height,cells_without_value,3583.0,,

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xml:lang="en">
+  <Esri>
+    <ArcGISFormat>1.0</ArcGISFormat>
+    <SyncOnce>TRUE</SyncOnce>
+  </Esri>
+  <tool name="MapSheet" displayname="3.5 Draw Map Sheet" toolboxalias="sfe" xmlns="">
+    <arcToolboxHelpPath>c:\program files\arcgis\pro\Resources\Help\gp</arcToolboxHelpPath>
+    <parameters>
+      <param name="raster" displayname="Map raster (hazard or structure)" type="Required" direction="Input" datatype="Raster Dataset" expression="raster">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;A hazard or structure raster with its record (&amp;lt;name&amp;gt;.json) beside it, made by 3.1, 3.3 or 3.4.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;A hazard or structure raster with its record (&amp;lt;name&amp;gt;.json) beside it, made by 3.1, 3.3 or 3.4.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="title" displayname="Title" type="Optional" direction="Input" datatype="String" expression="{title}">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The title at the top of the sheet, at most 80 characters. Empty: the map's kind, area and year.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The title at the top of the sheet, at most 80 characters. Empty: the map's kind, area and year.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="output" displayname="Output sheet" type="Optional" direction="Output" datatype="File" expression="{output}">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The sheet as a PDF; a PNG of the same page is written beside it. Empty: &amp;lt;raster&amp;gt;_sheet.pdf beside the raster, or the next free name (_2, _3) when 3.3 or 3.4 drew that sheet.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The sheet as a PDF; a PNG of the same page is written beside it. Empty: &amp;lt;raster&amp;gt;_sheet.pdf beside the raster, or the next free name (_2, _3) when 3.3 or 3.4 drew that sheet.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+    </parameters>
+    <summary>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Draws the one-page A4 sheet of a hazard or structure map, as PDF and PNG: the map with the study area, the legend with the area of each class, the inputs, the model's unseen-landscape test, the limits of the map and the sources with their licences, all from the map's records. Needs: a hazard or structure raster with its record, made by 3.1 Make Structure Map, 3.3 Make Structural Fire Hazard Map or 3.4 Classify Hazard from Structure Raster. Writes: the sheet beside the raster; nothing is added to the map.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</summary>
+  </tool>
+  <dataIdInfo>
+    <idCitation>
+      <resTitle>3.5 Draw Map Sheet</resTitle>
+    </idCitation>
+    <idPurp>Draws the one-page A4 sheet of a hazard or structure map, as PDF and PNG: the map with the study area, the legend with the area of each class, the inputs, the model's unseen-landscape test, the limits of the map and the sources with their licences, all from the map's records. Needs: a hazard or structure raster with its record, made by 3.1 Make Structure Map, 3.3 Make Structural Fire Hazard Map or 3.4 Classify Hazard from Structure Raster. Writes: the sheet beside the raster; nothing is added to the map.</idPurp>
+  </dataIdInfo>
+  <distInfo>
+    <distributor>
+      <distorFormat>
+        <formatName>ArcToolbox Tool</formatName>
+      </distorFormat>
+    </distributor>
+  </distInfo>
+</metadata>

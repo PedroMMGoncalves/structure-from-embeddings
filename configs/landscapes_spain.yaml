@@ -1,0 +1,29 @@
+# Test-only landscapes in Castilla y León, Spain.
+#
+# LiDAR: second Spanish national coverage (PNOA, 2017-2021), as published by
+# the regional portal with direct links and a CC BY licence:
+# https://open.scayle.es/dataset/lidar-pnoa
+# Only the SE, SW and NE quadrants are served at the time of writing.
+#
+# These landscapes are never used for training. They test a model trained on
+# Portugal against another country's survey:
+#
+#   sfe data build --registry configs/landscapes_spain.yaml
+#   sfe evaluate structure --registry configs/landscapes.yaml --registry configs/landscapes_spain.yaml \
+#       --experiments transfer
+#
+# year is the flight year in the tile names. The tiles checked so far hold
+# about 9 returns/m2; the lower min_returns only guards against a sparse tile.
+# test_only keeps these landscapes out of every training set.
+defaults: &cyl
+  source: index
+  laz_index: https://ss3.scayle.es/lidarcyl/LidarPNOA2_CyL_URLs_20260205.txt
+  crs: "EPSG:25830"
+  min_returns: 400
+  test_only: true
+
+landscapes:
+  francia: {<<: *cyl, label: Sierra de Francia,        year: 2019, bbox: [-6.140, 40.470, -6.090, 40.515]}
+  gredos:  {<<: *cyl, label: Sierra de Gredos,         year: 2020, bbox: [-5.200, 40.300, -5.150, 40.345]}
+  valsain: {<<: *cyl, label: Pinar de Valsaín,         year: 2018, bbox: [-4.060, 40.810, -4.010, 40.855]}
+  urbion:  {<<: *cyl, label: Pinares de Urbión,        year: 2021, bbox: [-2.930, 41.930, -2.880, 41.975]}

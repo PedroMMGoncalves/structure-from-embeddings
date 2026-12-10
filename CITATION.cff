@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "structure-from-embeddings: canopy structure and structural fire hazard from frozen satellite embeddings calibrated on airborne LiDAR"
+type: software
+authors:
+  - family-names: Gonçalves
+    given-names: Pedro
+    affiliation: "LNEG - Laboratório Nacional de Energia e Geologia"
+version: 0.3.0
+license: GPL-3.0-or-later
+repository-code: "https://github.com/PedroMMGoncalves/structure-from-embeddings"
+keywords:
+  - airborne lidar
+  - canopy structure
+  - geospatial foundation models
+  - embeddings
+  - spatial validation
+# Add `doi:` and `date-released:` when the version is archived.

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xml:lang="en">
+  <Esri>
+    <ArcGISFormat>1.0</ArcGISFormat>
+    <SyncOnce>TRUE</SyncOnce>
+  </Esri>
+  <tool name="ForestTypeMappingTable" displayname="3.2 Make Forest-Type Mapping Table" toolboxalias="sfe" xmlns="">
+    <arcToolboxHelpPath>c:\program files\arcgis\pro\Resources\Help\gp</arcToolboxHelpPath>
+    <parameters>
+      <param name="forest" displayname="Forest layer" type="Required" direction="Input" datatype="Feature Layer" expression="forest">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The polygon layer of forest types, such as a land-cover or forest map, whose types the table lists.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The polygon layer of forest types, such as a land-cover or forest map, whose types the table lists.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="forest_field" displayname="Forest field" type="Required" direction="Input" datatype="Field" expression="forest_field">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The field that names each polygon's forest type: the table has one row per value.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The field that names each polygon's forest type: the table has one row per value.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="study_area" displayname="Study area" type="Optional" direction="Input" datatype="Feature Layer" expression="{study_area}">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Optional: only the forest inside this area is counted, so that the table lists the types that matter there. Only the features in use count: a selection or a definition query limits them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Optional: only the forest inside this area is counted, so that the table lists the types that matter there. Only the features in use count: a selection or a definition query limits them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="output" displayname="Output table" type="Optional" direction="Output" datatype="File" expression="{output}">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The CSV table to write. Empty: &amp;lt;workspace&amp;gt;\mappings\&amp;lt;layer&amp;gt;_&amp;lt;field&amp;gt;.csv. A table written again keeps the hazard types already filled.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The CSV table to write. Empty: &amp;lt;workspace&amp;gt;\mappings\&amp;lt;layer&amp;gt;_&amp;lt;field&amp;gt;.csv. A table written again keeps the hazard types already filled.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+    </parameters>
+    <summary>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Writes the table from the values of a field of a forest layer to the hazard types, one row per value with its area, largest first, for you to fill. Hazard types are pre-filled where a ready-made table declares the field, and those already filled in an existing table are kept. Needs: a forest layer and the field that names its forest types; optionally the study area, to count only the forest inside it. Writes: a CSV table; nothing is added to the map. Fill it, then give it to 3.3 Make Structural Fire Hazard Map or 3.4 Classify Hazard from Structure Raster.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</summary>
+  </tool>
+  <dataIdInfo>
+    <idCitation>
+      <resTitle>3.2 Make Forest-Type Mapping Table</resTitle>
+    </idCitation>
+    <idPurp>Writes the table from the values of a field of a forest layer to the hazard types, one row per value with its area, largest first, for you to fill. Hazard types are pre-filled where a ready-made table declares the field, and those already filled in an existing table are kept. Needs: a forest layer and the field that names its forest types; optionally the study area, to count only the forest inside it. Writes: a CSV table; nothing is added to the map. Fill it, then give it to 3.3 Make Structural Fire Hazard Map or 3.4 Classify Hazard from Structure Raster.</idPurp>
+  </dataIdInfo>
+  <distInfo>
+    <distributor>
+      <distorFormat>
+        <formatName>ArcToolbox Tool</formatName>
+      </distorFormat>
+    </distributor>
+  </distInfo>
+</metadata>

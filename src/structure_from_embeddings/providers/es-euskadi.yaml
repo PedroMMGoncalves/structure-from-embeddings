@@ -1,0 +1,27 @@
+# Spain, País Vasco: the geoEuskadi LiDAR of 2017, served on an anonymous FTP server. Written from
+# data/regions.INDEX_REGIONS["euskadi"] and checked against it by tests/catalog/test_providers.py.
+# Marks: [tbv] still to be confirmed with the provider; [measure] to be measured. Coverage: the union of the listed
+# tiles, buffered by 500 m and simplified by 500 m (scripts/provider_coverage.py).
+schema: 1
+id: es-euskadi
+name: Spain, País Vasco LiDAR 2017 (geoEuskadi)
+country: ES
+region: ES-PV
+priority: 20
+verified: false
+coverage: coverage/es-euskadi.geojson
+access: {type: direct, test: head}                        # an FTP server: the test may need another request [tbv]
+crs: EPSG:25830
+grid_crs: EPSG:25830
+format: laz
+classification: {ground: [2], exclude: [7, 12, 18], withheld: drop}   # [tbv]
+year_from: survey
+surveys:
+  - {id: "2017", years: [2017, 2017], index: {kind: file, url: indexes/euskadi_2017.txt}}
+# e.g. 4850-47995.laz: the lower-left corner in hectometres, x 485.0 km and y 4799.5 km
+tile: {size_m: [500, 500], naming: {pattern: "{x:4}-{y:5}.la[sz]", unit_m: 100, corner: lower-left}}
+limits: {parallel: 1, retries: 3, timeout_s: 600}
+points_per_m2: 3                                          # [tbv]
+bytes_per_km2: "[measure]"
+min_returns: 1000                                         # a sparse survey
+licence: {name: "CC BY 4.0", url: "https://www.geo.euskadi.eus/inicio", attribution: "Eusko Jaurlaritza / Gobierno Vasco. geoEuskadi"}  # the portal's default licence

@@ -1,0 +1,23 @@
+# Scaling pool: landscapes drawn at random, never moved, never tested.
+# Drawn by `sfe sample-landscapes` with seed 2028; ESA WorldCover 2021 and Navarra 2024 regional survey (filescartografia.navarra.es, CC BY 4.0); min wild cover 50%, 5 km from existing boxes.
+# See structure_from_embeddings/sampling.py for the rules. The boxes were fixed before
+# any score was computed on them.
+defaults: &pool
+  pool: true
+  source: "index"
+  laz_index: "configs/indexes/navarra_2024.txt"
+  crs: "EPSG:25830"
+  min_returns: 2000
+  tile_km: 1.0
+
+landscapes:
+  m001: {<<: *pool, label: Pool Navarra 001 (north-forest), year: 2024, bbox: [-1.934, 43.031, -1.884, 43.076]}  # wild cover 79%
+  m002: {<<: *pool, label: Pool Navarra 002 (north-forest), year: 2024, bbox: [-0.935, 42.815, -0.885, 42.860]}  # wild cover 93%
+  m003: {<<: *pool, label: Pool Navarra 003 (north-forest), year: 2024, bbox: [-1.004, 42.801, -0.954, 42.846]}  # wild cover 90%
+  m004: {<<: *pool, label: Pool Navarra 004 (north-forest), year: 2024, bbox: [-1.831, 42.715, -1.781, 42.760]}  # wild cover 83%
+  m005: {<<: *pool, label: Pool Navarra 005 (north-forest), year: 2024, bbox: [-1.441, 42.699, -1.391, 42.744]}  # wild cover 51%
+  m006: {<<: *pool, label: Pool Navarra 006 (north-forest), year: 2024, bbox: [-2.240, 42.685, -2.190, 42.730]}  # wild cover 79%
+  m007: {<<: *pool, label: Pool Navarra 007 (north-forest), year: 2024, bbox: [-2.341, 42.681, -2.291, 42.726]}  # wild cover 62%
+  m008: {<<: *pool, label: Pool Navarra 008 (north-forest), year: 2024, bbox: [-1.480, 42.605, -1.430, 42.650]}  # wild cover 91%
+  m009: {<<: *pool, label: Pool Navarra 009 (north-forest), year: 2024, bbox: [-2.067, 42.592, -2.017, 42.637]}  # wild cover 59%
+  m010: {<<: *pool, label: Pool Navarra 010 (north-forest), year: 2024, bbox: [-1.891, 42.013, -1.841, 42.058]}  # wild cover 60%

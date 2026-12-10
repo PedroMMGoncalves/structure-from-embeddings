@@ -1,0 +1,106 @@
+experiment,test,predictors,model,k,target,metric,value,low,high
+unseen-strata,north,2-5 m,ridge,2,height,rmse,0.33988699488845453,,
+unseen-strata,north,2-5 m,ridge,2,height,bias,0.030826015622960005,,
+unseen-strata,north,2-5 m,ridge,2,height,cells,372.0,,
+unseen-strata,north,2-5 m,ridge,2,cover,rmse,0.016949896970095968,,
+unseen-strata,north,2-5 m,ridge,2,cover,bias,0.0005609374530440766,,
+unseen-strata,north,2-5 m,ridge,2,cover,cells,372.0,,
+unseen-strata,north,5-10 m,ridge,2,height,rmse,0.3348789638957982,,
+unseen-strata,north,5-10 m,ridge,2,height,bias,0.018767052574621038,,
+unseen-strata,north,5-10 m,ridge,2,height,cells,991.0,,
+unseen-strata,north,5-10 m,ridge,2,cover,rmse,0.017596000193383088,,
+unseen-strata,north,5-10 m,ridge,2,cover,bias,0.0016749801652338335,,
+unseen-strata,north,5-10 m,ridge,2,cover,cells,991.0,,
+unseen-strata,north,10-20 m,ridge,2,height,rmse,0.34147469660943375,,
+unseen-strata,north,10-20 m,ridge,2,height,bias,-0.0005335292574668905,,
+unseen-strata,north,10-20 m,ridge,2,height,cells,2032.0,,
+unseen-strata,north,10-20 m,ridge,2,cover,rmse,0.017092468800215192,,
+unseen-strata,north,10-20 m,ridge,2,cover,bias,-0.00017766347010236925,,
+unseen-strata,north,10-20 m,ridge,2,cover,cells,2032.0,,
+unseen-strata,north,above 20 m,ridge,2,height,rmse,0.3620509054961613,,
+unseen-strata,north,above 20 m,ridge,2,height,bias,-0.0497502142298823,,
+unseen-strata,north,above 20 m,ridge,2,height,cells,180.0,,
+unseen-strata,north,above 20 m,ridge,2,cover,rmse,0.017033987527267137,,
+unseen-strata,north,above 20 m,ridge,2,cover,bias,0.0007806582073015673,,
+unseen-strata,north,above 20 m,ridge,2,cover,cells,180.0,,
+unseen,north,embeddings,ridge,2,cover,r2,0.9949817995273532,0.9925880102816999,0.9956528132065232
+unseen,north,embeddings,ridge,2,cover,rmse,0.017201226453814177,0.016897661840388545,0.017532554941730488
+unseen,north,embeddings,ridge,2,cover,bias,0.00040005370006342204,-0.0005490041905704741,0.0012997492349373395
+unseen,north,embeddings,ridge,2,height,r2,0.9951364113432141,0.9927861090101039,0.9957797426871134
+unseen,north,embeddings,ridge,2,height,rmse,0.3410723399534353,0.33445605732082934,0.34486016987913437
+unseen,north,embeddings,ridge,2,height,bias,0.007319317014801002,-0.0020715004612498937,0.013868898318547082
+unseen,north,embeddings,ridge,2,shrub,r2,0.9942986955595485,0.9919192677873127,0.995013804001548
+unseen,north,embeddings,ridge,2,shrub,rmse,0.0033291818365308963,0.003285875515785191,0.0033762971263322254
+unseen,north,embeddings,ridge,2,shrub,bias,-7.211660358398305e-05,-0.00031359203334953674,0.00010543982561502697
+unseen,north,embeddings,ridge,2,stype,exact,0.9069444444444444,0.8965841194968553,0.9155282051282051
+unseen,north,embeddings,ridge,2,stype,within_one,1.0,1.0,1.0
+unseen-strata,centre,2-5 m,ridge,2,height,rmse,0.3307755743476188,,
+unseen-strata,centre,2-5 m,ridge,2,height,bias,0.025894942018551276,,
+unseen-strata,centre,2-5 m,ridge,2,height,cells,375.0,,
+unseen-strata,centre,2-5 m,ridge,2,cover,rmse,0.017458637008676538,,
+unseen-strata,centre,2-5 m,ridge,2,cover,bias,-0.0007740953632498034,,
+unseen-strata,centre,2-5 m,ridge,2,cover,cells,375.0,,
+unseen-strata,centre,5-10 m,ridge,2,height,rmse,0.3488370704907507,,
+unseen-strata,centre,5-10 m,ridge,2,height,bias,0.015852900664530066,,
+unseen-strata,centre,5-10 m,ridge,2,height,cells,993.0,,
+unseen-strata,centre,5-10 m,ridge,2,cover,rmse,0.016595709353703657,,
+unseen-strata,centre,5-10 m,ridge,2,cover,bias,-9.549445016156008e-06,,
+unseen-strata,centre,5-10 m,ridge,2,cover,cells,993.0,,
+unseen-strata,centre,10-20 m,ridge,2,height,rmse,0.33479949738870407,,
+unseen-strata,centre,10-20 m,ridge,2,height,bias,-0.020049641337879356,,
+unseen-strata,centre,10-20 m,ridge,2,height,cells,2038.0,,
+unseen-strata,centre,10-20 m,ridge,2,cover,rmse,0.01714240777472106,,
+unseen-strata,centre,10-20 m,ridge,2,cover,bias,-0.00037848176896832,,
+unseen-strata,centre,10-20 m,ridge,2,cover,cells,2038.0,,
+unseen-strata,centre,above 20 m,ridge,2,height,rmse,0.33689999052141695,,
+unseen-strata,centre,above 20 m,ridge,2,height,bias,-0.0476331036098421,,
+unseen-strata,centre,above 20 m,ridge,2,height,cells,172.0,,
+unseen-strata,centre,above 20 m,ridge,2,cover,rmse,0.01710791323903518,,
+unseen-strata,centre,above 20 m,ridge,2,cover,bias,0.00010364494532215869,,
+unseen-strata,centre,above 20 m,ridge,2,cover,cells,172.0,,
+unseen,centre,embeddings,ridge,2,cover,r2,0.9950633747825478,0.992632007498063,0.9956192570405861
+unseen,centre,embeddings,ridge,2,cover,rmse,0.017033204805621004,0.0168119532135747,0.017233937094260427
+unseen,centre,embeddings,ridge,2,cover,bias,-0.00034406162390396706,-0.0008352416292182886,0.0001427835058611151
+unseen,centre,embeddings,ridge,2,height,r2,0.9951993721045712,0.992910434609501,0.9958836858301361
+unseen,centre,embeddings,ridge,2,height,rmse,0.3389053829098106,0.3301558580853193,0.345914683243457
+unseen,centre,embeddings,ridge,2,height,bias,-0.005018551102358308,-0.01669838505178956,0.0042281247453446694
+unseen,centre,embeddings,ridge,2,shrub,r2,0.9943585168063986,0.9918637732747547,0.9949034163262479
+unseen,centre,embeddings,ridge,2,shrub,rmse,0.003306799381729707,0.003221756092865045,0.0033720551268902233
+unseen,centre,embeddings,ridge,2,shrub,bias,6.60808598576546e-05,-0.00021909859496308038,0.00025849456365977566
+unseen,centre,embeddings,ridge,2,stype,exact,0.9191666666666667,0.905082285115304,0.9342083333333333
+unseen,centre,embeddings,ridge,2,stype,within_one,1.0,1.0,1.0
+unseen-strata,south,2-5 m,ridge,2,height,rmse,0.3437033013588207,,
+unseen-strata,south,2-5 m,ridge,2,height,bias,0.02287031809921694,,
+unseen-strata,south,2-5 m,ridge,2,height,cells,377.0,,
+unseen-strata,south,2-5 m,ridge,2,cover,rmse,0.017625701543416184,,
+unseen-strata,south,2-5 m,ridge,2,cover,bias,0.0009250926461939723,,
+unseen-strata,south,2-5 m,ridge,2,cover,cells,377.0,,
+unseen-strata,south,5-10 m,ridge,2,height,rmse,0.3219296717411197,,
+unseen-strata,south,5-10 m,ridge,2,height,bias,0.010944115052203359,,
+unseen-strata,south,5-10 m,ridge,2,height,cells,987.0,,
+unseen-strata,south,5-10 m,ridge,2,cover,rmse,0.0168151309773189,,
+unseen-strata,south,5-10 m,ridge,2,cover,bias,0.0005323498207670304,,
+unseen-strata,south,5-10 m,ridge,2,cover,cells,987.0,,
+unseen-strata,south,10-20 m,ridge,2,height,rmse,0.3444405848093605,,
+unseen-strata,south,10-20 m,ridge,2,height,bias,-0.011605783208929094,,
+unseen-strata,south,10-20 m,ridge,2,height,cells,2043.0,,
+unseen-strata,south,10-20 m,ridge,2,cover,rmse,0.01639173117746036,,
+unseen-strata,south,10-20 m,ridge,2,cover,bias,-0.0003895769701173908,,
+unseen-strata,south,10-20 m,ridge,2,cover,cells,2043.0,,
+unseen-strata,south,above 20 m,ridge,2,height,rmse,0.3517723418272734,,
+unseen-strata,south,above 20 m,ridge,2,height,bias,-0.04748393345338879,,
+unseen-strata,south,above 20 m,ridge,2,height,cells,177.0,,
+unseen-strata,south,above 20 m,ridge,2,cover,rmse,0.016936362663448834,,
+unseen-strata,south,above 20 m,ridge,2,cover,bias,-0.0012933625484462228,,
+unseen-strata,south,above 20 m,ridge,2,cover,cells,177.0,,
+unseen,south,embeddings,ridge,2,cover,r2,0.9952510006597249,0.9930362921658388,0.9957268170510445
+unseen,south,embeddings,ridge,2,cover,rmse,0.016677863371243405,0.01635864360297195,0.01703783662670289
+unseen,south,embeddings,ridge,2,cover,bias,-8.360066423032652e-05,-0.001165816458510449,0.0008958919371259429
+unseen,south,embeddings,ridge,2,height,r2,0.9951670396264948,0.9928004611305966,0.9958691395840807
+unseen,south,embeddings,ridge,2,height,rmse,0.3387831456442096,0.33033842034811356,0.346565975789237
+unseen,south,embeddings,ridge,2,height,bias,-0.0025743149074848293,-0.011794621435114406,0.007636162819881121
+unseen,south,embeddings,ridge,2,shrub,r2,0.9946066037442859,0.9923317293545217,0.9950709229373568
+unseen,south,embeddings,ridge,2,shrub,rmse,0.0032274371255130705,0.0031150411328900716,0.003317804203229964
+unseen,south,embeddings,ridge,2,shrub,bias,1.129364861950073e-05,-0.00024466725970614305,0.00020428340010500374
+unseen,south,embeddings,ridge,2,stype,exact,0.9169444444444445,0.9042111111111112,0.9237349782293178
+unseen,south,embeddings,ridge,2,stype,within_one,1.0,1.0,1.0

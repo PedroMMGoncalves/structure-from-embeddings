@@ -1,0 +1,32 @@
+# Study landscapes. bbox is min_lon, min_lat, max_lon, max_lat in WGS84.
+# year is the DGT LiDAR flight year; embeddings are read for the same year.
+# Boxes were fixed before any score was computed on them and must not be moved.
+landscapes:
+  arga:       {label: Serra de Arga,        year: 2025, bbox: [-8.735, 41.775, -8.685, 41.820]}
+  geres:      {label: Serra do Gerês,       year: 2025, bbox: [-8.200, 41.700, -8.150, 41.745]}
+  alvao:      {label: Serra do Alvão,       year: 2024, bbox: [-7.850, 41.330, -7.800, 41.375]}
+  montesinho: {label: Montesinho,           year: 2024, bbox: [-6.800, 41.900, -6.750, 41.945]}
+  estrela:    {label: Serra da Estrela,     year: 2024, bbox: [-7.560, 40.380, -7.510, 40.425]}
+  lousa:      {label: Serra da Lousã,       year: 2024, bbox: [-8.245, 40.065, -8.195, 40.110]}
+  serta:      {label: Sertã,                year: 2024, bbox: [-8.120, 39.780, -8.070, 39.825]}
+  leiria:     {label: Pinhal de Leiria,     year: 2024, bbox: [-8.980, 39.800, -8.930, 39.845]}
+  saomamede:  {label: Serra de São Mamede,  year: 2024, bbox: [-7.380, 39.300, -7.330, 39.345]}
+  montemor:   {label: Montemor-o-Novo,      year: 2024, bbox: [-8.150, 38.600, -8.100, 38.645]}
+  grandola:   {label: Serra de Grândola,    year: 2024, bbox: [-8.660, 38.130, -8.610, 38.175]}
+  odemira:    {label: Odemira,              year: 2024, bbox: [-8.600, 37.600, -8.550, 37.645]}
+  monchique:  {label: Serra de Monchique,   year: 2024, bbox: [-8.620, 37.300, -8.570, 37.345]}
+  caldeirao:  {label: Serra do Caldeirão,   year: 2024, bbox: [-7.950, 37.280, -7.900, 37.325]}
+  # Added after the first results: recently burned, regenerating vegetation.
+  # Pinhal de Leiria showed the model fails on stands unlike any in training.
+  pedrogao:   {label: Pedrógão Grande,      year: 2024, bbox: [-8.220, 39.900, -8.170, 39.945]}
+  macao:      {label: Mação,                year: 2024, bbox: [-8.020, 39.580, -7.970, 39.625]}
+  quiaios:    {label: Dunas de Quiaios,     year: 2024, bbox: [-8.870, 40.220, -8.820, 40.265]}
+  # Added to extend the range of vegetation and the learning curve.
+  barroso:    {label: Barroso,              year: 2024, bbox: [-7.850, 41.750, -7.800, 41.795]}
+  caramulo:   {label: Serra do Caramulo,    year: 2024, bbox: [-8.200, 40.550, -8.150, 40.595]}
+  malcata:    {label: Serra da Malcata,     year: 2024, bbox: [-7.100, 40.250, -7.050, 40.295]}
+  aire:       {label: Serra de Aire,        year: 2024, bbox: [-8.750, 39.500, -8.700, 39.545]}
+  sintra:     {label: Serra de Sintra,      year: 2024, bbox: [-9.450, 38.770, -9.400, 38.815]}
+  arrabida:   {label: Serra da Arrábida,    year: 2024, bbox: [-9.000, 38.480, -8.950, 38.525]}
+  comporta:   {label: Comporta,             year: 2024, bbox: [-8.750, 38.300, -8.700, 38.345]}
+  mertola:    {label: Mértola,              year: 2024, bbox: [-7.700, 37.650, -7.650, 37.695]}

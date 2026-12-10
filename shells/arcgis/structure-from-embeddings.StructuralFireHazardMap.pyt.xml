@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata xml:lang="en">
+  <Esri>
+    <ArcGISFormat>1.0</ArcGISFormat>
+    <SyncOnce>TRUE</SyncOnce>
+  </Esri>
+  <tool name="StructuralFireHazardMap" displayname="3.3 Make Structural Fire Hazard Map" toolboxalias="sfe" xmlns="">
+    <arcToolboxHelpPath>c:\program files\arcgis\pro\Resources\Help\gp</arcToolboxHelpPath>
+    <parameters>
+      <param name="study_area" displayname="Study area" type="Required" direction="Input" datatype="Feature Layer" expression="study_area">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The polygon layer of the study area. Only the features in use count: a selection or a definition query limits them. It needs no LiDAR: an area of any size is mapped in tiles of 10 km.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The polygon layer of the study area. Only the features in use count: a selection or a definition query limits them. It needs no LiDAR: an area of any size is mapped in tiles of 10 km.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="year" displayname="Year" type="Required" direction="Input" datatype="Long" expression="year">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The year of the satellite embeddings the map is made from; the list comes from 0.1 Check Settings.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The year of the satellite embeddings the map is made from; the list comes from 0.1 Check Settings.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="model" displayname="Model" type="Required" direction="Input" datatype="Folder; File" expression="model">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;A model folder (.sfemodel) from 2.1 Train a Model, the newest of the workspace by default, or a .joblib model file of an earlier version.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;A model folder (.sfemodel) from 2.1 Train a Model, the newest of the workspace by default, or a .joblib model file of an earlier version.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="forest" displayname="Forest layer" type="Required" direction="Input" datatype="Feature Layer" expression="forest">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;A polygon layer of forest types, such as a land-cover or forest map: each cell takes the forest type that covers most of its 10 m pixels; a cell with no pixel in a polygon is no data.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;A polygon layer of forest types, such as a land-cover or forest map: each cell takes the forest type that covers most of its 10 m pixels; a cell with no pixel in a polygon is no data.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="forest_field" displayname="Forest field" type="Optional" direction="Input" datatype="Field" expression="{forest_field}">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The field of the forest layer that names each polygon's forest type. Empty, with the field and the table both empty: those of the ready-made table that the package ships for a forest layer it knows.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The field of the forest layer that names each polygon's forest type. Empty, with the field and the table both empty: those of the ready-made table that the package ships for a forest layer it knows.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="table" displayname="Mapping table" type="Optional" direction="Input" datatype="File" expression="{table}">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The mapping table from the forest types of that field to the hazard types of the rules: a CSV written by 3.2 Make Forest-Type Mapping Table and filled by you. Empty, with the field and the table both empty: those of the ready-made table that the package ships for a forest layer it knows.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The mapping table from the forest types of that field to the hazard types of the rules: a CSV written by 3.2 Make Forest-Type Mapping Table and filled by you. Empty, with the field and the table both empty: those of the ready-made table that the package ships for a forest layer it knows.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="output" displayname="Output hazard raster" type="Optional" direction="Output" datatype="Raster Dataset" expression="{output}">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The hazard raster (GeoTIFF) to write; the structure raster (&amp;lt;name&amp;gt;_structure.tif), the records and the sheet go beside it. Empty: &amp;lt;workspace&amp;gt;\maps\&amp;lt;layer&amp;gt;_&amp;lt;year&amp;gt;_hazard.tif, or the next free name.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The hazard raster (GeoTIFF) to write; the structure raster (&amp;lt;name&amp;gt;_structure.tif), the records and the sheet go beside it. Empty: &amp;lt;workspace&amp;gt;\maps\&amp;lt;layer&amp;gt;_&amp;lt;year&amp;gt;_hazard.tif, or the next free name.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="sheet" displayname="Map sheet" type="Optional" direction="Input" datatype="Boolean" expression="{sheet}">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Also draw the map sheet: a one-page PDF, and a PNG of it, with the map, its legend with the area of each class, the inputs, the model's test, the limits and the sources.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Also draw the map sheet: a one-page PDF, and a PNG of it, with the map, its legend with the area of each class, the inputs, the model's test, the limits and the sources.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="cover_cut" displayname="Cover threshold (0-1)" type="Required" direction="Input" datatype="Double" expression="cover_cut">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The canopy cover, from 0 to 1, from which a stand counts as closed; 0.5 by default. The hazard rules were tested from 0.4 to 0.6.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The canopy cover, from 0 to 1, from which a stand counts as closed; 0.5 by default. The hazard rules were tested from 0.4 to 0.6.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="height_cut" displayname="Height threshold (m)" type="Required" direction="Input" datatype="Double" expression="height_cut">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The canopy height, in metres, from which a stand counts as tall; 8 m by default. The hazard rules were tested from 6 to 10 m.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The canopy height, in metres, from which a stand counts as tall; 8 m by default. The hazard rules were tested from 6 to 10 m.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+      <param name="grid_crs" displayname="Grid coordinate system" type="Optional" direction="Input" datatype="Coordinate System" expression="{grid_crs}">
+        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The projected coordinate system, in metres, of the 40 m grid of the map. Empty: the grid coordinate system of the LiDAR provider with the largest share of the area, else the UTM zone (WGS 84) of its centre.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The projected coordinate system, in metres, of the 40 m grid of the map. Empty: the grid coordinate system of the LiDAR provider with the largest share of the area, else the UTM zone (WGS 84) of its centre.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+      </param>
+    </parameters>
+    <summary>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Makes the structural fire hazard map of a study area for a year: predicts its structure map, gives each cell a hazard group from its canopy cover, canopy height and forest type, and draws the map sheet. Needs: a polygon layer of the study area, a model from 2.1 Train a Model, and a forest layer with its field and a mapping table from 3.2 Make Forest-Type Mapping Table (or none, for a forest layer that has a ready-made table). Writes: the hazard raster, the structure raster beside it, their records and the sheet (PDF and PNG), and adds the hazard layer and the hidden cover and height layers to the map. Structural fire hazard is the intrinsic potential of the vegetation structure under one fire scenario (Fernandes 2009): not the probability of fire, not fire danger, not an official map. Not validated in the field.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</summary>
+  </tool>
+  <dataIdInfo>
+    <idCitation>
+      <resTitle>3.3 Make Structural Fire Hazard Map</resTitle>
+    </idCitation>
+    <idPurp>Makes the structural fire hazard map of a study area for a year: predicts its structure map, gives each cell a hazard group from its canopy cover, canopy height and forest type, and draws the map sheet. Needs: a polygon layer of the study area, a model from 2.1 Train a Model, and a forest layer with its field and a mapping table from 3.2 Make Forest-Type Mapping Table (or none, for a forest layer that has a ready-made table). Writes: the hazard raster, the structure raster beside it, their records and the sheet (PDF and PNG), and adds the hazard layer and the hidden cover and height layers to the map. Structural fire hazard is the intrinsic potential of the vegetation structure under one fire scenario (Fernandes 2009): not the probability of fire, not fire danger, not an official map. Not validated in the field.</idPurp>
+  </dataIdInfo>
+  <distInfo>
+    <distributor>
+      <distorFormat>
+        <formatName>ArcToolbox Tool</formatName>
+      </distorFormat>
+    </distributor>
+  </distInfo>
+</metadata>

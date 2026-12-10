@@ -1,0 +1,96 @@
+name: Feature request
+description: Propose a new capability with tests, failure cases and performance.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the system and the evidence. Do not attribute decisions to a person.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Current version or commit the proposal builds on.
+      placeholder: "0.2.0 / 02bca3b"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Relevant modules, data and scientific question.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Observable gap and its consequence. No speculation.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Concrete steps, interfaces, algorithms or data flow.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other options and why they are less suitable.
+    validations:
+      required: false
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Binary, testable criteria.
+    validations:
+      required: true
+  - type: textarea
+    id: test_plan
+    attributes:
+      label: Test plan
+      description: Unit, integration and regression tests; name the primary test.
+    validations:
+      required: true
+  - type: textarea
+    id: failure_cases
+    attributes:
+      label: Failure cases
+      description: Failure mode and required error, warning or fallback.
+    validations:
+      required: true
+  - type: textarea
+    id: performance
+    attributes:
+      label: Performance measurement
+      description: Dataset, hardware, metric, repetitions and target or baseline.
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks and limitations
+      description: Scientific, technical, licence and maintenance risks.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Issue links, data, services, credentials or packages.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: The proposal uses impersonal, technical language.
+          required: true
+        - label: No credentials or restricted data are included.
+          required: true

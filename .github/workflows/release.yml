@@ -1,0 +1,47 @@
+name: Release
+
+# A tag v<version> builds the wheel and the sdist, checks them, installs the wheel in a clean environment,
+# runs the command and the unit tests against the installed package and attaches both files to a GitHub
+# release. The steps are those of docs/RELEASING.md.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: |
+          python -m pip install build
+          python -m build
+      - name: Check the distributions
+        run: python scripts/check_release.py dist --tag "$GITHUB_REF_NAME"
+      - name: Install the wheel in a clean environment
+        run: |
+          python -m venv "$RUNNER_TEMP/clean"
+          WHEEL=$(ls dist/*.whl)
+          "$RUNNER_TEMP/clean/bin/python" -m pip install "$WHEEL[dev,all]"
+      - name: Command
+        run: |
+          export PATH="$RUNNER_TEMP/clean/bin:$PATH"
+          cd "$(mktemp -d)"
+          sfe --help
+          SFE_CONFIG_DIR="$PWD/config" sfe config init
+      # the tests import the installed package: the source tree is not on the path of a non-editable install
+      - name: Unit tests against the installed package
+        run: |
+          export PATH="$RUNNER_TEMP/clean/bin:$PATH"
+          python -c "import structure_from_embeddings as p; assert 'site-packages' in p.__file__, p.__file__"
+          python -m pytest -q -m "not integration" -p no:cacheprovider
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes "See CHANGELOG.md."

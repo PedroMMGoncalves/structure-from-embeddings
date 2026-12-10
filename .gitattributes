@@ -1,0 +1,17 @@
+* text=auto eol=lf
+
+*.py text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.csv text eol=lf
+
+*.tif binary
+*.tiff binary
+*.las binary
+*.laz binary
+*.npz binary
+*.npy binary
+*.parquet binary
+*.gpkg binary

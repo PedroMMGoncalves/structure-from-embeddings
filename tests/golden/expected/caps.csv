@@ -1,0 +1,961 @@
+rule,position,cell_id
+"per landscape, cap 50, seed 0",0,centre:r0:c48
+"per landscape, cap 50, seed 0",1,centre:r1:c34
+"per landscape, cap 50, seed 0",2,centre:r1:c35
+"per landscape, cap 50, seed 0",3,centre:r0:c8
+"per landscape, cap 50, seed 0",4,centre:r1:c37
+"per landscape, cap 50, seed 0",5,centre:r0:c22
+"per landscape, cap 50, seed 0",6,centre:r0:c7
+"per landscape, cap 50, seed 0",7,centre:r0:c10
+"per landscape, cap 50, seed 0",8,centre:r0:c45
+"per landscape, cap 50, seed 0",9,centre:r1:c29
+"per landscape, cap 50, seed 0",10,centre:r0:c33
+"per landscape, cap 50, seed 0",11,centre:r0:c50
+"per landscape, cap 50, seed 0",12,centre:r0:c2
+"per landscape, cap 50, seed 0",13,centre:r1:c0
+"per landscape, cap 50, seed 0",14,centre:r1:c59
+"per landscape, cap 50, seed 0",15,centre:r1:c14
+"per landscape, cap 50, seed 0",16,centre:r0:c30
+"per landscape, cap 50, seed 0",17,centre:r0:c43
+"per landscape, cap 50, seed 0",18,centre:r1:c51
+"per landscape, cap 50, seed 0",19,centre:r1:c16
+"per landscape, cap 50, seed 0",20,centre:r1:c3
+"per landscape, cap 50, seed 0",21,centre:r0:c59
+"per landscape, cap 50, seed 0",22,centre:r0:c16
+"per landscape, cap 50, seed 0",23,centre:r0:c24
+"per landscape, cap 50, seed 0",24,centre:r1:c50
+"per landscape, cap 50, seed 0",25,centre:r0:c13
+"per landscape, cap 50, seed 0",26,centre:r0:c54
+"per landscape, cap 50, seed 0",27,centre:r1:c33
+"per landscape, cap 50, seed 0",28,centre:r0:c26
+"per landscape, cap 50, seed 0",29,centre:r1:c8
+"per landscape, cap 50, seed 0",30,centre:r0:c51
+"per landscape, cap 50, seed 0",31,centre:r1:c53
+"per landscape, cap 50, seed 0",32,centre:r1:c47
+"per landscape, cap 50, seed 0",33,centre:r1:c1
+"per landscape, cap 50, seed 0",34,centre:r0:c3
+"per landscape, cap 50, seed 0",35,centre:r1:c36
+"per landscape, cap 50, seed 0",36,centre:r0:c6
+"per landscape, cap 50, seed 0",37,centre:r1:c15
+"per landscape, cap 50, seed 0",38,centre:r1:c40
+"per landscape, cap 50, seed 0",39,centre:r1:c31
+"per landscape, cap 50, seed 0",40,centre:r1:c44
+"per landscape, cap 50, seed 0",41,centre:r1:c24
+"per landscape, cap 50, seed 0",42,centre:r1:c30
+"per landscape, cap 50, seed 0",43,centre:r1:c6
+"per landscape, cap 50, seed 0",44,centre:r0:c27
+"per landscape, cap 50, seed 0",45,centre:r0:c18
+"per landscape, cap 50, seed 0",46,centre:r1:c39
+"per landscape, cap 50, seed 0",47,centre:r0:c11
+"per landscape, cap 50, seed 0",48,centre:r1:c2
+"per landscape, cap 50, seed 0",49,centre:r1:c11
+"per landscape, cap 50, seed 0",50,north:r0:c48
+"per landscape, cap 50, seed 0",51,north:r1:c34
+"per landscape, cap 50, seed 0",52,north:r1:c35
+"per landscape, cap 50, seed 0",53,north:r0:c8
+"per landscape, cap 50, seed 0",54,north:r1:c37
+"per landscape, cap 50, seed 0",55,north:r0:c22
+"per landscape, cap 50, seed 0",56,north:r0:c7
+"per landscape, cap 50, seed 0",57,north:r0:c10
+"per landscape, cap 50, seed 0",58,north:r0:c45
+"per landscape, cap 50, seed 0",59,north:r1:c29
+"per landscape, cap 50, seed 0",60,north:r0:c33
+"per landscape, cap 50, seed 0",61,north:r0:c50
+"per landscape, cap 50, seed 0",62,north:r0:c2
+"per landscape, cap 50, seed 0",63,north:r1:c0
+"per landscape, cap 50, seed 0",64,north:r1:c59
+"per landscape, cap 50, seed 0",65,north:r1:c14
+"per landscape, cap 50, seed 0",66,north:r0:c30
+"per landscape, cap 50, seed 0",67,north:r0:c43
+"per landscape, cap 50, seed 0",68,north:r1:c51
+"per landscape, cap 50, seed 0",69,north:r1:c16
+"per landscape, cap 50, seed 0",70,north:r1:c3
+"per landscape, cap 50, seed 0",71,north:r0:c59
+"per landscape, cap 50, seed 0",72,north:r0:c16
+"per landscape, cap 50, seed 0",73,north:r0:c24
+"per landscape, cap 50, seed 0",74,north:r1:c50
+"per landscape, cap 50, seed 0",75,north:r0:c13
+"per landscape, cap 50, seed 0",76,north:r0:c54
+"per landscape, cap 50, seed 0",77,north:r1:c33
+"per landscape, cap 50, seed 0",78,north:r0:c26
+"per landscape, cap 50, seed 0",79,north:r1:c8
+"per landscape, cap 50, seed 0",80,north:r0:c51
+"per landscape, cap 50, seed 0",81,north:r1:c53
+"per landscape, cap 50, seed 0",82,north:r1:c47
+"per landscape, cap 50, seed 0",83,north:r1:c1
+"per landscape, cap 50, seed 0",84,north:r0:c3
+"per landscape, cap 50, seed 0",85,north:r1:c36
+"per landscape, cap 50, seed 0",86,north:r0:c6
+"per landscape, cap 50, seed 0",87,north:r1:c15
+"per landscape, cap 50, seed 0",88,north:r1:c40
+"per landscape, cap 50, seed 0",89,north:r1:c31
+"per landscape, cap 50, seed 0",90,north:r1:c44
+"per landscape, cap 50, seed 0",91,north:r1:c24
+"per landscape, cap 50, seed 0",92,north:r1:c30
+"per landscape, cap 50, seed 0",93,north:r1:c6
+"per landscape, cap 50, seed 0",94,north:r0:c27
+"per landscape, cap 50, seed 0",95,north:r0:c18
+"per landscape, cap 50, seed 0",96,north:r1:c39
+"per landscape, cap 50, seed 0",97,north:r0:c11
+"per landscape, cap 50, seed 0",98,north:r1:c2
+"per landscape, cap 50, seed 0",99,north:r1:c11
+"per landscape, cap 50, seed 0",100,south:r0:c48
+"per landscape, cap 50, seed 0",101,south:r1:c34
+"per landscape, cap 50, seed 0",102,south:r1:c35
+"per landscape, cap 50, seed 0",103,south:r0:c8
+"per landscape, cap 50, seed 0",104,south:r1:c37
+"per landscape, cap 50, seed 0",105,south:r0:c22
+"per landscape, cap 50, seed 0",106,south:r0:c7
+"per landscape, cap 50, seed 0",107,south:r0:c10
+"per landscape, cap 50, seed 0",108,south:r0:c45
+"per landscape, cap 50, seed 0",109,south:r1:c29
+"per landscape, cap 50, seed 0",110,south:r0:c33
+"per landscape, cap 50, seed 0",111,south:r0:c50
+"per landscape, cap 50, seed 0",112,south:r0:c2
+"per landscape, cap 50, seed 0",113,south:r1:c0
+"per landscape, cap 50, seed 0",114,south:r1:c59
+"per landscape, cap 50, seed 0",115,south:r1:c14
+"per landscape, cap 50, seed 0",116,south:r0:c30
+"per landscape, cap 50, seed 0",117,south:r0:c43
+"per landscape, cap 50, seed 0",118,south:r1:c51
+"per landscape, cap 50, seed 0",119,south:r1:c16
+"per landscape, cap 50, seed 0",120,south:r1:c3
+"per landscape, cap 50, seed 0",121,south:r0:c59
+"per landscape, cap 50, seed 0",122,south:r0:c16
+"per landscape, cap 50, seed 0",123,south:r0:c24
+"per landscape, cap 50, seed 0",124,south:r1:c50
+"per landscape, cap 50, seed 0",125,south:r0:c13
+"per landscape, cap 50, seed 0",126,south:r0:c54
+"per landscape, cap 50, seed 0",127,south:r1:c33
+"per landscape, cap 50, seed 0",128,south:r0:c26
+"per landscape, cap 50, seed 0",129,south:r1:c8
+"per landscape, cap 50, seed 0",130,south:r0:c51
+"per landscape, cap 50, seed 0",131,south:r1:c53
+"per landscape, cap 50, seed 0",132,south:r1:c47
+"per landscape, cap 50, seed 0",133,south:r1:c1
+"per landscape, cap 50, seed 0",134,south:r0:c3
+"per landscape, cap 50, seed 0",135,south:r1:c36
+"per landscape, cap 50, seed 0",136,south:r0:c6
+"per landscape, cap 50, seed 0",137,south:r1:c15
+"per landscape, cap 50, seed 0",138,south:r1:c40
+"per landscape, cap 50, seed 0",139,south:r1:c31
+"per landscape, cap 50, seed 0",140,south:r1:c44
+"per landscape, cap 50, seed 0",141,south:r1:c24
+"per landscape, cap 50, seed 0",142,south:r1:c30
+"per landscape, cap 50, seed 0",143,south:r1:c6
+"per landscape, cap 50, seed 0",144,south:r0:c27
+"per landscape, cap 50, seed 0",145,south:r0:c18
+"per landscape, cap 50, seed 0",146,south:r1:c39
+"per landscape, cap 50, seed 0",147,south:r0:c11
+"per landscape, cap 50, seed 0",148,south:r1:c2
+"per landscape, cap 50, seed 0",149,south:r1:c11
+"per landscape, cap 50, seed 1977",0,centre:r0:c11
+"per landscape, cap 50, seed 1977",1,centre:r1:c45
+"per landscape, cap 50, seed 1977",2,centre:r0:c58
+"per landscape, cap 50, seed 1977",3,centre:r1:c50
+"per landscape, cap 50, seed 1977",4,centre:r1:c47
+"per landscape, cap 50, seed 1977",5,centre:r0:c42
+"per landscape, cap 50, seed 1977",6,centre:r0:c54
+"per landscape, cap 50, seed 1977",7,centre:r0:c32
+"per landscape, cap 50, seed 1977",8,centre:r0:c43
+"per landscape, cap 50, seed 1977",9,centre:r1:c28
+"per landscape, cap 50, seed 1977",10,centre:r1:c53
+"per landscape, cap 50, seed 1977",11,centre:r1:c37
+"per landscape, cap 50, seed 1977",12,centre:r0:c49
+"per landscape, cap 50, seed 1977",13,centre:r0:c15
+"per landscape, cap 50, seed 1977",14,centre:r0:c14
+"per landscape, cap 50, seed 1977",15,centre:r1:c16
+"per landscape, cap 50, seed 1977",16,centre:r1:c29
+"per landscape, cap 50, seed 1977",17,centre:r0:c53
+"per landscape, cap 50, seed 1977",18,centre:r1:c59
+"per landscape, cap 50, seed 1977",19,centre:r1:c43
+"per landscape, cap 50, seed 1977",20,centre:r0:c0
+"per landscape, cap 50, seed 1977",21,centre:r0:c21
+"per landscape, cap 50, seed 1977",22,centre:r0:c56
+"per landscape, cap 50, seed 1977",23,centre:r1:c36
+"per landscape, cap 50, seed 1977",24,centre:r1:c18
+"per landscape, cap 50, seed 1977",25,centre:r0:c48
+"per landscape, cap 50, seed 1977",26,centre:r0:c41
+"per landscape, cap 50, seed 1977",27,centre:r1:c26
+"per landscape, cap 50, seed 1977",28,centre:r0:c26
+"per landscape, cap 50, seed 1977",29,centre:r1:c6
+"per landscape, cap 50, seed 1977",30,centre:r1:c34
+"per landscape, cap 50, seed 1977",31,centre:r1:c14
+"per landscape, cap 50, seed 1977",32,centre:r0:c22
+"per landscape, cap 50, seed 1977",33,centre:r0:c59
+"per landscape, cap 50, seed 1977",34,centre:r0:c44
+"per landscape, cap 50, seed 1977",35,centre:r0:c19
+"per landscape, cap 50, seed 1977",36,centre:r1:c46
+"per landscape, cap 50, seed 1977",37,centre:r1:c0
+"per landscape, cap 50, seed 1977",38,centre:r0:c20
+"per landscape, cap 50, seed 1977",39,centre:r0:c29
+"per landscape, cap 50, seed 1977",40,centre:r1:c25
+"per landscape, cap 50, seed 1977",41,centre:r1:c56
+"per landscape, cap 50, seed 1977",42,centre:r1:c10
+"per landscape, cap 50, seed 1977",43,centre:r1:c48
+"per landscape, cap 50, seed 1977",44,centre:r0:c52
+"per landscape, cap 50, seed 1977",45,centre:r1:c33
+"per landscape, cap 50, seed 1977",46,centre:r1:c3
+"per landscape, cap 50, seed 1977",47,centre:r0:c6
+"per landscape, cap 50, seed 1977",48,centre:r1:c42
+"per landscape, cap 50, seed 1977",49,centre:r0:c24
+"per landscape, cap 50, seed 1977",50,north:r0:c11
+"per landscape, cap 50, seed 1977",51,north:r1:c45
+"per landscape, cap 50, seed 1977",52,north:r0:c58
+"per landscape, cap 50, seed 1977",53,north:r1:c50
+"per landscape, cap 50, seed 1977",54,north:r1:c47
+"per landscape, cap 50, seed 1977",55,north:r0:c42
+"per landscape, cap 50, seed 1977",56,north:r0:c54
+"per landscape, cap 50, seed 1977",57,north:r0:c32
+"per landscape, cap 50, seed 1977",58,north:r0:c43
+"per landscape, cap 50, seed 1977",59,north:r1:c28
+"per landscape, cap 50, seed 1977",60,north:r1:c53
+"per landscape, cap 50, seed 1977",61,north:r1:c37
+"per landscape, cap 50, seed 1977",62,north:r0:c49
+"per landscape, cap 50, seed 1977",63,north:r0:c15
+"per landscape, cap 50, seed 1977",64,north:r0:c14
+"per landscape, cap 50, seed 1977",65,north:r1:c16
+"per landscape, cap 50, seed 1977",66,north:r1:c29
+"per landscape, cap 50, seed 1977",67,north:r0:c53
+"per landscape, cap 50, seed 1977",68,north:r1:c59
+"per landscape, cap 50, seed 1977",69,north:r1:c43
+"per landscape, cap 50, seed 1977",70,north:r0:c0
+"per landscape, cap 50, seed 1977",71,north:r0:c21
+"per landscape, cap 50, seed 1977",72,north:r0:c56
+"per landscape, cap 50, seed 1977",73,north:r1:c36
+"per landscape, cap 50, seed 1977",74,north:r1:c18
+"per landscape, cap 50, seed 1977",75,north:r0:c48
+"per landscape, cap 50, seed 1977",76,north:r0:c41
+"per landscape, cap 50, seed 1977",77,north:r1:c26
+"per landscape, cap 50, seed 1977",78,north:r0:c26
+"per landscape, cap 50, seed 1977",79,north:r1:c6
+"per landscape, cap 50, seed 1977",80,north:r1:c34
+"per landscape, cap 50, seed 1977",81,north:r1:c14
+"per landscape, cap 50, seed 1977",82,north:r0:c22
+"per landscape, cap 50, seed 1977",83,north:r0:c59
+"per landscape, cap 50, seed 1977",84,north:r0:c44
+"per landscape, cap 50, seed 1977",85,north:r0:c19
+"per landscape, cap 50, seed 1977",86,north:r1:c46
+"per landscape, cap 50, seed 1977",87,north:r1:c0
+"per landscape, cap 50, seed 1977",88,north:r0:c20
+"per landscape, cap 50, seed 1977",89,north:r0:c29
+"per landscape, cap 50, seed 1977",90,north:r1:c25
+"per landscape, cap 50, seed 1977",91,north:r1:c56
+"per landscape, cap 50, seed 1977",92,north:r1:c10
+"per landscape, cap 50, seed 1977",93,north:r1:c48
+"per landscape, cap 50, seed 1977",94,north:r0:c52
+"per landscape, cap 50, seed 1977",95,north:r1:c33
+"per landscape, cap 50, seed 1977",96,north:r1:c3
+"per landscape, cap 50, seed 1977",97,north:r0:c6
+"per landscape, cap 50, seed 1977",98,north:r1:c42
+"per landscape, cap 50, seed 1977",99,north:r0:c24
+"per landscape, cap 50, seed 1977",100,south:r0:c11
+"per landscape, cap 50, seed 1977",101,south:r1:c45
+"per landscape, cap 50, seed 1977",102,south:r0:c58
+"per landscape, cap 50, seed 1977",103,south:r1:c50
+"per landscape, cap 50, seed 1977",104,south:r1:c47
+"per landscape, cap 50, seed 1977",105,south:r0:c42
+"per landscape, cap 50, seed 1977",106,south:r0:c54
+"per landscape, cap 50, seed 1977",107,south:r0:c32
+"per landscape, cap 50, seed 1977",108,south:r0:c43
+"per landscape, cap 50, seed 1977",109,south:r1:c28
+"per landscape, cap 50, seed 1977",110,south:r1:c53
+"per landscape, cap 50, seed 1977",111,south:r1:c37
+"per landscape, cap 50, seed 1977",112,south:r0:c49
+"per landscape, cap 50, seed 1977",113,south:r0:c15
+"per landscape, cap 50, seed 1977",114,south:r0:c14
+"per landscape, cap 50, seed 1977",115,south:r1:c16
+"per landscape, cap 50, seed 1977",116,south:r1:c29
+"per landscape, cap 50, seed 1977",117,south:r0:c53
+"per landscape, cap 50, seed 1977",118,south:r1:c59
+"per landscape, cap 50, seed 1977",119,south:r1:c43
+"per landscape, cap 50, seed 1977",120,south:r0:c0
+"per landscape, cap 50, seed 1977",121,south:r0:c21
+"per landscape, cap 50, seed 1977",122,south:r0:c56
+"per landscape, cap 50, seed 1977",123,south:r1:c36
+"per landscape, cap 50, seed 1977",124,south:r1:c18
+"per landscape, cap 50, seed 1977",125,south:r0:c48
+"per landscape, cap 50, seed 1977",126,south:r0:c41
+"per landscape, cap 50, seed 1977",127,south:r1:c26
+"per landscape, cap 50, seed 1977",128,south:r0:c26
+"per landscape, cap 50, seed 1977",129,south:r1:c6
+"per landscape, cap 50, seed 1977",130,south:r1:c34
+"per landscape, cap 50, seed 1977",131,south:r1:c14
+"per landscape, cap 50, seed 1977",132,south:r0:c22
+"per landscape, cap 50, seed 1977",133,south:r0:c59
+"per landscape, cap 50, seed 1977",134,south:r0:c44
+"per landscape, cap 50, seed 1977",135,south:r0:c19
+"per landscape, cap 50, seed 1977",136,south:r1:c46
+"per landscape, cap 50, seed 1977",137,south:r1:c0
+"per landscape, cap 50, seed 1977",138,south:r0:c20
+"per landscape, cap 50, seed 1977",139,south:r0:c29
+"per landscape, cap 50, seed 1977",140,south:r1:c25
+"per landscape, cap 50, seed 1977",141,south:r1:c56
+"per landscape, cap 50, seed 1977",142,south:r1:c10
+"per landscape, cap 50, seed 1977",143,south:r1:c48
+"per landscape, cap 50, seed 1977",144,south:r0:c52
+"per landscape, cap 50, seed 1977",145,south:r1:c33
+"per landscape, cap 50, seed 1977",146,south:r1:c3
+"per landscape, cap 50, seed 1977",147,south:r0:c6
+"per landscape, cap 50, seed 1977",148,south:r1:c42
+"per landscape, cap 50, seed 1977",149,south:r0:c24
+"per landscape, cap 500 (above the size), seed 0",0,centre:r0:c48
+"per landscape, cap 500 (above the size), seed 0",1,centre:r1:c34
+"per landscape, cap 500 (above the size), seed 0",2,centre:r1:c35
+"per landscape, cap 500 (above the size), seed 0",3,centre:r0:c8
+"per landscape, cap 500 (above the size), seed 0",4,centre:r1:c37
+"per landscape, cap 500 (above the size), seed 0",5,centre:r0:c22
+"per landscape, cap 500 (above the size), seed 0",6,centre:r0:c7
+"per landscape, cap 500 (above the size), seed 0",7,centre:r0:c10
+"per landscape, cap 500 (above the size), seed 0",8,centre:r0:c45
+"per landscape, cap 500 (above the size), seed 0",9,centre:r1:c29
+"per landscape, cap 500 (above the size), seed 0",10,centre:r0:c33
+"per landscape, cap 500 (above the size), seed 0",11,centre:r0:c50
+"per landscape, cap 500 (above the size), seed 0",12,centre:r0:c2
+"per landscape, cap 500 (above the size), seed 0",13,centre:r1:c0
+"per landscape, cap 500 (above the size), seed 0",14,centre:r1:c59
+"per landscape, cap 500 (above the size), seed 0",15,centre:r1:c14
+"per landscape, cap 500 (above the size), seed 0",16,centre:r0:c30
+"per landscape, cap 500 (above the size), seed 0",17,centre:r0:c43
+"per landscape, cap 500 (above the size), seed 0",18,centre:r1:c51
+"per landscape, cap 500 (above the size), seed 0",19,centre:r1:c16
+"per landscape, cap 500 (above the size), seed 0",20,centre:r1:c3
+"per landscape, cap 500 (above the size), seed 0",21,centre:r0:c59
+"per landscape, cap 500 (above the size), seed 0",22,centre:r0:c16
+"per landscape, cap 500 (above the size), seed 0",23,centre:r0:c24
+"per landscape, cap 500 (above the size), seed 0",24,centre:r1:c50
+"per landscape, cap 500 (above the size), seed 0",25,centre:r0:c13
+"per landscape, cap 500 (above the size), seed 0",26,centre:r0:c54
+"per landscape, cap 500 (above the size), seed 0",27,centre:r1:c33
+"per landscape, cap 500 (above the size), seed 0",28,centre:r0:c26
+"per landscape, cap 500 (above the size), seed 0",29,centre:r1:c8
+"per landscape, cap 500 (above the size), seed 0",30,centre:r0:c51
+"per landscape, cap 500 (above the size), seed 0",31,centre:r1:c53
+"per landscape, cap 500 (above the size), seed 0",32,centre:r1:c47
+"per landscape, cap 500 (above the size), seed 0",33,centre:r1:c1
+"per landscape, cap 500 (above the size), seed 0",34,centre:r0:c3
+"per landscape, cap 500 (above the size), seed 0",35,centre:r1:c36
+"per landscape, cap 500 (above the size), seed 0",36,centre:r0:c6
+"per landscape, cap 500 (above the size), seed 0",37,centre:r1:c15
+"per landscape, cap 500 (above the size), seed 0",38,centre:r1:c40
+"per landscape, cap 500 (above the size), seed 0",39,centre:r1:c31
+"per landscape, cap 500 (above the size), seed 0",40,centre:r1:c44
+"per landscape, cap 500 (above the size), seed 0",41,centre:r1:c24
+"per landscape, cap 500 (above the size), seed 0",42,centre:r1:c30
+"per landscape, cap 500 (above the size), seed 0",43,centre:r1:c6
+"per landscape, cap 500 (above the size), seed 0",44,centre:r0:c27
+"per landscape, cap 500 (above the size), seed 0",45,centre:r0:c18
+"per landscape, cap 500 (above the size), seed 0",46,centre:r1:c39
+"per landscape, cap 500 (above the size), seed 0",47,centre:r0:c11
+"per landscape, cap 500 (above the size), seed 0",48,centre:r1:c2
+"per landscape, cap 500 (above the size), seed 0",49,centre:r1:c11
+"per landscape, cap 500 (above the size), seed 0",50,centre:r0:c56
+"per landscape, cap 500 (above the size), seed 0",51,centre:r1:c38
+"per landscape, cap 500 (above the size), seed 0",52,centre:r1:c26
+"per landscape, cap 500 (above the size), seed 0",53,centre:r0:c1
+"per landscape, cap 500 (above the size), seed 0",54,centre:r1:c13
+"per landscape, cap 500 (above the size), seed 0",55,centre:r0:c42
+"per landscape, cap 500 (above the size), seed 0",56,centre:r0:c41
+"per landscape, cap 500 (above the size), seed 0",57,centre:r0:c4
+"per landscape, cap 500 (above the size), seed 0",58,centre:r0:c15
+"per landscape, cap 500 (above the size), seed 0",59,centre:r0:c17
+"per landscape, cap 500 (above the size), seed 0",60,centre:r0:c52
+"per landscape, cap 500 (above the size), seed 0",61,centre:r0:c40
+"per landscape, cap 500 (above the size), seed 0",62,centre:r0:c38
+"per landscape, cap 500 (above the size), seed 0",63,centre:r0:c5
+"per landscape, cap 500 (above the size), seed 0",64,centre:r0:c53
+"per landscape, cap 500 (above the size), seed 0",65,centre:r1:c49
+"per landscape, cap 500 (above the size), seed 0",66,centre:r1:c54
+"per landscape, cap 500 (above the size), seed 0",67,centre:r0:c0
+"per landscape, cap 500 (above the size), seed 0",68,centre:r0:c34
+"per landscape, cap 500 (above the size), seed 0",69,centre:r0:c28
+"per landscape, cap 500 (above the size), seed 0",70,centre:r0:c55
+"per landscape, cap 500 (above the size), seed 0",71,centre:r0:c35
+"per landscape, cap 500 (above the size), seed 0",72,centre:r0:c23
+"per landscape, cap 500 (above the size), seed 0",73,centre:r0:c31
+"per landscape, cap 500 (above the size), seed 0",74,centre:r1:c18
+"per landscape, cap 500 (above the size), seed 0",75,centre:r0:c57
+"per landscape, cap 500 (above the size), seed 0",76,centre:r1:c32
+"per landscape, cap 500 (above the size), seed 0",77,centre:r1:c42
+"per landscape, cap 500 (above the size), seed 0",78,centre:r0:c32
+"per landscape, cap 500 (above the size), seed 0",79,centre:r1:c41
+"per landscape, cap 500 (above the size), seed 0",80,centre:r0:c14
+"per landscape, cap 500 (above the size), seed 0",81,centre:r1:c25
+"per landscape, cap 500 (above the size), seed 0",82,centre:r0:c19
+"per landscape, cap 500 (above the size), seed 0",83,centre:r0:c29
+"per landscape, cap 500 (above the size), seed 0",84,centre:r0:c49
+"per landscape, cap 500 (above the size), seed 0",85,centre:r1:c22
+"per landscape, cap 500 (above the size), seed 0",86,centre:r1:c56
+"per landscape, cap 500 (above the size), seed 0",87,centre:r1:c58
+"per landscape, cap 500 (above the size), seed 0",88,centre:r1:c19
+"per landscape, cap 500 (above the size), seed 0",89,centre:r1:c9
+"per landscape, cap 500 (above the size), seed 0",90,centre:r1:c20
+"per landscape, cap 500 (above the size), seed 0",91,centre:r0:c20
+"per landscape, cap 500 (above the size), seed 0",92,centre:r1:c52
+"per landscape, cap 500 (above the size), seed 0",93,centre:r1:c12
+"per landscape, cap 500 (above the size), seed 0",94,centre:r1:c17
+"per landscape, cap 500 (above the size), seed 0",95,centre:r0:c25
+"per landscape, cap 500 (above the size), seed 0",96,centre:r0:c37
+"per landscape, cap 500 (above the size), seed 0",97,centre:r1:c21
+"per landscape, cap 500 (above the size), seed 0",98,centre:r1:c45
+"per landscape, cap 500 (above the size), seed 0",99,centre:r0:c46
+"per landscape, cap 500 (above the size), seed 0",100,centre:r1:c48
+"per landscape, cap 500 (above the size), seed 0",101,centre:r0:c39
+"per landscape, cap 500 (above the size), seed 0",102,centre:r1:c5
+"per landscape, cap 500 (above the size), seed 0",103,centre:r0:c58
+"per landscape, cap 500 (above the size), seed 0",104,centre:r0:c12
+"per landscape, cap 500 (above the size), seed 0",105,centre:r1:c46
+"per landscape, cap 500 (above the size), seed 0",106,centre:r1:c28
+"per landscape, cap 500 (above the size), seed 0",107,centre:r1:c10
+"per landscape, cap 500 (above the size), seed 0",108,centre:r1:c27
+"per landscape, cap 500 (above the size), seed 0",109,centre:r0:c36
+"per landscape, cap 500 (above the size), seed 0",110,centre:r0:c21
+"per landscape, cap 500 (above the size), seed 0",111,centre:r1:c23
+"per landscape, cap 500 (above the size), seed 0",112,centre:r0:c9
+"per landscape, cap 500 (above the size), seed 0",113,centre:r1:c43
+"per landscape, cap 500 (above the size), seed 0",114,centre:r1:c55
+"per landscape, cap 500 (above the size), seed 0",115,centre:r1:c7
+"per landscape, cap 500 (above the size), seed 0",116,centre:r1:c4
+"per landscape, cap 500 (above the size), seed 0",117,centre:r1:c57
+"per landscape, cap 500 (above the size), seed 0",118,centre:r0:c47
+"per landscape, cap 500 (above the size), seed 0",119,centre:r0:c44
+"per landscape, cap 500 (above the size), seed 0",120,north:r0:c48
+"per landscape, cap 500 (above the size), seed 0",121,north:r1:c34
+"per landscape, cap 500 (above the size), seed 0",122,north:r1:c35
+"per landscape, cap 500 (above the size), seed 0",123,north:r0:c8
+"per landscape, cap 500 (above the size), seed 0",124,north:r1:c37
+"per landscape, cap 500 (above the size), seed 0",125,north:r0:c22
+"per landscape, cap 500 (above the size), seed 0",126,north:r0:c7
+"per landscape, cap 500 (above the size), seed 0",127,north:r0:c10
+"per landscape, cap 500 (above the size), seed 0",128,north:r0:c45
+"per landscape, cap 500 (above the size), seed 0",129,north:r1:c29
+"per landscape, cap 500 (above the size), seed 0",130,north:r0:c33
+"per landscape, cap 500 (above the size), seed 0",131,north:r0:c50
+"per landscape, cap 500 (above the size), seed 0",132,north:r0:c2
+"per landscape, cap 500 (above the size), seed 0",133,north:r1:c0
+"per landscape, cap 500 (above the size), seed 0",134,north:r1:c59
+"per landscape, cap 500 (above the size), seed 0",135,north:r1:c14
+"per landscape, cap 500 (above the size), seed 0",136,north:r0:c30
+"per landscape, cap 500 (above the size), seed 0",137,north:r0:c43
+"per landscape, cap 500 (above the size), seed 0",138,north:r1:c51
+"per landscape, cap 500 (above the size), seed 0",139,north:r1:c16
+"per landscape, cap 500 (above the size), seed 0",140,north:r1:c3
+"per landscape, cap 500 (above the size), seed 0",141,north:r0:c59
+"per landscape, cap 500 (above the size), seed 0",142,north:r0:c16
+"per landscape, cap 500 (above the size), seed 0",143,north:r0:c24
+"per landscape, cap 500 (above the size), seed 0",144,north:r1:c50
+"per landscape, cap 500 (above the size), seed 0",145,north:r0:c13
+"per landscape, cap 500 (above the size), seed 0",146,north:r0:c54
+"per landscape, cap 500 (above the size), seed 0",147,north:r1:c33
+"per landscape, cap 500 (above the size), seed 0",148,north:r0:c26
+"per landscape, cap 500 (above the size), seed 0",149,north:r1:c8
+"per landscape, cap 500 (above the size), seed 0",150,north:r0:c51
+"per landscape, cap 500 (above the size), seed 0",151,north:r1:c53
+"per landscape, cap 500 (above the size), seed 0",152,north:r1:c47
+"per landscape, cap 500 (above the size), seed 0",153,north:r1:c1
+"per landscape, cap 500 (above the size), seed 0",154,north:r0:c3
+"per landscape, cap 500 (above the size), seed 0",155,north:r1:c36
+"per landscape, cap 500 (above the size), seed 0",156,north:r0:c6
+"per landscape, cap 500 (above the size), seed 0",157,north:r1:c15
+"per landscape, cap 500 (above the size), seed 0",158,north:r1:c40
+"per landscape, cap 500 (above the size), seed 0",159,north:r1:c31
+"per landscape, cap 500 (above the size), seed 0",160,north:r1:c44
+"per landscape, cap 500 (above the size), seed 0",161,north:r1:c24
+"per landscape, cap 500 (above the size), seed 0",162,north:r1:c30
+"per landscape, cap 500 (above the size), seed 0",163,north:r1:c6
+"per landscape, cap 500 (above the size), seed 0",164,north:r0:c27
+"per landscape, cap 500 (above the size), seed 0",165,north:r0:c18
+"per landscape, cap 500 (above the size), seed 0",166,north:r1:c39
+"per landscape, cap 500 (above the size), seed 0",167,north:r0:c11
+"per landscape, cap 500 (above the size), seed 0",168,north:r1:c2
+"per landscape, cap 500 (above the size), seed 0",169,north:r1:c11
+"per landscape, cap 500 (above the size), seed 0",170,north:r0:c56
+"per landscape, cap 500 (above the size), seed 0",171,north:r1:c38
+"per landscape, cap 500 (above the size), seed 0",172,north:r1:c26
+"per landscape, cap 500 (above the size), seed 0",173,north:r0:c1
+"per landscape, cap 500 (above the size), seed 0",174,north:r1:c13
+"per landscape, cap 500 (above the size), seed 0",175,north:r0:c42
+"per landscape, cap 500 (above the size), seed 0",176,north:r0:c41
+"per landscape, cap 500 (above the size), seed 0",177,north:r0:c4
+"per landscape, cap 500 (above the size), seed 0",178,north:r0:c15
+"per landscape, cap 500 (above the size), seed 0",179,north:r0:c17
+"per landscape, cap 500 (above the size), seed 0",180,north:r0:c52
+"per landscape, cap 500 (above the size), seed 0",181,north:r0:c40
+"per landscape, cap 500 (above the size), seed 0",182,north:r0:c38
+"per landscape, cap 500 (above the size), seed 0",183,north:r0:c5
+"per landscape, cap 500 (above the size), seed 0",184,north:r0:c53
+"per landscape, cap 500 (above the size), seed 0",185,north:r1:c49
+"per landscape, cap 500 (above the size), seed 0",186,north:r1:c54
+"per landscape, cap 500 (above the size), seed 0",187,north:r0:c0
+"per landscape, cap 500 (above the size), seed 0",188,north:r0:c34
+"per landscape, cap 500 (above the size), seed 0",189,north:r0:c28
+"per landscape, cap 500 (above the size), seed 0",190,north:r0:c55
+"per landscape, cap 500 (above the size), seed 0",191,north:r0:c35
+"per landscape, cap 500 (above the size), seed 0",192,north:r0:c23
+"per landscape, cap 500 (above the size), seed 0",193,north:r0:c31
+"per landscape, cap 500 (above the size), seed 0",194,north:r1:c18
+"per landscape, cap 500 (above the size), seed 0",195,north:r0:c57
+"per landscape, cap 500 (above the size), seed 0",196,north:r1:c32
+"per landscape, cap 500 (above the size), seed 0",197,north:r1:c42
+"per landscape, cap 500 (above the size), seed 0",198,north:r0:c32
+"per landscape, cap 500 (above the size), seed 0",199,north:r1:c41
+"per landscape, cap 500 (above the size), seed 0",200,north:r0:c14
+"per landscape, cap 500 (above the size), seed 0",201,north:r1:c25
+"per landscape, cap 500 (above the size), seed 0",202,north:r0:c19
+"per landscape, cap 500 (above the size), seed 0",203,north:r0:c29
+"per landscape, cap 500 (above the size), seed 0",204,north:r0:c49
+"per landscape, cap 500 (above the size), seed 0",205,north:r1:c22
+"per landscape, cap 500 (above the size), seed 0",206,north:r1:c56
+"per landscape, cap 500 (above the size), seed 0",207,north:r1:c58
+"per landscape, cap 500 (above the size), seed 0",208,north:r1:c19
+"per landscape, cap 500 (above the size), seed 0",209,north:r1:c9
+"per landscape, cap 500 (above the size), seed 0",210,north:r1:c20
+"per landscape, cap 500 (above the size), seed 0",211,north:r0:c20
+"per landscape, cap 500 (above the size), seed 0",212,north:r1:c52
+"per landscape, cap 500 (above the size), seed 0",213,north:r1:c12
+"per landscape, cap 500 (above the size), seed 0",214,north:r1:c17
+"per landscape, cap 500 (above the size), seed 0",215,north:r0:c25
+"per landscape, cap 500 (above the size), seed 0",216,north:r0:c37
+"per landscape, cap 500 (above the size), seed 0",217,north:r1:c21
+"per landscape, cap 500 (above the size), seed 0",218,north:r1:c45
+"per landscape, cap 500 (above the size), seed 0",219,north:r0:c46
+"per landscape, cap 500 (above the size), seed 0",220,north:r1:c48
+"per landscape, cap 500 (above the size), seed 0",221,north:r0:c39
+"per landscape, cap 500 (above the size), seed 0",222,north:r1:c5
+"per landscape, cap 500 (above the size), seed 0",223,north:r0:c58
+"per landscape, cap 500 (above the size), seed 0",224,north:r0:c12
+"per landscape, cap 500 (above the size), seed 0",225,north:r1:c46
+"per landscape, cap 500 (above the size), seed 0",226,north:r1:c28
+"per landscape, cap 500 (above the size), seed 0",227,north:r1:c10
+"per landscape, cap 500 (above the size), seed 0",228,north:r1:c27
+"per landscape, cap 500 (above the size), seed 0",229,north:r0:c36
+"per landscape, cap 500 (above the size), seed 0",230,north:r0:c21
+"per landscape, cap 500 (above the size), seed 0",231,north:r1:c23
+"per landscape, cap 500 (above the size), seed 0",232,north:r0:c9
+"per landscape, cap 500 (above the size), seed 0",233,north:r1:c43
+"per landscape, cap 500 (above the size), seed 0",234,north:r1:c55
+"per landscape, cap 500 (above the size), seed 0",235,north:r1:c7
+"per landscape, cap 500 (above the size), seed 0",236,north:r1:c4
+"per landscape, cap 500 (above the size), seed 0",237,north:r1:c57
+"per landscape, cap 500 (above the size), seed 0",238,north:r0:c47
+"per landscape, cap 500 (above the size), seed 0",239,north:r0:c44
+"per landscape, cap 500 (above the size), seed 0",240,south:r0:c48
+"per landscape, cap 500 (above the size), seed 0",241,south:r1:c34
+"per landscape, cap 500 (above the size), seed 0",242,south:r1:c35
+"per landscape, cap 500 (above the size), seed 0",243,south:r0:c8
+"per landscape, cap 500 (above the size), seed 0",244,south:r1:c37
+"per landscape, cap 500 (above the size), seed 0",245,south:r0:c22
+"per landscape, cap 500 (above the size), seed 0",246,south:r0:c7
+"per landscape, cap 500 (above the size), seed 0",247,south:r0:c10
+"per landscape, cap 500 (above the size), seed 0",248,south:r0:c45
+"per landscape, cap 500 (above the size), seed 0",249,south:r1:c29
+"per landscape, cap 500 (above the size), seed 0",250,south:r0:c33
+"per landscape, cap 500 (above the size), seed 0",251,south:r0:c50
+"per landscape, cap 500 (above the size), seed 0",252,south:r0:c2
+"per landscape, cap 500 (above the size), seed 0",253,south:r1:c0
+"per landscape, cap 500 (above the size), seed 0",254,south:r1:c59
+"per landscape, cap 500 (above the size), seed 0",255,south:r1:c14
+"per landscape, cap 500 (above the size), seed 0",256,south:r0:c30
+"per landscape, cap 500 (above the size), seed 0",257,south:r0:c43
+"per landscape, cap 500 (above the size), seed 0",258,south:r1:c51
+"per landscape, cap 500 (above the size), seed 0",259,south:r1:c16
+"per landscape, cap 500 (above the size), seed 0",260,south:r1:c3
+"per landscape, cap 500 (above the size), seed 0",261,south:r0:c59
+"per landscape, cap 500 (above the size), seed 0",262,south:r0:c16
+"per landscape, cap 500 (above the size), seed 0",263,south:r0:c24
+"per landscape, cap 500 (above the size), seed 0",264,south:r1:c50
+"per landscape, cap 500 (above the size), seed 0",265,south:r0:c13
+"per landscape, cap 500 (above the size), seed 0",266,south:r0:c54
+"per landscape, cap 500 (above the size), seed 0",267,south:r1:c33
+"per landscape, cap 500 (above the size), seed 0",268,south:r0:c26
+"per landscape, cap 500 (above the size), seed 0",269,south:r1:c8
+"per landscape, cap 500 (above the size), seed 0",270,south:r0:c51
+"per landscape, cap 500 (above the size), seed 0",271,south:r1:c53
+"per landscape, cap 500 (above the size), seed 0",272,south:r1:c47
+"per landscape, cap 500 (above the size), seed 0",273,south:r1:c1
+"per landscape, cap 500 (above the size), seed 0",274,south:r0:c3
+"per landscape, cap 500 (above the size), seed 0",275,south:r1:c36
+"per landscape, cap 500 (above the size), seed 0",276,south:r0:c6
+"per landscape, cap 500 (above the size), seed 0",277,south:r1:c15
+"per landscape, cap 500 (above the size), seed 0",278,south:r1:c40
+"per landscape, cap 500 (above the size), seed 0",279,south:r1:c31
+"per landscape, cap 500 (above the size), seed 0",280,south:r1:c44
+"per landscape, cap 500 (above the size), seed 0",281,south:r1:c24
+"per landscape, cap 500 (above the size), seed 0",282,south:r1:c30
+"per landscape, cap 500 (above the size), seed 0",283,south:r1:c6
+"per landscape, cap 500 (above the size), seed 0",284,south:r0:c27
+"per landscape, cap 500 (above the size), seed 0",285,south:r0:c18
+"per landscape, cap 500 (above the size), seed 0",286,south:r1:c39
+"per landscape, cap 500 (above the size), seed 0",287,south:r0:c11
+"per landscape, cap 500 (above the size), seed 0",288,south:r1:c2
+"per landscape, cap 500 (above the size), seed 0",289,south:r1:c11
+"per landscape, cap 500 (above the size), seed 0",290,south:r0:c56
+"per landscape, cap 500 (above the size), seed 0",291,south:r1:c38
+"per landscape, cap 500 (above the size), seed 0",292,south:r1:c26
+"per landscape, cap 500 (above the size), seed 0",293,south:r0:c1
+"per landscape, cap 500 (above the size), seed 0",294,south:r1:c13
+"per landscape, cap 500 (above the size), seed 0",295,south:r0:c42
+"per landscape, cap 500 (above the size), seed 0",296,south:r0:c41
+"per landscape, cap 500 (above the size), seed 0",297,south:r0:c4
+"per landscape, cap 500 (above the size), seed 0",298,south:r0:c15
+"per landscape, cap 500 (above the size), seed 0",299,south:r0:c17
+"per landscape, cap 500 (above the size), seed 0",300,south:r0:c52
+"per landscape, cap 500 (above the size), seed 0",301,south:r0:c40
+"per landscape, cap 500 (above the size), seed 0",302,south:r0:c38
+"per landscape, cap 500 (above the size), seed 0",303,south:r0:c5
+"per landscape, cap 500 (above the size), seed 0",304,south:r0:c53
+"per landscape, cap 500 (above the size), seed 0",305,south:r1:c49
+"per landscape, cap 500 (above the size), seed 0",306,south:r1:c54
+"per landscape, cap 500 (above the size), seed 0",307,south:r0:c0
+"per landscape, cap 500 (above the size), seed 0",308,south:r0:c34
+"per landscape, cap 500 (above the size), seed 0",309,south:r0:c28
+"per landscape, cap 500 (above the size), seed 0",310,south:r0:c55
+"per landscape, cap 500 (above the size), seed 0",311,south:r0:c35
+"per landscape, cap 500 (above the size), seed 0",312,south:r0:c23
+"per landscape, cap 500 (above the size), seed 0",313,south:r0:c31
+"per landscape, cap 500 (above the size), seed 0",314,south:r1:c18
+"per landscape, cap 500 (above the size), seed 0",315,south:r0:c57
+"per landscape, cap 500 (above the size), seed 0",316,south:r1:c32
+"per landscape, cap 500 (above the size), seed 0",317,south:r1:c42
+"per landscape, cap 500 (above the size), seed 0",318,south:r0:c32
+"per landscape, cap 500 (above the size), seed 0",319,south:r1:c41
+"per landscape, cap 500 (above the size), seed 0",320,south:r0:c14
+"per landscape, cap 500 (above the size), seed 0",321,south:r1:c25
+"per landscape, cap 500 (above the size), seed 0",322,south:r0:c19
+"per landscape, cap 500 (above the size), seed 0",323,south:r0:c29
+"per landscape, cap 500 (above the size), seed 0",324,south:r0:c49
+"per landscape, cap 500 (above the size), seed 0",325,south:r1:c22
+"per landscape, cap 500 (above the size), seed 0",326,south:r1:c56
+"per landscape, cap 500 (above the size), seed 0",327,south:r1:c58
+"per landscape, cap 500 (above the size), seed 0",328,south:r1:c19
+"per landscape, cap 500 (above the size), seed 0",329,south:r1:c9
+"per landscape, cap 500 (above the size), seed 0",330,south:r1:c20
+"per landscape, cap 500 (above the size), seed 0",331,south:r0:c20
+"per landscape, cap 500 (above the size), seed 0",332,south:r1:c52
+"per landscape, cap 500 (above the size), seed 0",333,south:r1:c12
+"per landscape, cap 500 (above the size), seed 0",334,south:r1:c17
+"per landscape, cap 500 (above the size), seed 0",335,south:r0:c25
+"per landscape, cap 500 (above the size), seed 0",336,south:r0:c37
+"per landscape, cap 500 (above the size), seed 0",337,south:r1:c21
+"per landscape, cap 500 (above the size), seed 0",338,south:r1:c45
+"per landscape, cap 500 (above the size), seed 0",339,south:r0:c46
+"per landscape, cap 500 (above the size), seed 0",340,south:r1:c48
+"per landscape, cap 500 (above the size), seed 0",341,south:r0:c39
+"per landscape, cap 500 (above the size), seed 0",342,south:r1:c5
+"per landscape, cap 500 (above the size), seed 0",343,south:r0:c58
+"per landscape, cap 500 (above the size), seed 0",344,south:r0:c12
+"per landscape, cap 500 (above the size), seed 0",345,south:r1:c46
+"per landscape, cap 500 (above the size), seed 0",346,south:r1:c28
+"per landscape, cap 500 (above the size), seed 0",347,south:r1:c10
+"per landscape, cap 500 (above the size), seed 0",348,south:r1:c27
+"per landscape, cap 500 (above the size), seed 0",349,south:r0:c36
+"per landscape, cap 500 (above the size), seed 0",350,south:r0:c21
+"per landscape, cap 500 (above the size), seed 0",351,south:r1:c23
+"per landscape, cap 500 (above the size), seed 0",352,south:r0:c9
+"per landscape, cap 500 (above the size), seed 0",353,south:r1:c43
+"per landscape, cap 500 (above the size), seed 0",354,south:r1:c55
+"per landscape, cap 500 (above the size), seed 0",355,south:r1:c7
+"per landscape, cap 500 (above the size), seed 0",356,south:r1:c4
+"per landscape, cap 500 (above the size), seed 0",357,south:r1:c57
+"per landscape, cap 500 (above the size), seed 0",358,south:r0:c47
+"per landscape, cap 500 (above the size), seed 0",359,south:r0:c44
+"update pairs, cap 50, seed 1977",0,centre:r0:c11
+"update pairs, cap 50, seed 1977",1,centre:r1:c45
+"update pairs, cap 50, seed 1977",2,centre:r0:c58
+"update pairs, cap 50, seed 1977",3,centre:r1:c50
+"update pairs, cap 50, seed 1977",4,centre:r1:c47
+"update pairs, cap 50, seed 1977",5,centre:r0:c42
+"update pairs, cap 50, seed 1977",6,centre:r0:c54
+"update pairs, cap 50, seed 1977",7,centre:r0:c32
+"update pairs, cap 50, seed 1977",8,centre:r0:c43
+"update pairs, cap 50, seed 1977",9,centre:r1:c28
+"update pairs, cap 50, seed 1977",10,centre:r1:c53
+"update pairs, cap 50, seed 1977",11,centre:r1:c37
+"update pairs, cap 50, seed 1977",12,centre:r0:c49
+"update pairs, cap 50, seed 1977",13,centre:r0:c15
+"update pairs, cap 50, seed 1977",14,centre:r0:c14
+"update pairs, cap 50, seed 1977",15,centre:r1:c16
+"update pairs, cap 50, seed 1977",16,centre:r1:c29
+"update pairs, cap 50, seed 1977",17,centre:r0:c53
+"update pairs, cap 50, seed 1977",18,centre:r1:c59
+"update pairs, cap 50, seed 1977",19,centre:r1:c43
+"update pairs, cap 50, seed 1977",20,centre:r0:c0
+"update pairs, cap 50, seed 1977",21,centre:r0:c21
+"update pairs, cap 50, seed 1977",22,centre:r0:c56
+"update pairs, cap 50, seed 1977",23,centre:r1:c36
+"update pairs, cap 50, seed 1977",24,centre:r1:c18
+"update pairs, cap 50, seed 1977",25,centre:r0:c48
+"update pairs, cap 50, seed 1977",26,centre:r0:c41
+"update pairs, cap 50, seed 1977",27,centre:r1:c26
+"update pairs, cap 50, seed 1977",28,centre:r0:c26
+"update pairs, cap 50, seed 1977",29,centre:r1:c6
+"update pairs, cap 50, seed 1977",30,centre:r1:c34
+"update pairs, cap 50, seed 1977",31,centre:r1:c14
+"update pairs, cap 50, seed 1977",32,centre:r0:c22
+"update pairs, cap 50, seed 1977",33,centre:r0:c59
+"update pairs, cap 50, seed 1977",34,centre:r0:c44
+"update pairs, cap 50, seed 1977",35,centre:r0:c19
+"update pairs, cap 50, seed 1977",36,centre:r1:c46
+"update pairs, cap 50, seed 1977",37,centre:r1:c0
+"update pairs, cap 50, seed 1977",38,centre:r0:c20
+"update pairs, cap 50, seed 1977",39,centre:r0:c29
+"update pairs, cap 50, seed 1977",40,centre:r1:c25
+"update pairs, cap 50, seed 1977",41,centre:r1:c56
+"update pairs, cap 50, seed 1977",42,centre:r1:c10
+"update pairs, cap 50, seed 1977",43,centre:r1:c48
+"update pairs, cap 50, seed 1977",44,centre:r0:c52
+"update pairs, cap 50, seed 1977",45,centre:r1:c33
+"update pairs, cap 50, seed 1977",46,centre:r1:c3
+"update pairs, cap 50, seed 1977",47,centre:r0:c6
+"update pairs, cap 50, seed 1977",48,centre:r1:c42
+"update pairs, cap 50, seed 1977",49,centre:r0:c24
+"update pairs, cap 50, seed 1977",50,north:r0:c11
+"update pairs, cap 50, seed 1977",51,north:r1:c45
+"update pairs, cap 50, seed 1977",52,north:r0:c58
+"update pairs, cap 50, seed 1977",53,north:r1:c50
+"update pairs, cap 50, seed 1977",54,north:r1:c47
+"update pairs, cap 50, seed 1977",55,north:r0:c42
+"update pairs, cap 50, seed 1977",56,north:r0:c54
+"update pairs, cap 50, seed 1977",57,north:r0:c32
+"update pairs, cap 50, seed 1977",58,north:r0:c43
+"update pairs, cap 50, seed 1977",59,north:r1:c28
+"update pairs, cap 50, seed 1977",60,north:r1:c53
+"update pairs, cap 50, seed 1977",61,north:r1:c37
+"update pairs, cap 50, seed 1977",62,north:r0:c49
+"update pairs, cap 50, seed 1977",63,north:r0:c15
+"update pairs, cap 50, seed 1977",64,north:r0:c14
+"update pairs, cap 50, seed 1977",65,north:r1:c16
+"update pairs, cap 50, seed 1977",66,north:r1:c29
+"update pairs, cap 50, seed 1977",67,north:r0:c53
+"update pairs, cap 50, seed 1977",68,north:r1:c59
+"update pairs, cap 50, seed 1977",69,north:r1:c43
+"update pairs, cap 50, seed 1977",70,north:r0:c0
+"update pairs, cap 50, seed 1977",71,north:r0:c21
+"update pairs, cap 50, seed 1977",72,north:r0:c56
+"update pairs, cap 50, seed 1977",73,north:r1:c36
+"update pairs, cap 50, seed 1977",74,north:r1:c18
+"update pairs, cap 50, seed 1977",75,north:r0:c48
+"update pairs, cap 50, seed 1977",76,north:r0:c41
+"update pairs, cap 50, seed 1977",77,north:r1:c26
+"update pairs, cap 50, seed 1977",78,north:r0:c26
+"update pairs, cap 50, seed 1977",79,north:r1:c6
+"update pairs, cap 50, seed 1977",80,north:r1:c34
+"update pairs, cap 50, seed 1977",81,north:r1:c14
+"update pairs, cap 50, seed 1977",82,north:r0:c22
+"update pairs, cap 50, seed 1977",83,north:r0:c59
+"update pairs, cap 50, seed 1977",84,north:r0:c44
+"update pairs, cap 50, seed 1977",85,north:r0:c19
+"update pairs, cap 50, seed 1977",86,north:r1:c46
+"update pairs, cap 50, seed 1977",87,north:r1:c0
+"update pairs, cap 50, seed 1977",88,north:r0:c20
+"update pairs, cap 50, seed 1977",89,north:r0:c29
+"update pairs, cap 50, seed 1977",90,north:r1:c25
+"update pairs, cap 50, seed 1977",91,north:r1:c56
+"update pairs, cap 50, seed 1977",92,north:r1:c10
+"update pairs, cap 50, seed 1977",93,north:r1:c48
+"update pairs, cap 50, seed 1977",94,north:r0:c52
+"update pairs, cap 50, seed 1977",95,north:r1:c33
+"update pairs, cap 50, seed 1977",96,north:r1:c3
+"update pairs, cap 50, seed 1977",97,north:r0:c6
+"update pairs, cap 50, seed 1977",98,north:r1:c42
+"update pairs, cap 50, seed 1977",99,north:r0:c24
+"update pairs, cap 50, seed 1977",100,south:r0:c11
+"update pairs, cap 50, seed 1977",101,south:r1:c45
+"update pairs, cap 50, seed 1977",102,south:r0:c58
+"update pairs, cap 50, seed 1977",103,south:r1:c50
+"update pairs, cap 50, seed 1977",104,south:r1:c47
+"update pairs, cap 50, seed 1977",105,south:r0:c42
+"update pairs, cap 50, seed 1977",106,south:r0:c54
+"update pairs, cap 50, seed 1977",107,south:r0:c32
+"update pairs, cap 50, seed 1977",108,south:r0:c43
+"update pairs, cap 50, seed 1977",109,south:r1:c28
+"update pairs, cap 50, seed 1977",110,south:r1:c53
+"update pairs, cap 50, seed 1977",111,south:r1:c37
+"update pairs, cap 50, seed 1977",112,south:r0:c49
+"update pairs, cap 50, seed 1977",113,south:r0:c15
+"update pairs, cap 50, seed 1977",114,south:r0:c14
+"update pairs, cap 50, seed 1977",115,south:r1:c16
+"update pairs, cap 50, seed 1977",116,south:r1:c29
+"update pairs, cap 50, seed 1977",117,south:r0:c53
+"update pairs, cap 50, seed 1977",118,south:r1:c59
+"update pairs, cap 50, seed 1977",119,south:r1:c43
+"update pairs, cap 50, seed 1977",120,south:r0:c0
+"update pairs, cap 50, seed 1977",121,south:r0:c21
+"update pairs, cap 50, seed 1977",122,south:r0:c56
+"update pairs, cap 50, seed 1977",123,south:r1:c36
+"update pairs, cap 50, seed 1977",124,south:r1:c18
+"update pairs, cap 50, seed 1977",125,south:r0:c48
+"update pairs, cap 50, seed 1977",126,south:r0:c41
+"update pairs, cap 50, seed 1977",127,south:r1:c26
+"update pairs, cap 50, seed 1977",128,south:r0:c26
+"update pairs, cap 50, seed 1977",129,south:r1:c6
+"update pairs, cap 50, seed 1977",130,south:r1:c34
+"update pairs, cap 50, seed 1977",131,south:r1:c14
+"update pairs, cap 50, seed 1977",132,south:r0:c22
+"update pairs, cap 50, seed 1977",133,south:r0:c59
+"update pairs, cap 50, seed 1977",134,south:r0:c44
+"update pairs, cap 50, seed 1977",135,south:r0:c19
+"update pairs, cap 50, seed 1977",136,south:r1:c46
+"update pairs, cap 50, seed 1977",137,south:r1:c0
+"update pairs, cap 50, seed 1977",138,south:r0:c20
+"update pairs, cap 50, seed 1977",139,south:r0:c29
+"update pairs, cap 50, seed 1977",140,south:r1:c25
+"update pairs, cap 50, seed 1977",141,south:r1:c56
+"update pairs, cap 50, seed 1977",142,south:r1:c10
+"update pairs, cap 50, seed 1977",143,south:r1:c48
+"update pairs, cap 50, seed 1977",144,south:r0:c52
+"update pairs, cap 50, seed 1977",145,south:r1:c33
+"update pairs, cap 50, seed 1977",146,south:r1:c3
+"update pairs, cap 50, seed 1977",147,south:r0:c6
+"update pairs, cap 50, seed 1977",148,south:r1:c42
+"update pairs, cap 50, seed 1977",149,south:r0:c24
+"reliability member 1, draws centre south centre, cap 50",0,centre:r1:c11
+"reliability member 1, draws centre south centre, cap 50",1,centre:r1:c39
+"reliability member 1, draws centre south centre, cap 50",2,centre:r1:c57
+"reliability member 1, draws centre south centre, cap 50",3,centre:r0:c41
+"reliability member 1, draws centre south centre, cap 50",4,centre:r1:c35
+"reliability member 1, draws centre south centre, cap 50",5,centre:r0:c30
+"reliability member 1, draws centre south centre, cap 50",6,centre:r1:c10
+"reliability member 1, draws centre south centre, cap 50",7,centre:r0:c13
+"reliability member 1, draws centre south centre, cap 50",8,centre:r1:c26
+"reliability member 1, draws centre south centre, cap 50",9,centre:r1:c16
+"reliability member 1, draws centre south centre, cap 50",10,centre:r0:c18
+"reliability member 1, draws centre south centre, cap 50",11,centre:r0:c0
+"reliability member 1, draws centre south centre, cap 50",12,centre:r1:c58
+"reliability member 1, draws centre south centre, cap 50",13,centre:r0:c5
+"reliability member 1, draws centre south centre, cap 50",14,centre:r0:c51
+"reliability member 1, draws centre south centre, cap 50",15,centre:r1:c3
+"reliability member 1, draws centre south centre, cap 50",16,centre:r1:c32
+"reliability member 1, draws centre south centre, cap 50",17,centre:r0:c3
+"reliability member 1, draws centre south centre, cap 50",18,centre:r1:c55
+"reliability member 1, draws centre south centre, cap 50",19,centre:r1:c36
+"reliability member 1, draws centre south centre, cap 50",20,centre:r0:c59
+"reliability member 1, draws centre south centre, cap 50",21,centre:r1:c49
+"reliability member 1, draws centre south centre, cap 50",22,centre:r0:c4
+"reliability member 1, draws centre south centre, cap 50",23,centre:r0:c6
+"reliability member 1, draws centre south centre, cap 50",24,centre:r1:c6
+"reliability member 1, draws centre south centre, cap 50",25,centre:r1:c19
+"reliability member 1, draws centre south centre, cap 50",26,centre:r1:c52
+"reliability member 1, draws centre south centre, cap 50",27,centre:r1:c13
+"reliability member 1, draws centre south centre, cap 50",28,centre:r1:c2
+"reliability member 1, draws centre south centre, cap 50",29,centre:r1:c45
+"reliability member 1, draws centre south centre, cap 50",30,centre:r0:c29
+"reliability member 1, draws centre south centre, cap 50",31,centre:r1:c28
+"reliability member 1, draws centre south centre, cap 50",32,centre:r0:c17
+"reliability member 1, draws centre south centre, cap 50",33,centre:r0:c32
+"reliability member 1, draws centre south centre, cap 50",34,centre:r0:c55
+"reliability member 1, draws centre south centre, cap 50",35,centre:r0:c35
+"reliability member 1, draws centre south centre, cap 50",36,centre:r0:c2
+"reliability member 1, draws centre south centre, cap 50",37,centre:r1:c43
+"reliability member 1, draws centre south centre, cap 50",38,centre:r0:c34
+"reliability member 1, draws centre south centre, cap 50",39,centre:r1:c46
+"reliability member 1, draws centre south centre, cap 50",40,centre:r1:c47
+"reliability member 1, draws centre south centre, cap 50",41,centre:r1:c51
+"reliability member 1, draws centre south centre, cap 50",42,centre:r0:c9
+"reliability member 1, draws centre south centre, cap 50",43,centre:r1:c59
+"reliability member 1, draws centre south centre, cap 50",44,centre:r0:c40
+"reliability member 1, draws centre south centre, cap 50",45,centre:r1:c37
+"reliability member 1, draws centre south centre, cap 50",46,centre:r0:c16
+"reliability member 1, draws centre south centre, cap 50",47,centre:r0:c12
+"reliability member 1, draws centre south centre, cap 50",48,centre:r0:c23
+"reliability member 1, draws centre south centre, cap 50",49,centre:r0:c22
+"reliability member 1, draws centre south centre, cap 50",50,south:r1:c26
+"reliability member 1, draws centre south centre, cap 50",51,south:r0:c30
+"reliability member 1, draws centre south centre, cap 50",52,south:r1:c40
+"reliability member 1, draws centre south centre, cap 50",53,south:r0:c11
+"reliability member 1, draws centre south centre, cap 50",54,south:r1:c55
+"reliability member 1, draws centre south centre, cap 50",55,south:r1:c27
+"reliability member 1, draws centre south centre, cap 50",56,south:r0:c25
+"reliability member 1, draws centre south centre, cap 50",57,south:r1:c28
+"reliability member 1, draws centre south centre, cap 50",58,south:r0:c39
+"reliability member 1, draws centre south centre, cap 50",59,south:r0:c3
+"reliability member 1, draws centre south centre, cap 50",60,south:r0:c46
+"reliability member 1, draws centre south centre, cap 50",61,south:r0:c47
+"reliability member 1, draws centre south centre, cap 50",62,south:r0:c12
+"reliability member 1, draws centre south centre, cap 50",63,south:r1:c22
+"reliability member 1, draws centre south centre, cap 50",64,south:r1:c15
+"reliability member 1, draws centre south centre, cap 50",65,south:r1:c20
+"reliability member 1, draws centre south centre, cap 50",66,south:r1:c39
+"reliability member 1, draws centre south centre, cap 50",67,south:r0:c16
+"reliability member 1, draws centre south centre, cap 50",68,south:r1:c7
+"reliability member 1, draws centre south centre, cap 50",69,south:r0:c23
+"reliability member 1, draws centre south centre, cap 50",70,south:r1:c45
+"reliability member 1, draws centre south centre, cap 50",71,south:r1:c41
+"reliability member 1, draws centre south centre, cap 50",72,south:r1:c13
+"reliability member 1, draws centre south centre, cap 50",73,south:r0:c32
+"reliability member 1, draws centre south centre, cap 50",74,south:r0:c6
+"reliability member 1, draws centre south centre, cap 50",75,south:r1:c31
+"reliability member 1, draws centre south centre, cap 50",76,south:r0:c0
+"reliability member 1, draws centre south centre, cap 50",77,south:r1:c33
+"reliability member 1, draws centre south centre, cap 50",78,south:r0:c8
+"reliability member 1, draws centre south centre, cap 50",79,south:r1:c4
+"reliability member 1, draws centre south centre, cap 50",80,south:r1:c53
+"reliability member 1, draws centre south centre, cap 50",81,south:r1:c16
+"reliability member 1, draws centre south centre, cap 50",82,south:r1:c30
+"reliability member 1, draws centre south centre, cap 50",83,south:r0:c9
+"reliability member 1, draws centre south centre, cap 50",84,south:r0:c56
+"reliability member 1, draws centre south centre, cap 50",85,south:r0:c22
+"reliability member 1, draws centre south centre, cap 50",86,south:r0:c41
+"reliability member 1, draws centre south centre, cap 50",87,south:r1:c51
+"reliability member 1, draws centre south centre, cap 50",88,south:r0:c27
+"reliability member 1, draws centre south centre, cap 50",89,south:r1:c50
+"reliability member 1, draws centre south centre, cap 50",90,south:r0:c13
+"reliability member 1, draws centre south centre, cap 50",91,south:r1:c29
+"reliability member 1, draws centre south centre, cap 50",92,south:r0:c45
+"reliability member 1, draws centre south centre, cap 50",93,south:r1:c5
+"reliability member 1, draws centre south centre, cap 50",94,south:r1:c49
+"reliability member 1, draws centre south centre, cap 50",95,south:r0:c44
+"reliability member 1, draws centre south centre, cap 50",96,south:r0:c38
+"reliability member 1, draws centre south centre, cap 50",97,south:r1:c36
+"reliability member 1, draws centre south centre, cap 50",98,south:r1:c32
+"reliability member 1, draws centre south centre, cap 50",99,south:r0:c52
+"reliability member 1, draws centre south centre, cap 50",100,centre:r0:c47
+"reliability member 1, draws centre south centre, cap 50",101,centre:r0:c54
+"reliability member 1, draws centre south centre, cap 50",102,centre:r0:c31
+"reliability member 1, draws centre south centre, cap 50",103,centre:r1:c22
+"reliability member 1, draws centre south centre, cap 50",104,centre:r1:c0
+"reliability member 1, draws centre south centre, cap 50",105,centre:r0:c13
+"reliability member 1, draws centre south centre, cap 50",106,centre:r1:c3
+"reliability member 1, draws centre south centre, cap 50",107,centre:r0:c1
+"reliability member 1, draws centre south centre, cap 50",108,centre:r1:c14
+"reliability member 1, draws centre south centre, cap 50",109,centre:r0:c52
+"reliability member 1, draws centre south centre, cap 50",110,centre:r1:c19
+"reliability member 1, draws centre south centre, cap 50",111,centre:r0:c7
+"reliability member 1, draws centre south centre, cap 50",112,centre:r1:c35
+"reliability member 1, draws centre south centre, cap 50",113,centre:r1:c46
+"reliability member 1, draws centre south centre, cap 50",114,centre:r0:c24
+"reliability member 1, draws centre south centre, cap 50",115,centre:r1:c6
+"reliability member 1, draws centre south centre, cap 50",116,centre:r0:c36
+"reliability member 1, draws centre south centre, cap 50",117,centre:r0:c35
+"reliability member 1, draws centre south centre, cap 50",118,centre:r0:c51
+"reliability member 1, draws centre south centre, cap 50",119,centre:r1:c9
+"reliability member 1, draws centre south centre, cap 50",120,centre:r0:c21
+"reliability member 1, draws centre south centre, cap 50",121,centre:r0:c16
+"reliability member 1, draws centre south centre, cap 50",122,centre:r0:c59
+"reliability member 1, draws centre south centre, cap 50",123,centre:r1:c7
+"reliability member 1, draws centre south centre, cap 50",124,centre:r0:c30
+"reliability member 1, draws centre south centre, cap 50",125,centre:r1:c25
+"reliability member 1, draws centre south centre, cap 50",126,centre:r0:c6
+"reliability member 1, draws centre south centre, cap 50",127,centre:r0:c55
+"reliability member 1, draws centre south centre, cap 50",128,centre:r1:c29
+"reliability member 1, draws centre south centre, cap 50",129,centre:r1:c28
+"reliability member 1, draws centre south centre, cap 50",130,centre:r1:c41
+"reliability member 1, draws centre south centre, cap 50",131,centre:r1:c32
+"reliability member 1, draws centre south centre, cap 50",132,centre:r0:c39
+"reliability member 1, draws centre south centre, cap 50",133,centre:r0:c38
+"reliability member 1, draws centre south centre, cap 50",134,centre:r0:c45
+"reliability member 1, draws centre south centre, cap 50",135,centre:r1:c11
+"reliability member 1, draws centre south centre, cap 50",136,centre:r0:c26
+"reliability member 1, draws centre south centre, cap 50",137,centre:r1:c17
+"reliability member 1, draws centre south centre, cap 50",138,centre:r1:c53
+"reliability member 1, draws centre south centre, cap 50",139,centre:r0:c10
+"reliability member 1, draws centre south centre, cap 50",140,centre:r1:c37
+"reliability member 1, draws centre south centre, cap 50",141,centre:r1:c45
+"reliability member 1, draws centre south centre, cap 50",142,centre:r1:c51
+"reliability member 1, draws centre south centre, cap 50",143,centre:r0:c12
+"reliability member 1, draws centre south centre, cap 50",144,centre:r1:c30
+"reliability member 1, draws centre south centre, cap 50",145,centre:r1:c4
+"reliability member 1, draws centre south centre, cap 50",146,centre:r1:c15
+"reliability member 1, draws centre south centre, cap 50",147,centre:r0:c23
+"reliability member 1, draws centre south centre, cap 50",148,centre:r1:c23
+"reliability member 1, draws centre south centre, cap 50",149,centre:r0:c4
