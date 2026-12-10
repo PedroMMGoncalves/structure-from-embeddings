@@ -10,8 +10,7 @@ gives each step with what to expect and how long it takes, and the
 
 ![The fourteen tools of the toolbox in the Geoprocessing pane](../figures/toolbox_tools.png)
 
-The first time a project opens the toolbox, ArcGIS Pro asks whether the code of a Python toolbox may run
-("Allow this toolbox code to run?"); answer Yes for this toolbox.
+ArcGIS Pro asks "Allow this toolbox code to run?" the first time: answer Yes.
 
 ## How the tools behave
 

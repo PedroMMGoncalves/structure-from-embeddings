@@ -881,8 +881,9 @@ each, and [docs/CLI.md](docs/CLI.md) every command, option and default.
   may not know (Device `cuda`, the typologies, the LAS classes, the
   ready-made forest table of 3.3, the 20 GB budget of 1.4). The texts sit
   beside the parameters (`shells/arcgis/sfe_tools/parameter_help.py`) and
-  reach Pro through the `.pyt.xml` files beside the toolbox, which are now
-  shipped; `python scripts/toolbox_help.py` writes them from the registry.
+  reach Pro through the `.pyt.xml` files beside the toolbox, which the
+  toolbox writes from the registry when ArcGIS Pro opens it (they are not in
+  the repository; `python scripts/toolbox_help.py` writes them without Pro).
 - Version 1 toolbox: a refusal of the package that names a command-line
   word ends with what to do in ArcGIS Pro instead ("In ArcGIS Pro: allow
   geoprocessing to overwrite outputs to start again (--force on the

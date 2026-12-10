@@ -103,8 +103,8 @@ def test_a_rerun_releases_the_rasters_it_replaces_before_it_runs(pyt, tmp_path: 
     output = str(tmp_path / "maps" / "lousa.tif")
     structure = str(tmp_path / "maps" / "lousa_structure.tif")
     keep = _Layer(name="roads", dataSource=str(tmp_path / "roads.gpkg" / "main.roads"))
-    active = _Map(keep, _Layer(name="old cover", dataSource=structure + "\\cover", visible=False),
-                  _Layer(name="old height", dataSource=structure + "\\height", visible=False),
+    active = _Map(keep, _Layer(name="old cover", dataSource=str(Path(structure, "cover")), visible=False),
+                  _Layer(name="old height", dataSource=str(Path(structure, "height")), visible=False),
                   _Layer(name="old hazard", dataSource=output))
     order: list[object] = []
     monkeypatch.setattr(pyt.edge, "_active_map", lambda: active)

@@ -4,7 +4,6 @@
 
 | Message or symptom | Cause and fix |
 | --- | --- |
-| "Allow this toolbox code to run?" when the toolbox is opened | ArcGIS Pro asks before it runs the code of any Python toolbox. Answer Yes for this toolbox. |
 | "Run 0.1 Check Settings first." | No tool runs before 0.1 has saved the environment and the workspace. Run 0.1; run it again after an install or an update. |
 | A dialog says a list is more than 7 days old | The lists of years, providers, landscapes and models come from caches that 0.1 writes. Run 0.1 again. |
 | "no workspace is set" (an error row of the check) | Run `sfe config set --workspace <folder>`, or tool 0.1. |

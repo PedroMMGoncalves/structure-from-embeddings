@@ -41,11 +41,8 @@ It makes the package's own environment in
 checks that the package starts and prints its `python.exe`. ArcGIS Pro's own
 Python is never changed. Then, in ArcGIS Pro: Catalog pane, Toolboxes, Add
 Toolbox, and choose `shells\arcgis\structure-from-embeddings.pyt`. Keep the
-folder together: the toolbox imports the files beside it. ArcGIS Pro 3.8
-asks "Allow this toolbox code to run?" when a tool is first opened: answer
-Yes. Until then the toolbox shows a red mark; if the question was
-dismissed, right-click the toolbox and choose Refresh Python Toolbox Access
-Permission.
+folder together: the toolbox imports the files beside it. ArcGIS Pro asks
+"Allow this toolbox code to run?" the first time: answer Yes.
 
 ## 2. 0.1 Check Settings
 

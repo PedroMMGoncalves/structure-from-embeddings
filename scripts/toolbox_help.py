@@ -2,12 +2,10 @@
 
     python scripts/toolbox_help.py
 
-Each tool's file carries its description and the help of every parameter
-(``shells/arcgis/sfe_tools/parameter_help.py``); the toolbox's file its
-summary. Run it after a change of a label, a description or a help text;
-``tests/test_arcgis_help.py`` fails while the files differ from the registry.
-ArcGIS Pro rewrites the files when it opens the toolbox, adding only a date
-stamp; ``git checkout -- shells/arcgis`` drops it.
+The toolbox writes the same files itself when ArcGIS Pro opens it
+(``sfe_tools.write_help``); they are not in the repository. This script
+writes them without Pro, to read them after a change of a label, a
+description or a help text.
 """
 
 from __future__ import annotations
@@ -22,8 +20,7 @@ def main() -> None:
     sys.path.insert(0, str(SHELL))
     import sfe_tools  # noqa: PLC0415 - the helpers sit beside the toolbox, as the .pyt finds them
 
-    for name, text in sfe_tools.metadata_files().items():
-        (SHELL / name).write_text(text, encoding="utf-8", newline="\r\n")  # as Pro writes them (.gitattributes)
+    for name in sfe_tools.write_help(SHELL):
         print(f"wrote {SHELL / name}")
 
 

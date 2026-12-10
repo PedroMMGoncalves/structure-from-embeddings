@@ -2,19 +2,14 @@
 
 This folder holds the toolbox, `structure-from-embeddings.pyt`, with the
 files it imports from beside it (`sfe_tools\`, `sfe_runner.py`,
-`sfe_edge.py`) and the help files ArcGIS Pro reads (`*.pyt.xml`): keep the
+`sfe_edge.py`): keep the
 folder together and add the `.pyt` in ArcGIS Pro (Catalog pane, Toolboxes,
 Add Toolbox). It reads "Structure from Embeddings" in the Catalog pane; its
 alias is `sfe`, so a script calls a tool as `arcpy.SettingsAndCheck_sfe(...)`
 (call the tools by keyword). The experiments of the research run on the
 command line (`sfe evaluate ...`), not in the toolbox.
 
-ArcGIS Pro 3.8 asks before it runs the code of a Python toolbox: until the
-question "Allow this toolbox code to run?" is answered Yes, the toolbox
-shows a red mark ("Click to repair project item"), and Check Syntax says
-"E_ACCESSDENIED". The question comes when a tool is first opened; if it was
-dismissed, right-click the toolbox and choose Refresh Python Toolbox Access
-Permission.
+ArcGIS Pro asks "Allow this toolbox code to run?" the first time: answer Yes.
 
 For a first map, follow [docs/TOOLBOX_QUICKSTART.md](../../docs/TOOLBOX_QUICKSTART.md).
 Every parameter has a help text in its dialog (the information icon beside
@@ -340,12 +335,12 @@ process tree, and writes `run.log` and `summary.json`. The toolbox never
 imports the package: the command line is the only contract
 (`sfe config check --toolbox-contract 1`).
 
-**Help files.** `python scripts/toolbox_help.py` writes the `.pyt.xml` files
-from the registry after a change of a label, a description or a help text;
-`tests/test_arcgis_help.py` fails while they differ. They are written as
-ArcGIS Pro writes them (tabs, CRLF), because Pro rewrites them when it
-opens the toolbox: it then adds a date stamp and the values of your lists,
-which the test ignores and `git checkout -- shells/arcgis` drops.
+**Help files.** The help ArcGIS Pro shows comes from the `.pyt.xml` files
+beside the toolbox. They are not in the repository: the toolbox writes them
+from the registry when Pro opens it (`sfe_tools.write_help`), and
+`python scripts/toolbox_help.py` writes them without Pro. They are written
+as Pro writes them (tabs, CRLF), so a file Pro has rewritten (with its date
+stamp and the values of your lists) is not written again.
 
 **The command lines each tool runs**, as `<python> -m
 structure_from_embeddings.cli --run-dir=<run> --progress=events

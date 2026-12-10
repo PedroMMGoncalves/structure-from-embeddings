@@ -3,21 +3,22 @@
 Pro shows a parameter's ``dialogReference`` when the pointer rests on the
 parameter's information icon, and a tool's ``summary`` at the top of its
 help. ``metadata_files`` gives each file's name and text, written without
-a date so that the same registry gives the same bytes;
-``scripts/toolbox_help.py`` writes them, and a test holds the files in the
-repository equal to what the registry gives.
+a date so that the same registry gives the same bytes. The files are not in
+the repository: the toolbox writes them beside itself when Pro opens it
+(``write_help``), so the help always follows the registry.
 
-The files are written as Pro writes them (tabs, CRLF line ends through
-``.gitattributes``, the toolbox titled by its file name, no empty toolsets):
-Pro rewrites them when it opens the toolbox, and then adds its date stamp
-(``PRO_STAMP``) and writes the values of the user's lists as the expression
-of a parameter that has one; ``as_written`` undoes both for the test.
+The files are written as Pro writes them (tabs, CRLF line ends, the toolbox
+titled by its file name, no empty toolsets): Pro rewrites them when it opens
+the toolbox, and then adds its date stamp (``PRO_STAMP``) and writes the
+values of the user's lists as the expression of a parameter that has one;
+``as_written`` undoes both, so a file Pro has rewritten is not written again.
 """
 
 from __future__ import annotations
 
 import re
 from html import escape as html_escape
+from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
 
 from .parameter_help import PARAMETER_HELP
@@ -102,3 +103,19 @@ def metadata_files() -> dict[str, str]:
     files = {f"{TOOLBOX_NAME}.pyt.xml": toolbox_metadata()}
     files.update({f"{TOOLBOX_NAME}.{tool.name}.pyt.xml": tool_metadata(tool) for tool in TOOLS.values()})
     return files
+
+
+def write_help(folder: str | Path) -> list[str]:
+    """Write into ``folder`` (the toolbox's) each ``.pyt.xml`` that is missing or differs from the registry, and
+    give their names. A file Pro has rewritten is left as it is when only Pro's additions differ."""
+    written = []
+    for name, text in metadata_files().items():
+        path = Path(folder) / name
+        try:
+            if as_written(path.read_text(encoding="utf-8")) == text:
+                continue
+        except (OSError, UnicodeDecodeError):
+            pass
+        path.write_text(text, encoding="utf-8", newline="\r\n")  # CRLF, as Pro writes them
+        written.append(name)
+    return written

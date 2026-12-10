@@ -63,14 +63,10 @@ def _text(element: ElementTree.Element | None) -> str:
 def test_the_metadata_files_carry_the_registry_to_pro() -> None:  # Phase C, C1
     """ArcGIS Pro shows a parameter's dialogReference beside it and a tool's summary in its help, from the
     <toolbox>.<Tool>.pyt.xml files (checked in Pro's Python: arcpy.metadata reads them, and ImportToolbox leaves
-    them unchanged). The files are shipped and must be what the registry gives: scripts/toolbox_help.py."""
+    them unchanged). The toolbox writes them from the registry when Pro opens it."""
     files = tools.metadata_files()
     assert set(files) == {"structure-from-embeddings.pyt.xml",
                           *(f"structure-from-embeddings.{tool.name}.pyt.xml" for tool in tools.TOOLS.values())}
-    stale = [name for name, text in files.items()  # what Pro adds when it opens the toolbox aside
-             if not (SHELL / name).is_file()
-             or tools.as_written((SHELL / name).read_text(encoding="utf-8")) != text]
-    assert not stale, f"run python scripts/toolbox_help.py: {stale}"
     for tool in tools.TOOLS.values():
         root = ElementTree.fromstring(files[f"structure-from-embeddings.{tool.name}.pyt.xml"])
         element = root.find("tool")
@@ -86,6 +82,21 @@ def test_the_metadata_files_carry_the_registry_to_pro() -> None:  # Phase C, C1
             assert _text(param.find("dialogReference")) == tools.PARAMETER_HELP[tool.key][spec.name]
     toolbox = ElementTree.fromstring(files["structure-from-embeddings.pyt.xml"]).find("toolbox")
     assert toolbox is not None and toolbox.get("alias") == tools.TOOLBOX_ALIAS
-    ignored = [name for name in files  # shipped, not ignored as the files Pro writes beside a toolbox are
-               if subprocess.run(["git", "check-ignore", "-q", name], cwd=SHELL, check=False).returncode == 0]
-    assert not ignored
+    tracked = subprocess.run(["git", "ls-files", "*.pyt.xml"], cwd=SHELL, check=False, capture_output=True,
+                             text=True).stdout.split()
+    assert not tracked  # written beside the toolbox, never in the repository: Pro rewrites them
+
+
+def test_the_toolbox_writes_its_help_files_and_leaves_those_pro_rewrote(tmp_path: Path) -> None:
+    """The .pyt.xml files are not in the repository: write_help writes the missing and stale ones (CRLF, as Pro
+    writes them), and leaves a file whose only differences are what Pro adds when it opens the toolbox."""
+    files = tools.metadata_files()
+    assert sorted(tools.write_help(tmp_path)) == sorted(files)
+    name = "structure-from-embeddings.Accounts.pyt.xml"
+    assert (tmp_path / name).read_bytes() == files[name].replace("\n", "\r\n").encode("utf-8")
+    stamped = files[name].replace("\t\t<SyncOnce>TRUE</SyncOnce>\n\t</Esri>",
+                                  "\t\t<SyncOnce>TRUE</SyncOnce>\n\t\t<ModDate>20261210</ModDate><ModTime>1</ModTime></Esri>")
+    (tmp_path / name).write_text(stamped, encoding="utf-8", newline="\r\n")
+    (tmp_path / "structure-from-embeddings.pyt.xml").write_text("<old/>", encoding="utf-8")
+    assert tools.write_help(tmp_path) == ["structure-from-embeddings.pyt.xml"]
+    assert "<ModDate>" in (tmp_path / name).read_text(encoding="utf-8")

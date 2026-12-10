@@ -510,3 +510,7 @@ class Toolbox:
         self.label = tools.TOOLBOX_LABEL
         self.alias = tools.TOOLBOX_ALIAS  # scripts call arcpy.<Tool>_sfe (SettingsAndCheck_sfe)
         self.tools = [globals()[spec.name] for spec in tools.TOOLS.values()]
+        try:  # the help Pro shows (.pyt.xml beside the toolbox), not in the repository: written from the registry
+            tools.write_help(os.path.dirname(os.path.abspath(__file__)))
+        except OSError:  # a folder that cannot be written: the tools run, without their help texts
+            pass

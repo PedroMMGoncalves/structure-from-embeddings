@@ -44,11 +44,9 @@ credentials*
 .env
 .env.*
 
-# ArcGIS Pro writes these beside a toolbox when it is opened; the version 1 toolbox ships its own, which
-# carry its help (scripts/toolbox_help.py writes them from the registry)
+# the help files beside a toolbox: the version 1 toolbox writes them from its registry when ArcGIS Pro opens
+# it, and Pro rewrites them
 *.pyt.xml
-!/shells/arcgis/structure-from-embeddings.pyt.xml
-!/shells/arcgis/structure-from-embeddings.*.pyt.xml
 
 # joblib scratch space, written here when the system temp folder is not writable
 joblib_memmapping_folder_*/
