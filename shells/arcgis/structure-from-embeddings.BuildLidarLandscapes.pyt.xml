@@ -1,50 +1,50 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0"?>
 <metadata xml:lang="en">
-  <Esri>
-    <ArcGISFormat>1.0</ArcGISFormat>
-    <SyncOnce>TRUE</SyncOnce>
-  </Esri>
-  <tool name="BuildLidarLandscapes" displayname="1.4 Build LiDAR Landscapes" toolboxalias="sfe" xmlns="">
-    <arcToolboxHelpPath>c:\program files\arcgis\pro\Resources\Help\gp</arcToolboxHelpPath>
-    <parameters>
-      <param name="landscapes" displayname="Landscape polygons" type="Required" direction="Input" datatype="Feature Layer" expression="landscapes">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The polygons of the landscapes to build: the squares of 1.2 Propose LiDAR Landscapes or your own, at most 200 at once. Only the features in use count: a selection or a definition query limits them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The polygons of the landscapes to build: the squares of 1.2 Propose LiDAR Landscapes or your own, at most 200 at once. Only the features in use count: a selection or a definition query limits them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="name_field" displayname="Name field" type="Optional" direction="Input" datatype="Field" expression="{name_field}">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The field that names each landscape: name, the field 1.2 writes, by default.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The field that names each landscape: name, the field 1.2 writes, by default.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="provider" displayname="Provider" type="Optional" direction="Input" datatype="String" expression="{provider}">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The LiDAR provider to take the point clouds from. auto: for each landscape, the provider that covers it, local point clouds of 1.3 first.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The LiDAR provider to take the point clouds from. auto: for each landscape, the provider that covers it, local point clouds of 1.3 first.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="survey" displayname="Survey" type="Optional" direction="Input" datatype="String" expression="{survey}">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The survey (one flight campaign) of the provider; latest: the newest survey that covers each landscape. The list follows the provider chosen.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The survey (one flight campaign) of the provider; latest: the newest survey that covers each landscape. The list follows the provider chosen.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="keep_point_clouds" displayname="Keep downloaded point clouds" type="Optional" direction="Input" datatype="Boolean" expression="{keep_point_clouds}">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Keep the point-cloud files (LAZ) that a build downloads, once their cells are gridded. Off: they are deleted, which saves tens of GB; on: a rebuild needs no new download. The default is the setting of 0.1 Check Settings.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Keep the point-cloud files (LAZ) that a build downloads, once their cells are gridded. Off: they are deleted, which saves tens of GB; on: a rebuild needs no new download. The default is the setting of 0.1 Check Settings.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="allow_above_budget" displayname="Allow downloads above 20 GB" type="Optional" direction="Input" datatype="Boolean" expression="{allow_above_budget}">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Allow the run to download more than 20 GB of point clouds. Off: a run that would download more stops before it starts and says how much.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Allow the run to download more than 20 GB of point clouds. Off: a run that would download more stops before it starts and says how much.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-    </parameters>
-    <summary>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Builds LiDAR landscapes from a polygon layer: each polygon is registered with its provider and survey (split where it crosses providers), its point clouds are downloaded or read in place, and its targets (canopy cover, canopy height, the shrub layer) are gridded from the points by one rule with the embeddings of its year. Rerun to resume. Needs: 0.1 Check Settings first, a polygon layer (from 1.2 Propose LiDAR Landscapes or your own) and, for a provider that needs one, its account from 0.2 Manage Accounts. Writes: the landscapes in &amp;lt;workspace&amp;gt;\landscapes, and adds their status layer to the map. A download above 20 GB stops unless it is allowed.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</summary>
-  </tool>
-  <dataIdInfo>
-    <idCitation>
-      <resTitle>1.4 Build LiDAR Landscapes</resTitle>
-    </idCitation>
-    <idPurp>Builds LiDAR landscapes from a polygon layer: each polygon is registered with its provider and survey (split where it crosses providers), its point clouds are downloaded or read in place, and its targets (canopy cover, canopy height, the shrub layer) are gridded from the points by one rule with the embeddings of its year. Rerun to resume. Needs: 0.1 Check Settings first, a polygon layer (from 1.2 Propose LiDAR Landscapes or your own) and, for a provider that needs one, its account from 0.2 Manage Accounts. Writes: the landscapes in &lt;workspace&gt;\landscapes, and adds their status layer to the map. A download above 20 GB stops unless it is allowed.</idPurp>
-  </dataIdInfo>
-  <distInfo>
-    <distributor>
-      <distorFormat>
-        <formatName>ArcToolbox Tool</formatName>
-      </distorFormat>
-    </distributor>
-  </distInfo>
+	<Esri>
+		<ArcGISFormat>1.0</ArcGISFormat>
+		<SyncOnce>TRUE</SyncOnce>
+	</Esri>
+	<tool name="BuildLidarLandscapes" displayname="1.4 Build LiDAR Landscapes" toolboxalias="sfe" xmlns="">
+		<arcToolboxHelpPath>c:\program files\arcgis\pro\Resources\Help\gp</arcToolboxHelpPath>
+		<parameters>
+			<param name="landscapes" displayname="Landscape polygons" type="Required" direction="Input" datatype="Feature Layer" expression="landscapes">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The polygons of the landscapes to build: the squares of 1.2 Propose LiDAR Landscapes or your own, at most 200 at once. Only the features in use count: a selection or a definition query limits them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The polygons of the landscapes to build: the squares of 1.2 Propose LiDAR Landscapes or your own, at most 200 at once. Only the features in use count: a selection or a definition query limits them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="name_field" displayname="Name field" type="Optional" direction="Input" datatype="Field" expression="{name_field}">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The field that names each landscape: name, the field 1.2 writes, by default.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The field that names each landscape: name, the field 1.2 writes, by default.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="provider" displayname="Provider" type="Optional" direction="Input" datatype="String" expression="{provider}">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The LiDAR provider to take the point clouds from. auto: for each landscape, the provider that covers it, local point clouds of 1.3 first.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The LiDAR provider to take the point clouds from. auto: for each landscape, the provider that covers it, local point clouds of 1.3 first.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="survey" displayname="Survey" type="Optional" direction="Input" datatype="String" expression="{survey}">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The survey (one flight campaign) of the provider; latest: the newest survey that covers each landscape. The list follows the provider chosen.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The survey (one flight campaign) of the provider; latest: the newest survey that covers each landscape. The list follows the provider chosen.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="keep_point_clouds" displayname="Keep downloaded point clouds" type="Optional" direction="Input" datatype="Boolean" expression="{keep_point_clouds}">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Keep the point-cloud files (LAZ) that a build downloads, once their cells are gridded. Off: they are deleted, which saves tens of GB; on: a rebuild needs no new download. The default is the setting of 0.1 Check Settings.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Keep the point-cloud files (LAZ) that a build downloads, once their cells are gridded. Off: they are deleted, which saves tens of GB; on: a rebuild needs no new download. The default is the setting of 0.1 Check Settings.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="allow_above_budget" displayname="Allow downloads above 20 GB" type="Optional" direction="Input" datatype="Boolean" expression="{allow_above_budget}">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Allow the run to download more than 20 GB of point clouds. Off: a run that would download more stops before it starts and says how much.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Allow the run to download more than 20 GB of point clouds. Off: a run that would download more stops before it starts and says how much.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+		</parameters>
+		<summary>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Builds LiDAR landscapes from a polygon layer: each polygon is registered with its provider and survey (split where it crosses providers), its point clouds are downloaded or read in place, and its targets (canopy cover, canopy height, the shrub layer) are gridded from the points by one rule with the embeddings of its year. Rerun to resume. Needs: 0.1 Check Settings first, a polygon layer (from 1.2 Propose LiDAR Landscapes or your own) and, for a provider that needs one, its account from 0.2 Manage Accounts. Writes: the landscapes in &amp;lt;workspace&amp;gt;\landscapes, and adds their status layer to the map. A download above 20 GB stops unless it is allowed.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</summary>
+	</tool>
+	<dataIdInfo>
+		<idCitation>
+			<resTitle>1.4 Build LiDAR Landscapes</resTitle>
+		</idCitation>
+		<idPurp>Builds LiDAR landscapes from a polygon layer: each polygon is registered with its provider and survey (split where it crosses providers), its point clouds are downloaded or read in place, and its targets (canopy cover, canopy height, the shrub layer) are gridded from the points by one rule with the embeddings of its year. Rerun to resume. Needs: 0.1 Check Settings first, a polygon layer (from 1.2 Propose LiDAR Landscapes or your own) and, for a provider that needs one, its account from 0.2 Manage Accounts. Writes: the landscapes in &lt;workspace&gt;\landscapes, and adds their status layer to the map. A download above 20 GB stops unless it is allowed.</idPurp>
+	</dataIdInfo>
+	<distInfo>
+		<distributor>
+			<distorFormat>
+				<formatName>ArcToolbox Tool</formatName>
+			</distorFormat>
+		</distributor>
+	</distInfo>
 </metadata>

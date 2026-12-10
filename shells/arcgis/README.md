@@ -9,6 +9,13 @@ alias is `sfe`, so a script calls a tool as `arcpy.SettingsAndCheck_sfe(...)`
 (call the tools by keyword). The experiments of the research run on the
 command line (`sfe evaluate ...`), not in the toolbox.
 
+ArcGIS Pro 3.8 asks before it runs the code of a Python toolbox: until the
+question "Allow this toolbox code to run?" is answered Yes, the toolbox
+shows a red mark ("Click to repair project item"), and Check Syntax says
+"E_ACCESSDENIED". The question comes when a tool is first opened; if it was
+dismissed, right-click the toolbox and choose Refresh Python Toolbox Access
+Permission.
+
 For a first map, follow [docs/TOOLBOX_QUICKSTART.md](../../docs/TOOLBOX_QUICKSTART.md).
 Every parameter has a help text in its dialog (the information icon beside
 it); this page describes each tool: what it needs, what it writes, and what
@@ -40,12 +47,21 @@ and 3.3 maps a study area with it. The study area needs no LiDAR of its own.
   Check Settings first."
 - **Study areas and layers.** The features in use of a layer (its selection
   and definition query) are what a tool uses; it says "1 of n features
-  used". Outputs are files in folders (`.gpkg`, `.tif`, `.csv`, `.pdf`), not
-  geodatabases; a default output takes the next free name (`_2`, `_3`).
+  used". A GeoPackage layer's `main.` (`main.lousa`) is left out of the
+  names a tool derives from it. Outputs are files in folders (`.gpkg`,
+  `.tif`, `.csv`, `.pdf`), not geodatabases; a default output takes the next
+  free name (`_2`, `_3`) and follows the study area while it is left as the
+  dialog filled it.
 - **Cancel and resume.** Cancel stops a command at its next safe point
   (within about 15 seconds); running the tool again with the same values
   resumes it. Allowing geoprocessing to overwrite outputs starts it again.
-  A rerun replaces the layers of its outputs in the map.
+  A rerun replaces the layers of its outputs in the map: the tools of 3
+  remove them before the run, as ArcGIS Pro holds a raster it draws open
+  and Windows then refuses to replace it. An output held by another program
+  is an input problem that names the file. A layer a tool adds goes on top
+  of the map; one whose name the map holds already is numbered ("(2)").
+  ArcGIS Pro adds no raw copy of a raster output: the tools add their own
+  layers, styled.
 - **The run folder.** Beside each output, `<output>_run` holds the request,
   `run.log` (every line), the progress, the JSON result of each command and
   `summary.json`; the echoed command lines reproduce the run in a terminal.
@@ -118,8 +134,10 @@ Spanish regional surveys need none).
   table and the least forest share (0.5); in Advanced, the seed.
 - **Writes:** a GeoPackage of squares (`<workspace>\proposals\<layer>_proposed.gpkg`
   by default): squares on the 40 m grid, each wholly inside the area and
-  inside one provider's survey, at least 1 km apart, drawn at random with
-  the seed; with a forest layer, only squares with enough forest. They are
+  inside one provider's survey, at least 1 km apart and 1 km from the
+  landscapes of the workspace (which 1.4 would refuse or flag), drawn at
+  random with the seed; with a forest layer, only squares with enough
+  forest. The download estimate counts every tile a square meets. They are
   named after your layer (`Serra da Lousã` gives `serra_da_lous_01`, ...),
   so the landscapes of two study areas never share a name.
 - **In the map:** "<layer> proposed landscapes", to edit before 1.4.
@@ -324,7 +342,10 @@ imports the package: the command line is the only contract
 
 **Help files.** `python scripts/toolbox_help.py` writes the `.pyt.xml` files
 from the registry after a change of a label, a description or a help text;
-`tests/test_arcgis_help.py` fails while they differ.
+`tests/test_arcgis_help.py` fails while they differ. They are written as
+ArcGIS Pro writes them (tabs, CRLF), because Pro rewrites them when it
+opens the toolbox: it then adds a date stamp and the values of your lists,
+which the test ignores and `git checkout -- shells/arcgis` drops.
 
 **The command lines each tool runs**, as `<python> -m
 structure_from_embeddings.cli --run-dir=<run> --progress=events
@@ -335,7 +356,7 @@ structure_from_embeddings.cli --run-dir=<run> --progress=events
 | 0.1 | `config set`, `config check --toolbox-contract 1 [--online]`, `data years`, `data providers list`, `map models` and, once 1.4 has made the workspace registry, `data landscapes` |
 | 0.2 | `config accounts list`, `set P --user U` then `test P`, `test P` or `remove P`; the password reaches `set` in its environment only (`SFE_SECRET`) |
 | 1.1 | `data plan --aoi <run>\aoi.gpkg --years Y,... [--crs EPSG:n] --output P` |
-| 1.2 | `data propose --aoi <run>\aoi.gpkg --n N --size-km S --seed K --prefix <layer> [--forest F --forest-field C --forest-table T --min-forest M] --output O` |
+| 1.2 | `data propose --aoi <run>\aoi.gpkg --n N --size-km S --seed K --prefix <layer> [--forest F --forest-field C --forest-table T --min-forest M] --registry W\landscapes.yaml --data-root W\landscapes --output O` |
 | 1.3 | `data providers add-local NAME --folder D [--recursive] [--crs EPSG:n] [--year Y] --ground G --exclude X`, then `data providers list` |
 | 1.4 | `data add --aoi <run>\aoi.gpkg --name-field F --provider P --survey S --registry W\landscapes.yaml`, `data build --registry ... --data-root W\landscapes --names-from <run>\add.json --max-download-gb 20 [--allow-above-budget] --keep-point-clouds\|--no-keep-point-clouds`, `data landscapes` |
 | 2.1 | `map train --registry ... --data-root ... --train-on A,B --model F [--params ...] --typology T --test unseen\|none [--forest ...] --output M`, then `map models` |
@@ -365,7 +386,7 @@ obeyed, a child and its grandchild killed); `tests/test_arcgis_lidar_tools.py`,
 `tests/cli/test_model_commands.py` run the command lines of the tools end to
 end. Every tool has run from a script in ArcGIS Pro 3.8.1's Python (the
 toolbox imported with `arcpy.ImportToolbox`, its layers added to a project
-opened from the script); none has run inside the ArcGIS Pro application
-yet, so the dialogs as a user sees them, the help in them, Pro's cancel
-button (`arcpy.env.isCancelled`) and the layers of a rerun are still to be
-seen there.
+opened from the script) and from its dialog inside the ArcGIS Pro 3.8.1
+application: the dialogs, their help and validation, Pro's cancel button
+(`arcpy.env.isCancelled`) and the resume after it, and the layers of a
+rerun.

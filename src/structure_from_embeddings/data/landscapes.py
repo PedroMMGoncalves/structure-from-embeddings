@@ -92,6 +92,7 @@ def load_registry(
     path: str | Path | Sequence[str | Path] = DEFAULT_REGISTRY,
     *,
     data_root: str | Path | None = None,
+    warn: bool = True,
 ) -> dict[str, Landscape]:
     """Read one registry file, or several merged in order, and validate every entry.
 
@@ -102,7 +103,8 @@ def load_registry(
     such pair is listed, except the copies of one ground (``same_grid``: the
     same box built again by another rule, or flown in another year), which
     are counted in one line. With ``data_root`` the gaps are those of the
-    built grids where the landscapes are built (``grid_extent``).
+    built grids where the landscapes are built (``grid_extent``). ``warn``
+    False leaves the check out (a reader that only avoids the landscapes).
     """
     paths = [path] if isinstance(path, (str, Path)) else list(path)
     merged: dict[str, Landscape] = {}
@@ -113,7 +115,8 @@ def load_registry(
             merged[name] = landscape
     if not merged:
         raise ConfigError("no landscape registry given")
-    _warn_close_grids(merged.values(), data_root)
+    if warn:
+        _warn_close_grids(merged.values(), data_root)
     return merged
 
 
@@ -313,6 +316,26 @@ def close_grids(landscapes: Iterable[Landscape], buffer_m: float = BUFFER_M,
     return found
 
 
+def _built(landscape: Landscape, data_root: str | Path | None) -> bool:
+    """Whether ``data_root`` holds the built 2 m rasters of a landscape (``grid_extent`` then reads its grid)."""
+    if data_root is None:
+        return False
+    from ..geo.rasters import surfaces_exist  # noqa: PLC0415
+
+    return bool(surfaces_exist(landscape.directory(data_root)))
+
+
+def _basis(a: Landscape, b: Landscape, data_root: str | Path | None) -> str:
+    """What a gap of ``close_grids`` was measured on: ``built grids``, ``one built grid`` or ``boxes``.
+
+    A built Portuguese landscape covers whole published tiles, so a pair's gap changes as its landscapes are
+    built: one run gave 120 m, 160 m and 120 m again for one pair, with nothing to tell the three apart
+    (toolbox trial).
+    """
+    built = _built(a, data_root) + _built(b, data_root)
+    return ("boxes", "one built grid", "built grids")[built]
+
+
 def _warn_close_grids(landscapes: Iterable[Landscape], data_root: str | Path | None = None) -> None:
     """Log the pairs of ``close_grids``, every one but the copies of one ground, and the count of the copies.
 
@@ -329,7 +352,8 @@ def _warn_close_grids(landscapes: Iterable[Landscape], data_root: str | Path | N
         return
     log = logging.getLogger(__name__)
     if others:
-        shown = ", ".join(f"{a} and {b} ({gap:g} m)" for a, b, gap in others)
+        shown = ", ".join(f"{a} and {b} ({gap:g} m, {_basis(chosen[a], chosen[b], data_root)})"
+                          for a, b, gap in others)
         log.warning("%d pair(s) of landscapes have grids closer than %g m: %s; held-out tests leave out the "
                     "training cells within %g m of the cells they predict", len(others), BUFFER_M, shown, BUFFER_M)
     if copies:

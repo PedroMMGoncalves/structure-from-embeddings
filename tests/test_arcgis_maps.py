@@ -210,6 +210,7 @@ def _stub_edge(module, monkeypatch, tmp_path: Path, added: list, shown: list) ->
         ("add_structure_layers", lambda raster, prefix, visible=False: added.append(("bands", raster, prefix, visible))),
         ("add_type_layer", lambda raster, name: added.append(("types", raster, name))),
         ("add_hazard_layer", lambda raster, name: added.append(("hazard", raster, name))),
+        ("release_outputs", lambda *paths: None),
         ("watch_cancel", lambda: (lambda: False)),
         ("end_progress", lambda: None),
         ("messages", shown.extend),

@@ -24,6 +24,11 @@ from .common import (
 from .groups import map_app
 
 
+def _years(count: int) -> str:
+    """``1 year``, ``7 years``: the summary of 3.6 read "(1 years)" (toolbox trial)."""
+    return f"{count} year" if count == 1 else f"{count} years"
+
+
 @map_app.command("train-update")
 def train_update_command(
     output: Path = typer.Option(..., "--output", help="model file to write, e.g. models/update.joblib"),
@@ -166,7 +171,7 @@ def update_map_command(
         sidecar = json.loads(written.with_suffix(".json").read_text(encoding="utf-8"))
         warnings = list(sidecar["warnings"])
         if sidecar["extrapolation"]:
-            warnings.append(f"{sidecar['years_since_survey']} years after the LiDAR is outside the intervals of the "
+            warnings.append(f"{_years(sidecar['years_since_survey'])} after the LiDAR is outside the intervals of the "
                             f"update model's pairs ({', '.join(map(str, sidecar['training_intervals_years']))} "
                             "years): an extrapolation")
         if test is None:
@@ -179,7 +184,7 @@ def update_map_command(
             run.add_output(key, path)
     intervals = ", ".join(map(str, trained.intervals)) or "not recorded"
     summary = [
-        f"{landscape.name}: the LiDAR map of {landscape.year} updated to {year} ({year - landscape.year} years), "
+        f"{landscape.name}: the LiDAR map of {landscape.year} updated to {year} ({_years(year - landscape.year)}), "
         f"grid {landscape.crs}",
         f"{trained.kind} update model {model_file.name}: {len(trained.pairs)} landscapes flown twice, "
         f"{intervals} years apart",

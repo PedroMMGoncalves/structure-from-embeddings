@@ -36,6 +36,7 @@ from __future__ import annotations
 import _thread
 import contextlib
 import json
+import logging
 import os
 import signal
 import sys
@@ -51,6 +52,8 @@ from .errors import Cancelled, ConfigError
 from .files import read_json, write_json_atomic
 from .manifest import sha256_file, utc_now
 from .processes import peak_memory_gb, process_alive, process_started
+
+PACKAGE_LOGGER = __name__.split(".")[0]  # every module logs under the package's name
 
 EVENT_PREFIX = "@@sfe "
 PROGRESS_MODES = ("text", "events")
@@ -130,6 +133,7 @@ class Job:
         self._last_check = time.monotonic()
         self._previous_handler: Any = None
         self._handler_installed = False
+        self._log_handler: logging.Handler | None = None
         self._started = False
 
     # ------------------------------------------------------------------ lifetime
@@ -147,6 +151,9 @@ class Job:
             self._previous_handler = signal.getsignal(signal.SIGINT)
             signal.signal(signal.SIGINT, self._on_interrupt)
             self._handler_installed = True
+        if self.events:  # a logged warning becomes a warning event, so that a shell shows it as one
+            self._log_handler = _WarningEvents(self)
+            logging.getLogger(PACKAGE_LOGGER).addHandler(self._log_handler)
         self._watcher = threading.Thread(target=self._watch, name="sfe-job-watcher", daemon=True)
         self._watcher.start()
         self._started = True
@@ -164,6 +171,9 @@ class Job:
                 self.emit("end", peak_memory_gb=peak_memory_gb())
         if self._cancel.is_set() and self.folder is not None:
             (self.folder / CANCEL_FILE).unlink(missing_ok=True)  # consumed: a rerun starts afresh
+        if self._log_handler is not None:
+            logging.getLogger(PACKAGE_LOGGER).removeHandler(self._log_handler)
+            self._log_handler = None
         if self._handler_installed:
             with contextlib.suppress(ValueError, TypeError):
                 signal.signal(signal.SIGINT, self._previous_handler)
@@ -343,6 +353,27 @@ class Job:
         hashes = {str(path): sha256_file(path) for path in outputs}
         write_json_atomic(self._state(command, unit),
                           {"status": "done", "finished": utc_now(), "outputs": hashes, "result": _plain(result or {})})
+
+
+class _WarningEvents(logging.Handler):
+    """The package's log records in events mode: a warning as a warning event only (a shell shows it once, as a
+    warning, and keeps it out of the lines that explain a failure); any other record on stderr, as Python's
+    last-resort handler would print it."""
+
+    def __init__(self, job: Job) -> None:
+        super().__init__(logging.WARNING)
+        self.job = job
+
+    def emit(self, record: logging.LogRecord) -> None:
+        try:
+            text = self.format(record)
+            if record.levelno == logging.WARNING:
+                self.job.warning(text)
+            else:
+                sys.stderr.write(text + "\n")
+                sys.stderr.flush()
+        except Exception:  # noqa: BLE001 - logging must never end a command
+            self.handleError(record)
 
 
 _CURRENT = Job()

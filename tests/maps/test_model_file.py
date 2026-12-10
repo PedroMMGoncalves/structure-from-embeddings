@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from structure_from_embeddings.base.errors import DataError
+from structure_from_embeddings.base.errors import ConfigError, DataError
 from structure_from_embeddings.maps.model_file import MODEL_FORMAT, load_model
 
 joblib = pytest.importorskip("joblib")
@@ -30,11 +30,11 @@ def test_load_model_rejects_missing_foreign_and_outdated_files(tmp_path) -> None
         load_model(garbage)
     old = tmp_path / "old.joblib"
     joblib.dump({"format": MODEL_FORMAT + 1, "model": None}, old)
-    with pytest.raises(DataError, match="train it again"):
+    with pytest.raises(ConfigError, match="train it again"):
         load_model(old)
     wrong = tmp_path / "wrong.joblib"
     joblib.dump({"format": MODEL_FORMAT, "model": {"a": 1}}, wrong)
-    with pytest.raises(DataError, match="does not hold"):
+    with pytest.raises(ConfigError, match="does not hold"):
         load_model(wrong)
 
 
@@ -45,10 +45,10 @@ def test_format_1_file_gets_the_retrain_message(tmp_path, monkeypatch) -> None:
     gone_class = pickled_under(tmp_path / "renamed.joblib", "structure_from_embeddings.maps.model_file",
                                "OldTrainedModel", monkeypatch)
     for path in (gone_module, gone_class):
-        with pytest.raises(DataError) as raised:
+        with pytest.raises(ConfigError) as raised:  # an input to replace: a rerun does not help (toolbox trial)
             load_model(path)
         assert str(raised.value) == (
-            f"{path} was written by an earlier version of structure-from-embeddings (model-file format 1); "
-            "retrain with sfe map train"
+            f"{path} was written by an earlier version of structure-from-embeddings (model-file format 1): "
+            "train it again with sfe map train"
         )
         assert isinstance(raised.value.__cause__, ImportError | AttributeError)

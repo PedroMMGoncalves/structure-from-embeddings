@@ -132,6 +132,11 @@ def _workspace():
     return os.environ.get(runner.WORKSPACE_ENV) or runner.saved_settings().get("workspace")
 
 
+# the value each dialog last filled in, by tool and parameter: Pro marks a value set here as altered, so a default
+# output stayed on the first study area chosen (toolbox trial); one the user typed is never replaced
+_FILLED = {}
+
+
 def _update(spec, parameters):
     """Enable the parameters an action uses, narrow the value lists that follow a choice (1.4's surveys), and fill
     the outputs, names and titles a tool derives, where the user set none."""
@@ -147,8 +152,11 @@ def _update(spec, parameters):
             by_name[name].value = items[0]
     layers = _layer_names(spec, parameters)
     for name, value in tools.derived_values(spec.key, plain, layers, _workspace()).items():
-        if not getattr(by_name[name], "altered", False):
-            by_name[name].value = value
+        parameter = by_name[name]
+        ours = _FILLED.get((spec.key, name))
+        if not getattr(parameter, "altered", False) or (ours is not None and parameter.valueAsText == ours):
+            parameter.value = value
+            _FILLED[(spec.key, name)] = str(value)
 
 
 def _derived(spec, parameters, plain, name):
@@ -291,9 +299,11 @@ def _hazard_map(spec, parameters):
         "grid_epsg": _epsg(plain["grid_crs"]), "force": plain["overwrite"],
         "sheet": bool(plain["sheet"]), "title": tools.hazard_title(area_name, plain["year"]),
     }
+    structure = os.path.splitext(output)[0] + "_structure.tif"
+    edge.release_outputs(output, structure, os.path.splitext(structure)[0] + "_types.tif")
     _run(spec, values, tools.calls(spec.key, values), settings.python, settings.threads)
     prefix = f"{area_name} {plain['year']}"
-    edge.add_structure_layers(os.path.splitext(output)[0] + "_structure.tif", prefix)
+    edge.add_structure_layers(structure, prefix)
     edge.add_hazard_layer(output, f"{prefix} structural fire hazard")
 
 
@@ -305,6 +315,7 @@ def _structure_map(spec, parameters):
     values = {"aoi": _export_area(by_name["study_area"].value, run_dir), "year": plain["year"],
               "model": plain["model"], "output": output, "grid_epsg": _epsg(plain["grid_crs"]),
               "force": plain["overwrite"]}
+    edge.release_outputs(output, os.path.splitext(output)[0] + "_types.tif")
     _run(spec, values, tools.calls(spec.key, values), settings.python, settings.threads)
     prefix = f"{edge.layer_name(by_name['study_area'].value)} {plain['year']}"
     edge.add_structure_layers(output, prefix, visible=True)
@@ -324,6 +335,7 @@ def _hazard_from_structure(spec, parameters):
         "cover_cut": plain["cover_cut"], "height_cut": plain["height_cut"], "force": plain["overwrite"],
         "sheet": bool(plain["sheet"]), "title": tools.hazard_title(area, year),
     }
+    edge.release_outputs(output)
     _run(spec, values, tools.calls(spec.key, values), settings.python, settings.threads)
     edge.add_hazard_layer(output, tools.hazard_layer_name(area, year))
 
@@ -335,6 +347,7 @@ def _update_map(spec, parameters):
     values = {"workspace": settings.workspace, "landscape": plain["landscape"], "model": plain["model"],
               "year": plain["year"], "output": output, "extrapolation": plain["extrapolation"],
               "force": plain["overwrite"]}
+    edge.release_outputs(output)
     _run(spec, values, tools.calls(spec.key, values), settings.python, settings.threads)
     edge.add_structure_layers(output, f"{plain['landscape']} {plain['year']}", visible=True)
 
@@ -376,7 +389,7 @@ def _propose_landscapes(spec, parameters):
     values = {
         "aoi": aoi, "n": plain["n"], "size_km": plain["size_km"], "seed": plain["seed"], "prefix": name,
         "forest": forest, "forest_layer": forest_layer, "forest_field": plain["forest_field"], "table": plain["table"],
-        "min_forest": plain["min_forest"], "output": plain["output"],
+        "min_forest": plain["min_forest"], "output": plain["output"], "workspace": settings.workspace,
     }
     _run(spec, values, tools.calls(spec.key, values), settings.python, settings.threads)
     edge.add_vector_layers(plain["output"], (("landscapes", f"{name} proposed landscapes"),))

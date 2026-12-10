@@ -183,7 +183,14 @@ def test_labels_fit_and_the_parameter_order_is_kept() -> None:  # T1
     assert update.parameter("extrapolation").label == "I understand this is an extrapolation"
     assert update.parameter("extrapolation").default is False
     assert update.parameter("output") == tools.TOOLS["3.1"].parameter("output").__class__(
-        "output", "Output structure raster", "DERasterDataset", required=False, direction="Output")
+        "output", "Output structure raster", "DEFile", required=False, direction="Output", file_types=("tif",))
+    # a raster output is a file: Pro adds every raster dataset output to the map itself, a raw copy beside the
+    # tool's styled layers (toolbox trial)
+    assert {(key, p.name) for key, tool in tools.TOOLS.items() for p in tool.parameters
+            if p.direction == "Output" and p.file_types == ("tif",)} == {
+        ("3.1", "output"), ("3.3", "output"), ("3.4", "output"), ("3.6", "output")}
+    assert not [p for tool in tools.TOOLS.values() for p in tool.parameters
+                if p.direction == "Output" and p.datatype == "DERasterDataset"]
     assert [p.name for p in tools.TOOLS["0.1"].parameters] == [
         "python", "workspace", "threads", "device", "disk_reserve", "keep_point_clouds", "test_connections",
     ]
@@ -1097,7 +1104,7 @@ def test_the_hazard_tool_takes_the_newest_model_folder_or_a_model_file(pyt, tmp_
 
     module.arcpy.Parameter = Parameter
     assert module._parameter(model).options["datatype"] == ["DEFolder", "DEFile"]
-    assert module._parameter(tools.TOOLS["3.3"].parameter("output")).options["datatype"] == "DERasterDataset"
+    assert module._parameter(tools.TOOLS["3.3"].parameter("output")).options["datatype"] == "DEFile"
     workspace = tmp_path / "ws"
     lists = Path(tools.lists_folder(str(workspace)))
     lists.mkdir(parents=True)
@@ -1166,7 +1173,7 @@ def test_a_tool_that_fails_shows_its_errors_without_a_traceback(pyt, tmp_path: P
     monkeypatch.setattr(module.arcpy, "AddError", errors.append, raising=False)
 
     def failed(spec, parameters):
-        raise module.RunFailed("Data problem: rerun to resume")  # _run shows the run's errors before raising it
+        raise module.RunFailed("Data problem")  # _run shows the run's errors before raising it
 
     tool = module._tool_class(tools.TOOLS["3.5"], failed)()
     assert tool.execute([], None) is None and errors == []
@@ -1216,7 +1223,7 @@ def test_the_child_environment_caps_threads_and_drops_what_arcgis_sets() -> None
 
 def test_exit_headers() -> None:
     assert [runner.header(code) for code in (0, 2, 3, 4, 5)] == [
-        "Done", "Input or configuration problem", "Data problem: rerun to resume", "Not enough disk or memory",
+        "Done", "Input or configuration problem", "Data problem", "Not enough disk or memory",
         "Cancelled: rerun to resume"]
     assert runner.header(1) == runner.header(-9) == "Internal error"
 
@@ -1275,8 +1282,8 @@ def test_run_calls_streams_logs_reads_the_results_and_stops_at_a_failure(tmp_pat
                               _child(tmp_path),
                               lambda kind, text: seen.append((kind, text)), run_dir=run_dir,
                               env=runner.child_environment())
-    assert failed.code == 3 and failed.header == "Data problem: rerun to resume" and failed.tail[-1] == "line 1"
-    assert runner.final_messages(failed)[0] == ("error", "Data problem: rerun to resume (exit 3)")
+    assert failed.code == 3 and failed.header == "Data problem" and failed.tail[-1] == "line 1"
+    assert runner.final_messages(failed)[0] == ("error", "Data problem (exit 3)")
 
 
 def test_exit_0_without_a_result_is_an_internal_error_and_messages_are_capped(tmp_path: Path) -> None:

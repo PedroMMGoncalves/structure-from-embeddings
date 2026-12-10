@@ -167,7 +167,8 @@ Propose LiDAR landscapes inside a study area: squares on the 40 m lattice, each 
 The squares are drawn at random with the seed, wholly inside the area and
 inside the part of one provider's survey (where its tiles are, when its
 index is on disk), at least 1 km apart, and with at least --min-forest of
-their cells in a forest type when a forest layer is given. The output is a
+their cells in a forest type when a forest layer is given, and 1 km away
+from the landscapes of --registry, if given. The output is a
 polygon layer to edit and then build with `sfe data add --aoi` and `sfe
 data build`. Nothing is downloaded and no request is made.
 
@@ -184,6 +185,8 @@ data build`. Nothing is downloaded and no request is made.
 | `--forest-field` | str | none | field of --forest with the forest types |
 | `--forest-table` | Path | none | CSV value,hazard_type[,label] from the field's values to hazard types (sfe map forest-table writes one) |
 | `--min-forest` | float | `0.5` | least share of a square's cells in a forest type |
+| `--registry` | Path | none | landscape registry whose landscapes the squares keep 1 km away from (tool 1.2: the workspace's) |
+| `--data-root` | Path | none | folder of the built landscapes of --registry, whose built grids are then used |
 | `--output` | Path | required | GeoPackage to write (layer landscapes) |
 | `--json-out` | Path | none | write the outputs, a short summary, the warnings and the limits of the run as JSON |
 

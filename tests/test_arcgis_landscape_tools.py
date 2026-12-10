@@ -179,6 +179,13 @@ def test_both_tools_run_end_to_end_on_local_point_clouds(tmp_path: Path, monkeyp
     assert list(status["name"]) == [name] and list(status["status"]) == ["built"]
     listed = json.loads((workspace / "cache" / "lists" / "landscapes.json").read_text(encoding="utf-8"))
     assert [item["name"] for item in listed["items"]] == [name] and listed["items"][0]["built"] is True
+    # 1.2 again: its squares keep 1 km from the built landscape, which leaves no room in this small area, where
+    # it proposed squares over it before (toolbox trial)
+    again = {**propose, "output": tools.default_proposal(str(workspace), "Lousã teste"), "workspace": str(workspace)}
+    for argv in tools.calls("1.2", again):
+        result = CliRunner().invoke(app, argv)
+        assert result.exit_code == 3, (argv, result.output)
+        assert "at least 1000 m from the workspace's landscapes" in result.output
 
 
 @pytest.fixture

@@ -87,9 +87,9 @@ def end_progress():
 
 
 def layer_name(value):
-    """The name of a layer parameter's value (a layer or a path)."""
+    """The name of a layer parameter's value (a layer or a path), without the ``main.`` of a GeoPackage layer."""
     name = getattr(value, "name", None)
-    return str(name) if name else os.path.splitext(os.path.basename(str(value)))[0]
+    return tools.without_schema(str(name) if name else os.path.splitext(os.path.basename(str(value)))[0])
 
 
 def _describe(value):
@@ -230,6 +230,48 @@ def _remove_earlier(active, *sources):
         message("warning", f"The layers of an earlier run were not looked for ({error}).")
 
 
+def release_outputs(*paths):
+    """Before a run: remove the map's layers that draw one of ``paths`` or a band of one.
+
+    Pro holds open a raster it draws, even a hidden layer, and Windows then refuses to replace it: a rerun of
+    3.3 over its output failed on the hidden cover and height layers of ``<name>_structure.tif`` (toolbox
+    trial). The run adds its layers again when it ends.
+    """
+    active = _active_map()
+    if active is not None:
+        _remove_earlier(active, *[path for path in paths if path])
+
+
+def _top_level(active):
+    """The layers of the map that are in no group, top first."""
+    return [layer for layer in active.listLayers() if "\\" not in str(getattr(layer, "longName", ""))]
+
+
+def _to_top(active, layer):
+    """Move an added layer to the top of the map: Pro puts a raster under every feature layer, where a filled
+    forest layer hid the maps (toolbox trial). Left where Pro put it when the map cannot move it."""
+    try:
+        top = _top_level(active)
+        if top and top[0] is not layer:
+            active.moveLayer(top[0], layer, "BEFORE")
+    except Exception:  # noqa: BLE001, S110 - only the drawing order is lost
+        pass
+
+
+def _free_name(active, name, added):
+    """``name``, or ``name (2)``, ``name (3)``... when a layer of the map but ``added`` has it already: two runs
+    of 1.2 with different outputs gave two layers of one name, which no dialog could tell apart (toolbox
+    trial)."""
+    try:
+        taken = {str(layer.name) for layer in active.listLayers() if layer is not added}
+    except Exception:  # noqa: BLE001 - a map that cannot be read keeps the name given
+        return name
+    number, free = 2, name
+    while free in taken:
+        free, number = f"{name} ({number})", number + 1
+    return free
+
+
 def _legend(raster):
     """The classes of a product's sidecar by value: value, label and colour."""
     try:
@@ -339,7 +381,8 @@ def add_hazard_layer(raster, name):
         return None
     _remove_earlier(active, raster)
     layer = active.addDataFromPath(raster)
-    layer.name = name
+    layer.name = name = _free_name(active, name, layer)
+    _to_top(active, layer)
     try:
         arcpy.management.BuildRasterAttributeTable(raster, "Overwrite")
         legend = _legend(raster)
@@ -389,7 +432,7 @@ def add_vector_layers(gpkg, layers):
         _remove_earlier(active, path, os.path.join(gpkg, layer_name_in_file))
         try:
             layer = active.addDataFromPath(path)
-            layer.name = name
+            layer.name = name = _free_name(active, name, layer)
         except Exception as error:  # noqa: BLE001 - the file is written; only the map misses the layer
             message("warning", f"The layer {name} was not added ({error}); it is in {gpkg}.")
             continue
@@ -419,10 +462,10 @@ def add_structure_layers(raster, prefix, bands=("cover", "height"), visible=Fals
     headings = _band_headings(raster)
     added = []
     for band in bands:
-        name = f"{prefix} {band}"
         added_layer = active.addDataFromPath(os.path.join(raster, band))
-        added_layer.name = name
+        added_layer.name = name = shown = _free_name(active, f"{prefix} {band}", added_layer)
         added_layer.visible = visible
+        _to_top(active, added_layer)
         added.append(added_layer)
         if band in tools.STRETCHES:
             try:
@@ -431,7 +474,7 @@ def add_structure_layers(raster, prefix, bands=("cover", "height"), visible=Fals
                 stretched, name = False, f"{name} ({error})"
             if not stretched:
                 message("warning", f"The stretch of {name} was not set; the layer keeps Pro's own stretch.")
-        message("message", f"Added layer: {prefix} {band}{'' if visible else ' (hidden)'}.")
+        message("message", f"Added layer: {shown}{'' if visible else ' (hidden)'}.")
     return added
 
 
@@ -444,7 +487,8 @@ def add_type_layer(raster, name):
     types = os.path.splitext(raster)[0] + "_types.tif"
     _remove_earlier(active, types)
     layer = active.addDataFromPath(types)
-    layer.name = name
+    layer.name = name = _free_name(active, name, layer)
+    _to_top(active, layer)
     try:
         legend = _type_legend(raster)
         if not _label_colormap(layer, legend, numbered=False):

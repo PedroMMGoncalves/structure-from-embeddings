@@ -321,7 +321,8 @@ def range_lines(test: Mapping[str, Any] | None) -> list[str]:
     def span(values: Mapping[str, Any] | None, digits: int) -> str:
         if not values or values.get("min") is None:
             return "unknown"
-        return f"{values['min']:.{digits}f}-{values['max']:.{digits}f} (median {values['median']:.{digits}f})"
+        # "to", not a dash: a negative R2 read "-0.05-0.77" (toolbox trial)
+        return f"{values['min']:.{digits}f} to {values['max']:.{digits}f} (median {values['median']:.{digits}f})"
 
     lines = [f"unseen-landscape test on {len(test['landscapes'])} landscapes ({test.get('folds', '')})"]
     for target, unit in (("height", " m"), ("cover", ""), ("shrub", "")):

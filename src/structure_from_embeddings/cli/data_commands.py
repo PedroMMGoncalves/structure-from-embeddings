@@ -467,7 +467,8 @@ def build_provider_landscapes(chosen: Sequence[Landscape], *, registry: Sequence
         if failed is not None:
             failed.update(names)
         detail = "; ".join(f"{item.landscape.name}: {item.detail}" for item in failed_items[:5])
-        text = f"data build failed for: {', '.join(names)}" + (f" ({detail})" if detail else "")
+        text = (f"data build failed for: {', '.join(names)}" + (f" ({detail})" if detail else "")
+                + "; a rerun resumes from the tiles fetched and the landscapes built")
         if earlier is not None:
             text = f"{earlier}; {text}" if names else str(earlier)
         raise DataError(text)
@@ -494,6 +495,11 @@ def propose_command(
     forest_field: str | None = typer.Option(None, "--forest-field", help=FOREST_FIELD_HELP),
     forest_table: Path | None = typer.Option(None, "--forest-table", help=FOREST_TABLE_HELP),
     min_forest: float = typer.Option(0.5, "--min-forest", help="least share of a square's cells in a forest type"),
+    registry: Path | None = typer.Option(
+        None, "--registry", help="landscape registry whose landscapes the squares keep 1 km away from (tool 1.2: "
+                                 "the workspace's)"),
+    data_root: Path | None = typer.Option(
+        None, "--data-root", help="folder of the built landscapes of --registry, whose built grids are then used"),
     output: Path = typer.Option(..., "--output", help="GeoPackage to write (layer landscapes)"),
     json_out: Path | None = JSON_OUT_OPTION,
 ) -> None:
@@ -502,7 +508,8 @@ def propose_command(
     The squares are drawn at random with the seed, wholly inside the area and
     inside the part of one provider's survey (where its tiles are, when its
     index is on disk), at least 1 km apart, and with at least --min-forest of
-    their cells in a forest type when a forest layer is given. The output is a
+    their cells in a forest type when a forest layer is given, and 1 km away
+    from the landscapes of --registry, if given. The output is a
     polygon layer to edit and then build with `sfe data add --aoi` and `sfe
     data build`. Nothing is downloaded and no request is made.
     """
@@ -523,9 +530,10 @@ def propose_command(
     woods = None
     if forest is not None and forest_field is not None and forest_table is not None:
         woods = read_forest(forest, forest_layer, forest_field, forest_table, set(GROUPS), min_forest)
+    avoid = list(load_registry(registry, warn=False).values()) if registry is not None and registry.is_file() else []
     job.progress("propose", 1, 3, "drawing the squares")
     proposal = propose(area, load_providers(settings_workspace(required=False)), n=n, size_km=size_km, seed=seed,
-                       forest=woods, prefix=prefix)
+                       forest=woods, prefix=prefix, avoid=avoid, data_root=data_root)
     job.progress("propose", 2, 3, "writing the landscapes")
     written = write_proposal(proposal, output)
     job.progress("propose", 3, 3, "written")

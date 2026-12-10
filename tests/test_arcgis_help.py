@@ -67,8 +67,9 @@ def test_the_metadata_files_carry_the_registry_to_pro() -> None:  # Phase C, C1
     files = tools.metadata_files()
     assert set(files) == {"structure-from-embeddings.pyt.xml",
                           *(f"structure-from-embeddings.{tool.name}.pyt.xml" for tool in tools.TOOLS.values())}
-    stale = [name for name, text in files.items()
-             if not (SHELL / name).is_file() or (SHELL / name).read_text(encoding="utf-8") != text]
+    stale = [name for name, text in files.items()  # what Pro adds when it opens the toolbox aside
+             if not (SHELL / name).is_file()
+             or tools.as_written((SHELL / name).read_text(encoding="utf-8")) != text]
     assert not stale, f"run python scripts/toolbox_help.py: {stale}"
     for tool in tools.TOOLS.values():
         root = ElementTree.fromstring(files[f"structure-from-embeddings.{tool.name}.pyt.xml"])

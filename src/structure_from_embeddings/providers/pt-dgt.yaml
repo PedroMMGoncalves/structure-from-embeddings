@@ -33,7 +33,9 @@ surveys:
 tile: {size_m: [1000, 1000], naming: as served}           # 1 km on the 1 km lines, e.g. LO-190345-07-2024.laz (the tiles below)
 limits: {parallel: 1, retries: 3, timeout_s: 600}
 # measured on the 795 tiles of 1 km2 (surveys 2024 and 2025) of 25 landscapes: 219 MB per km2 on average
-# (median 202, 90th percentile 340), 22.6 points per m2 (median 20.6)
+# (median 202, 90th percentile 340), 22.6 points per m2 (median 20.6). The size is the 90th percentile, so that
+# an estimate errs high, as the download budget needs: at the mean, 10 tiles of the Serra da Lousã were estimated
+# at 2.20 GB and took 3.46 GB (toolbox trial)
 points_per_m2: 23
-bytes_per_km2: 220000000
+bytes_per_km2: 340000000
 licence: {name: "CC BY 4.0", url: "https://snig.dgterritorio.gov.pt/rndg/srv/por/catalog.search#/metadata/077a8c94-8b46-4a8a-8796-0d7fc4662f0c", attribution: "Direção-Geral do Território (DGT)"}  # the SNIG record of the survey

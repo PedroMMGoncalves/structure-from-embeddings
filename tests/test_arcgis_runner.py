@@ -321,4 +321,4 @@ def test_the_run_messages_read_as_one_voice() -> None:  # Phase C, C9
     pyt = (shell / "structure-from-embeddings.pyt").read_text(encoding="utf-8")
     assert "runner.error_header(2)" in pyt and "{runner.header(2)}:" not in pyt
     edge = (shell / "sfe_edge.py").read_text(encoding="utf-8")
-    assert "added layer" not in edge and edge.count('f"Added layer: ') == 4 and 'features used."' in edge
+    assert "added layer:" not in edge and edge.count('f"Added layer: ') == 4 and 'features used."' in edge

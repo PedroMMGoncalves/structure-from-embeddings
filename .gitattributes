@@ -6,6 +6,8 @@
 *.yml text eol=lf
 *.toml text eol=lf
 *.csv text eol=lf
+# the help files of the ArcGIS Pro toolbox: Pro rewrites them with CRLF when it opens the toolbox
+*.pyt.xml text eol=crlf
 
 *.tif binary
 *.tiff binary

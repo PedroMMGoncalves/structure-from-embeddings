@@ -80,7 +80,7 @@ is read; an unknown key is refused.
 | `surveys` | a list of `id`, `years: [first, last]` and `index` |
 | `index.kind` | `stac` (`url`, `collection`; `page_limit`; `fields` for the item's `name`, `url` (`assets.<laz>.href`: the LAS/LAZ asset) and `date`; `latest_only` keeps the highest `_vNN` revision of a tile), `file` (`url`: a tile list shipped beside the entry or a URL), `folder` (`path`, `tiles`); `wfs` and `template` are named by the examples and get a reader with the first verified entry that needs one |
 | `limits` | `parallel`, `retries`, `timeout_s` |
-| `points_per_m2`, `bytes_per_km2` | nominal density; the download estimate (`"[measure]"` until measured) |
+| `points_per_m2`, `bytes_per_km2` | nominal density; the download estimate (`"[measure]"` until measured), best set high (a 90th percentile of measured tiles) so that the download budget errs on the safe side |
 | `min_returns` | returns a 40 m cell needs to be scored, for a sparse survey (scaled by area at another cell size: METHOD) |
 | `licence`, `notes` | `name`, `url` and `attribution`; free text |
 | `replaces`, `example` | a user entry that takes the place of a shipped id; `true` for a worked example |

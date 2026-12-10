@@ -15,7 +15,11 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
+from .errors import ConfigError
 from .manifest import sha256_file
+
+IN_USE = ("{path} is in use by another program and cannot be replaced: close it there (in ArcGIS Pro, remove "
+          "its layers from the map) and run again")
 
 # the files that make one dataset with the name of the file given: its geometry, index, attributes, coordinate
 # system and encoding. Spatial indexes and metadata, which a GIS may write when it only opens a layer, are left out.
@@ -33,13 +37,20 @@ def part_path(path: str | Path) -> Path:
 
 @contextlib.contextmanager
 def atomic_path(path: str | Path) -> Iterator[Path]:
-    """Yield ``<name>.part`` to write; it is renamed over ``path`` when the block ends, removed when it raises."""
+    """Yield ``<name>.part`` to write; it is renamed over ``path`` when the block ends, removed when it raises.
+
+    A ``path`` another program holds open (a GIS that draws it: Windows refuses the rename) is a ConfigError
+    that says so (``IN_USE``), not an internal error.
+    """
     target = Path(path)
     part = part_path(target)
     part.unlink(missing_ok=True)
     try:
         yield part
-        part.replace(target)
+        try:
+            part.replace(target)
+        except PermissionError as exc:
+            raise ConfigError(IN_USE.format(path=target)) from exc
     finally:
         part.unlink(missing_ok=True)
 

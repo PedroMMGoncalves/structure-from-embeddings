@@ -5,7 +5,9 @@ are drawn at random with a seed. A square is kept when it lies wholly inside
 the area and inside one survey's part of the coverage (``catalog.coverage.cover``:
 where the index is read offline, only where the tiles are, the narrow gaps
 between the footprints of local files closed), at least 1 km
-from every square kept before it, and, when a forest layer is given, with at
+from every square kept before it and from the landscapes to avoid (those of
+the workspace, which ``data add`` would refuse or flag when a square overlaps
+or nears one), and, when a forest layer is given, with at
 least the minimum share of its cells in a forest type: the share of the 40 m
 cells whose dominant value (``data.forest.dominant_values``, the rule of 5.5)
 the mapping table gives a type other than ``none``.
@@ -35,6 +37,7 @@ from ..catalog.indexes import tiles_within
 from ..catalog.providers import Provider
 from ..geo.area import Area, area_grid, reproject
 from ..geo.grid import CELL_SIZE_M
+from .landscapes import Landscape, grid_extent
 from .user_landscapes import close_gaps
 
 MIN_GAP_M = 1000.0  # squares at least this far apart
@@ -43,6 +46,7 @@ COUNT = (1, 100)
 TRIES_PER_SQUARE = 400  # random positions tried for each square asked, in one draw
 DRAWS = 8  # draws made, each with its own stream of the seed, until one holds every square asked
 LAYER = "landscapes"
+AWAY = " and away from the workspace's landscapes"
 TOLERANCE_M = 0.01  # a square within this of a part's edge is inside it (reprojected outlines)
 
 
@@ -76,8 +80,9 @@ class Proposal:
     squares: list[Square]
     cover: Cover
     tried: int
-    fitted: int  # squares that fitted the coverage (before the distance and the forest share)
+    fitted: int  # squares that fitted the coverage, away from the avoided landscapes (before the gap and share)
     warnings: list[str] = field(default_factory=list)
+    avoided: int = 0  # landscapes the squares were kept away from
 
 
 def check_side(size_km: float) -> float:
@@ -130,14 +135,54 @@ def _estimate_mb(part: Part, geometry: Any, crs: str) -> float | None:
         return None if any(s is None for s in sizes) else round(sum(s or 0 for s in sizes) / 1e6, 1)
     if provider.bytes_per_km2 is None:
         return None
-    return round(float(provider.bytes_per_km2 * geometry.area) / 1e6 / 1e6, 1)
+    return round(float(provider.bytes_per_km2 * _tiled_m2(provider, geometry, crs)) / 1e6 / 1e6, 1)
+
+
+def _tiled_m2(provider: Provider, geometry: Any, crs: str) -> float:
+    """The area of the tiles of the entry's grid (``tile.size_m``, on its lines) that ``geometry`` meets, the
+    area a download takes; the geometry's own area when the entry gives no tile size.
+
+    A square of 2 km on the 40 m lattice meets up to nine tiles of 1 km, not four: counted by its area, three
+    squares were estimated at 0.7 GB, and 3.46 GB were downloaded (toolbox trial).
+    """
+    size = provider.tile.get("size_m")
+    if not size:
+        return float(geometry.area)
+    width, height = (float(size[0]), float(size[1])) if isinstance(size, (list, tuple)) else (float(size),) * 2
+    left, bottom, right, top = reproject(geometry, crs, provider.crs)[0].bounds
+    columns = math.ceil((right - TOLERANCE_M) / width) - math.floor((left + TOLERANCE_M) / width)
+    rows = math.ceil((top - TOLERANCE_M) / height) - math.floor((bottom + TOLERANCE_M) / height)
+    return float(max(columns, 1) * max(rows, 1) * width * height)
+
+
+def _avoided(landscapes: Sequence[Landscape], crs: str, data_root: str | Path | None) -> Any:
+    """The ground within ``MIN_GAP_M`` of the grids of ``landscapes`` (built grids where ``data_root`` holds
+    them), in ``crs``, prepared; None without a landscape."""
+    if not landscapes:
+        return None
+    import shapely  # noqa: PLC0415
+    from rasterio.warp import transform_bounds  # noqa: PLC0415
+    from shapely.geometry import box  # noqa: PLC0415
+
+    boxes = []
+    for landscape in landscapes:
+        bounds = grid_extent(landscape, data_root)
+        if landscape.crs != crs:
+            bounds = transform_bounds(landscape.crs, crs, *bounds)
+        boxes.append(box(*bounds))
+    ground = shapely.union_all(boxes).buffer(MIN_GAP_M - TOLERANCE_M)
+    shapely.prepare(ground)
+    return ground
 
 
 def propose(area: Area, providers: Sequence[Provider], *, n: int = 12, size_km: float = 2.0, seed: int = 2027,
-            forest: Forest | None = None, crs: str | None = None, prefix: str | None = None) -> Proposal:
+            forest: Forest | None = None, crs: str | None = None, prefix: str | None = None,
+            avoid: Sequence[Landscape] = (), data_root: str | Path | None = None) -> Proposal:
     """Draw ``n`` squares inside the area (module docstring); DataError when no survey holds a full square.
 
     The squares are named ``<prefix>_01``, ... after ``prefix`` (the area's layer name when None), made a slug.
+    A square within ``MIN_GAP_M`` of the grid of a landscape of ``avoid`` is not drawn: 1.2 proposed squares
+    over the workspace's landscapes, which 1.4 then refused (toolbox trial).
     """
     import shapely  # noqa: PLC0415
     from shapely.geometry import box  # noqa: PLC0415
@@ -153,6 +198,7 @@ def propose(area: Area, providers: Sequence[Provider], *, n: int = 12, size_km: 
         shapely.prepare(outline)
     steps_x = grid.cols - round(side / CELL_SIZE_M)
     steps_y = grid.rows - round(side / CELL_SIZE_M)
+    avoided = _avoided(avoid, found.crs, data_root)
     homes: dict[tuple[float, float], Part | None] = {}
     shares: dict[tuple[float, float], float] = {}
 
@@ -167,7 +213,9 @@ def propose(area: Area, providers: Sequence[Provider], *, n: int = 12, size_km: 
             north = grid.top - CELL_SIZE_M * int(rng.integers(0, steps_y + 1))
             square = box(west, north - side, west + side, north)
             if (west, north) not in homes:
-                homes[(west, north)] = next((part for part, outline in parts if outline.contains(square)), None)
+                taken = avoided is not None and avoided.intersects(square)
+                homes[(west, north)] = None if taken else next(
+                    (part for part, outline in parts if outline.contains(square)), None)
             home = homes[(west, north)]
             if home is None:
                 continue
@@ -195,7 +243,8 @@ def propose(area: Area, providers: Sequence[Provider], *, n: int = 12, size_km: 
             if len(chosen) == n or fitted_now == 0:
                 break
     if fitted == 0:
-        raise DataError(f"No survey covers a full square of {size_km:g} km in {area.name}")
+        away = f" at least {MIN_GAP_M:g} m from the workspace's landscapes" if avoided is not None else ""
+        raise DataError(f"No survey covers a full square of {size_km:g} km{away} in {area.name}")
     chosen.sort(key=lambda item: (-item[0].bounds[3], item[0].bounds[0]))
     prefix = slug(prefix or area.name)
     width = max(2, len(str(len(chosen))))
@@ -205,9 +254,11 @@ def propose(area: Area, providers: Sequence[Provider], *, n: int = 12, size_km: 
     warnings = []
     if len(squares) < n:
         what = "the coverage and the forest share" if forest is not None else "the coverage"
+        if avoided is not None:
+            what += f" at least {MIN_GAP_M:g} m from the workspace's landscapes"
         lower = "the side or the share" if forest is not None else "the side or the number"
         warnings.append(f"Only {len(squares)} of {n} landscapes fit {what}: lower {lower}")
-    return Proposal(squares, found, tried, fitted, warnings)
+    return Proposal(squares, found, tried, fitted, warnings, len(avoid))
 
 
 def read_forest(path: str | Path, layer: str | None, field_name: str, table: str | Path, allowed: Collection[str],
@@ -254,7 +305,9 @@ def write_proposal(proposal: Proposal, output: str | Path) -> Path:
 def proposal_summary(proposal: Proposal, n: int, size_km: float) -> list[str]:
     squares = proposal.squares
     lines = [f"{len(squares)} of {n} landscapes of {size_km:g} km proposed ({proposal.tried} positions tried, "
-             f"{proposal.fitted} inside one survey); grid {proposal.cover.crs}"]
+             f"{proposal.fitted} inside one survey{AWAY if proposal.avoided else ''}); grid {proposal.cover.crs}"]
+    if proposal.avoided:
+        lines.append(f"kept {MIN_GAP_M:g} m from the {proposal.avoided} landscape(s) of the workspace")
     by_provider = Counter(f"{s.part.provider.id} {s.part.survey.id}" for s in squares)
     if by_provider:
         lines.append("by survey: " + ", ".join(f"{key} {count}" for key, count in by_provider.items()))

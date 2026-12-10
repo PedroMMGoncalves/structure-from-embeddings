@@ -1,42 +1,42 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0"?>
 <metadata xml:lang="en">
-  <Esri>
-    <ArcGISFormat>1.0</ArcGISFormat>
-    <SyncOnce>TRUE</SyncOnce>
-  </Esri>
-  <tool name="PlanStudyArea" displayname="1.1 Plan a Study Area" toolboxalias="sfe" xmlns="">
-    <arcToolboxHelpPath>c:\program files\arcgis\pro\Resources\Help\gp</arcToolboxHelpPath>
-    <parameters>
-      <param name="study_area" displayname="Study area" type="Required" direction="Input" datatype="Feature Layer" expression="study_area">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The polygon layer of the study area. Only the features in use count: a selection or a definition query limits them. The plan needs no LiDAR inside it.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The polygon layer of the study area. Only the features in use count: a selection or a definition query limits them. The plan needs no LiDAR inside it.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="years" displayname="Years" type="Required" direction="Input" datatype="Long" expression="years">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The years to plan maps for, one or more; the latest by default. The list comes from 0.1 Check Settings.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The years to plan maps for, one or more; the latest by default. The list comes from 0.1 Check Settings.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="output" displayname="Output plan" type="Optional" direction="Output" datatype="File" expression="{output}">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The plan GeoPackage to write. Empty: &amp;lt;workspace&amp;gt;\plans\&amp;lt;layer&amp;gt;_plan.gpkg, or the next free name (_2, _3).&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The plan GeoPackage to write. Empty: &amp;lt;workspace&amp;gt;\plans\&amp;lt;layer&amp;gt;_plan.gpkg, or the next free name (_2, _3).&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="grid_crs" displayname="Grid coordinate system" type="Optional" direction="Input" datatype="Coordinate System" expression="{grid_crs}">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The projected coordinate system, in metres, of the 40 m grid of the map. Empty: the grid coordinate system of the LiDAR provider with the largest share of the area, else the UTM zone (WGS 84) of its centre.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The projected coordinate system, in metres, of the 40 m grid of the map. Empty: the grid coordinate system of the LiDAR provider with the largest share of the area, else the UTM zone (WGS 84) of its centre.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-    </parameters>
-    <summary>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Plans a study area: which LiDAR providers serve it, with what share, survey and years; the tiles and GB a download would take; the share no provider covers; the embedding years and the disk a structure map takes. Nothing is downloaded. Needs: a polygon layer of the study area. Writes: a plan GeoPackage, and adds its providers and tiles layers to the map. Maps need no LiDAR inside the area: the LiDAR is for the landscapes a model is trained on.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</summary>
-  </tool>
-  <dataIdInfo>
-    <idCitation>
-      <resTitle>1.1 Plan a Study Area</resTitle>
-    </idCitation>
-    <idPurp>Plans a study area: which LiDAR providers serve it, with what share, survey and years; the tiles and GB a download would take; the share no provider covers; the embedding years and the disk a structure map takes. Nothing is downloaded. Needs: a polygon layer of the study area. Writes: a plan GeoPackage, and adds its providers and tiles layers to the map. Maps need no LiDAR inside the area: the LiDAR is for the landscapes a model is trained on.</idPurp>
-  </dataIdInfo>
-  <distInfo>
-    <distributor>
-      <distorFormat>
-        <formatName>ArcToolbox Tool</formatName>
-      </distorFormat>
-    </distributor>
-  </distInfo>
+	<Esri>
+		<ArcGISFormat>1.0</ArcGISFormat>
+		<SyncOnce>TRUE</SyncOnce>
+	</Esri>
+	<tool name="PlanStudyArea" displayname="1.1 Plan a Study Area" toolboxalias="sfe" xmlns="">
+		<arcToolboxHelpPath>c:\program files\arcgis\pro\Resources\Help\gp</arcToolboxHelpPath>
+		<parameters>
+			<param name="study_area" displayname="Study area" type="Required" direction="Input" datatype="Feature Layer" expression="study_area">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The polygon layer of the study area. Only the features in use count: a selection or a definition query limits them. The plan needs no LiDAR inside it.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The polygon layer of the study area. Only the features in use count: a selection or a definition query limits them. The plan needs no LiDAR inside it.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="years" displayname="Years" type="Required" direction="Input" datatype="Multiple Value" expression="years">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The years to plan maps for, one or more; the latest by default. The list comes from 0.1 Check Settings.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The years to plan maps for, one or more; the latest by default. The list comes from 0.1 Check Settings.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="output" displayname="Output plan" type="Optional" direction="Output" datatype="File" expression="{output}">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The plan GeoPackage to write. Empty: &amp;lt;workspace&amp;gt;\plans\&amp;lt;layer&amp;gt;_plan.gpkg, or the next free name (_2, _3).&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The plan GeoPackage to write. Empty: &amp;lt;workspace&amp;gt;\plans\&amp;lt;layer&amp;gt;_plan.gpkg, or the next free name (_2, _3).&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="grid_crs" displayname="Grid coordinate system" type="Optional" direction="Input" datatype="Coordinate System" expression="{grid_crs}">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The projected coordinate system, in metres, of the 40 m grid of the map. Empty: the grid coordinate system of the LiDAR provider with the largest share of the area, else the UTM zone (WGS 84) of its centre.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The projected coordinate system, in metres, of the 40 m grid of the map. Empty: the grid coordinate system of the LiDAR provider with the largest share of the area, else the UTM zone (WGS 84) of its centre.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+		</parameters>
+		<summary>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Plans a study area: which LiDAR providers serve it, with what share, survey and years; the tiles and GB a download would take; the share no provider covers; the embedding years and the disk a structure map takes. Nothing is downloaded. Needs: a polygon layer of the study area. Writes: a plan GeoPackage, and adds its providers and tiles layers to the map. Maps need no LiDAR inside the area: the LiDAR is for the landscapes a model is trained on.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</summary>
+	</tool>
+	<dataIdInfo>
+		<idCitation>
+			<resTitle>1.1 Plan a Study Area</resTitle>
+		</idCitation>
+		<idPurp>Plans a study area: which LiDAR providers serve it, with what share, survey and years; the tiles and GB a download would take; the share no provider covers; the embedding years and the disk a structure map takes. Nothing is downloaded. Needs: a polygon layer of the study area. Writes: a plan GeoPackage, and adds its providers and tiles layers to the map. Maps need no LiDAR inside the area: the LiDAR is for the landscapes a model is trained on.</idPurp>
+	</dataIdInfo>
+	<distInfo>
+		<distributor>
+			<distorFormat>
+				<formatName>ArcToolbox Tool</formatName>
+			</distorFormat>
+		</distributor>
+	</distInfo>
 </metadata>

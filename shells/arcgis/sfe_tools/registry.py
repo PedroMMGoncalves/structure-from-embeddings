@@ -46,6 +46,9 @@ FAMILY_AUTO = "auto"
 EARLIER_FAMILIES = ("trees", "mlp-sk")
 TYPOLOGIES = ("own", "project", "file")
 MODEL_TYPES = ("DEFolder", "DEFile")  # a model of 3.3: a model folder (2.1), or a .joblib file of earlier versions
+# a raster a tool writes is a file parameter: Pro adds every raster dataset output to the map itself, beside the
+# layers the tool adds and styles (3.3, 3.4 and 3.6 left a raw copy of each map, toolbox trial)
+RASTER_FILE = ("tif",)
 FOREST_TOGETHER = "Give the forest layer, its field and the mapping table together, or none of them."
 # a copy of sfe_runner.NO_PYTHON, tested equal: the helpers and the runner are loaded apart from each other
 NO_PYTHON = "No Python at {python}: run install.ps1 or pick the environment's python.exe"
@@ -333,7 +336,8 @@ _add(Tool(
         Param("study_area", "Study area", "GPFeatureLayer", geometry="Polygon", min_features=1),
         Param("year", "Year", "GPLong", default=YEARS[-1], values=YEARS),
         Param("model", "Model", MODEL_TYPES),
-        Param("output", "Output structure raster", "DERasterDataset", required=False, direction="Output"),
+        Param("output", "Output structure raster", "DEFile", required=False, direction="Output",
+              file_types=RASTER_FILE),
         Param("grid_crs", "Grid coordinate system", "GPCoordinateSystem", required=False, category=ADVANCED),
     ),
 ))
@@ -389,7 +393,8 @@ _add(Tool(
         Param("year", "Year", "GPLong", default=YEARS[-1], values=YEARS),
         Param("model", "Model", MODEL_TYPES),
         *_forest_params(required=True),
-        Param("output", "Output hazard raster", "DERasterDataset", required=False, direction="Output"),
+        Param("output", "Output hazard raster", "DEFile", required=False, direction="Output",
+              file_types=RASTER_FILE),
         Param("sheet", "Map sheet", "GPBoolean", required=False, default=True),
         Param("cover_cut", "Cover threshold (0-1)", "GPDouble", default=COVER_CUT, category=ADVANCED),
         Param("height_cut", "Height threshold (m)", "GPDouble", default=HEIGHT_CUT, category=ADVANCED),
@@ -415,7 +420,8 @@ _add(Tool(
     parameters=(
         Param("structure", "Structure raster", "DERasterDataset"),
         *_forest_params(required=True),
-        Param("output", "Output hazard raster", "DERasterDataset", required=False, direction="Output"),
+        Param("output", "Output hazard raster", "DEFile", required=False, direction="Output",
+              file_types=RASTER_FILE),
         Param("sheet", "Map sheet", "GPBoolean", required=False, default=True),
         Param("cover_cut", "Cover threshold (0-1)", "GPDouble", default=COVER_CUT, category=ADVANCED),
         Param("height_cut", "Height threshold (m)", "GPDouble", default=HEIGHT_CUT, category=ADVANCED),
@@ -463,7 +469,8 @@ _add(Tool(
         Param("landscape", "Landscape", "GPString"),
         Param("model", "Update model", "DEFile", file_types=("joblib",)),
         Param("year", "Year", "GPLong", default=YEARS[-1], values=YEARS),
-        Param("output", "Output structure raster", "DERasterDataset", required=False, direction="Output"),
+        Param("output", "Output structure raster", "DEFile", required=False, direction="Output",
+              file_types=RASTER_FILE),
         Param("extrapolation", "I understand this is an extrapolation", "GPBoolean", required=False,
               default=False),
     ),

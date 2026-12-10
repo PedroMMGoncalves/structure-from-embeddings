@@ -98,11 +98,11 @@ def test_format_1_update_file_gets_the_retrain_message(tmp_path, monkeypatch) ->
     gone_class = pickled_under(tmp_path / "renamed.joblib", "structure_from_embeddings.maps.update",
                                "OldUpdateModel", monkeypatch)
     for path in (gone_module, gone_class):
-        with pytest.raises(DataError) as raised:
+        with pytest.raises(ConfigError) as raised:  # an input to replace: a rerun does not help (toolbox trial)
             load_update_model(path)
         assert str(raised.value) == (
-            f"{path} was written by an earlier version of structure-from-embeddings (model-file format 1); "
-            "retrain with sfe map train-update"
+            f"{path} was written by an earlier version of structure-from-embeddings (model-file format 1): "
+            "train it again with sfe map train-update"
         )
 
 

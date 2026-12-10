@@ -145,6 +145,7 @@ def test_the_update_tool_adds_the_cover_and_height_of_its_map(pyt, tmp_path: Pat
     for name, stand_in in (
         ("add_structure_layers", lambda raster, prefix, visible=False: added.append((raster, prefix, visible))),
         ("add_type_layer", lambda raster, name: added.append(("types", raster, name))),
+        ("release_outputs", lambda *paths: None),
         ("watch_cancel", lambda: (lambda: False)),
         ("end_progress", lambda: None),
         ("messages", shown.extend),

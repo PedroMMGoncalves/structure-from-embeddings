@@ -1,42 +1,42 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0"?>
 <metadata xml:lang="en">
-  <Esri>
-    <ArcGISFormat>1.0</ArcGISFormat>
-    <SyncOnce>TRUE</SyncOnce>
-  </Esri>
-  <tool name="TestModel" displayname="2.2 Test a Model on Unseen Landscapes" toolboxalias="sfe" xmlns="">
-    <arcToolboxHelpPath>c:\program files\arcgis\pro\Resources\Help\gp</arcToolboxHelpPath>
-    <parameters>
-      <param name="model" displayname="Model" type="Required" direction="Input" datatype="Folder" expression="model">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The model folder (.sfemodel) to test again; the newest of the workspace by default.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The model folder (.sfemodel) to test again; the newest of the workspace by default.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="forest" displayname="Forest layer" type="Optional" direction="Input" datatype="Feature Layer" expression="{forest}">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;A polygon layer of forest types, such as a land-cover or forest map: with it, the test also compares the hazard groups of the predicted and the LiDAR structure. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;A polygon layer of forest types, such as a land-cover or forest map: with it, the test also compares the hazard groups of the predicted and the LiDAR structure. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="forest_field" displayname="Forest field" type="Optional" direction="Input" datatype="Field" expression="{forest_field}">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The field of the forest layer that names each polygon's forest type. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The field of the forest layer that names each polygon's forest type. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="table" displayname="Mapping table" type="Optional" direction="Input" datatype="File" expression="{table}">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The mapping table from the forest types of that field to the hazard types of the rules: a CSV written by 3.2 Make Forest-Type Mapping Table and filled by you. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The mapping table from the forest types of that field to the hazard types of the rules: a CSV written by 3.2 Make Forest-Type Mapping Table and filled by you. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-    </parameters>
-    <summary>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Runs the unseen-landscape test of a model folder again on the landscapes it was trained on; with a forest layer, it also scores the hazard groups. Needs: a model folder from 2.1 Train a Model and its landscapes; for the hazard test, a forest layer, its field and a mapping table from 3.2 Make Forest-Type Mapping Table. Writes: test.json and the card into the model folder; nothing is added to the map.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</summary>
-  </tool>
-  <dataIdInfo>
-    <idCitation>
-      <resTitle>2.2 Test a Model on Unseen Landscapes</resTitle>
-    </idCitation>
-    <idPurp>Runs the unseen-landscape test of a model folder again on the landscapes it was trained on; with a forest layer, it also scores the hazard groups. Needs: a model folder from 2.1 Train a Model and its landscapes; for the hazard test, a forest layer, its field and a mapping table from 3.2 Make Forest-Type Mapping Table. Writes: test.json and the card into the model folder; nothing is added to the map.</idPurp>
-  </dataIdInfo>
-  <distInfo>
-    <distributor>
-      <distorFormat>
-        <formatName>ArcToolbox Tool</formatName>
-      </distorFormat>
-    </distributor>
-  </distInfo>
+	<Esri>
+		<ArcGISFormat>1.0</ArcGISFormat>
+		<SyncOnce>TRUE</SyncOnce>
+	</Esri>
+	<tool name="TestModel" displayname="2.2 Test a Model on Unseen Landscapes" toolboxalias="sfe" xmlns="">
+		<arcToolboxHelpPath>c:\program files\arcgis\pro\Resources\Help\gp</arcToolboxHelpPath>
+		<parameters>
+			<param name="model" displayname="Model" type="Required" direction="Input" datatype="Folder" expression="model">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The model folder (.sfemodel) to test again; the newest of the workspace by default.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The model folder (.sfemodel) to test again; the newest of the workspace by default.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="forest" displayname="Forest layer" type="Optional" direction="Input" datatype="Feature Layer" expression="{forest}">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;A polygon layer of forest types, such as a land-cover or forest map: with it, the test also compares the hazard groups of the predicted and the LiDAR structure. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;A polygon layer of forest types, such as a land-cover or forest map: with it, the test also compares the hazard groups of the predicted and the LiDAR structure. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="forest_field" displayname="Forest field" type="Optional" direction="Input" datatype="Field" expression="{forest_field}">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The field of the forest layer that names each polygon's forest type. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The field of the forest layer that names each polygon's forest type. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="table" displayname="Mapping table" type="Optional" direction="Input" datatype="File" expression="{table}">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The mapping table from the forest types of that field to the hazard types of the rules: a CSV written by 3.2 Make Forest-Type Mapping Table and filled by you. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The mapping table from the forest types of that field to the hazard types of the rules: a CSV written by 3.2 Make Forest-Type Mapping Table and filled by you. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+		</parameters>
+		<summary>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Runs the unseen-landscape test of a model folder again on the landscapes it was trained on; with a forest layer, it also scores the hazard groups. Needs: a model folder from 2.1 Train a Model and its landscapes; for the hazard test, a forest layer, its field and a mapping table from 3.2 Make Forest-Type Mapping Table. Writes: test.json and the card into the model folder; nothing is added to the map.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</summary>
+	</tool>
+	<dataIdInfo>
+		<idCitation>
+			<resTitle>2.2 Test a Model on Unseen Landscapes</resTitle>
+		</idCitation>
+		<idPurp>Runs the unseen-landscape test of a model folder again on the landscapes it was trained on; with a forest layer, it also scores the hazard groups. Needs: a model folder from 2.1 Train a Model and its landscapes; for the hazard test, a forest layer, its field and a mapping table from 3.2 Make Forest-Type Mapping Table. Writes: test.json and the card into the model folder; nothing is added to the map.</idPurp>
+	</dataIdInfo>
+	<distInfo>
+		<distributor>
+			<distorFormat>
+				<formatName>ArcToolbox Tool</formatName>
+			</distorFormat>
+		</distributor>
+	</distInfo>
 </metadata>

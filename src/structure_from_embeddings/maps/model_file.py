@@ -16,7 +16,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from ..base.errors import DataError
+from ..base.errors import ConfigError, DataError
 from ..base.files import atomic_path
 from ..data.embeddings import embedding_columns
 from ..data.landscapes import Landscape
@@ -133,15 +133,16 @@ def load_model(path: str | Path) -> TrainedModel:
     try:
         payload = joblib.load(path)
     except (ImportError, AttributeError) as exc:  # ModuleNotFoundError is an ImportError
-        raise DataError(f"{path} was written by an earlier version of structure-from-embeddings "
-                        "(model-file format 1); retrain with sfe map train") from exc
+        raise ConfigError(f"{path} was written by an earlier version of structure-from-embeddings "
+                          "(model-file format 1): train it again with sfe map train") from exc
     except Exception as exc:  # noqa: BLE001 - any unreadable file is a data error
         raise DataError(f"{path} is not a readable model file: {exc}") from exc
     if not isinstance(payload, dict) or payload.get("format") != MODEL_FORMAT:
-        raise DataError(f"{path} was not written by this version of structure-from-embeddings; train it again")
+        raise ConfigError(f"{path} was not written by this version of structure-from-embeddings: train it again "
+                          "with sfe map train")
     model = payload.get("model")
     if not isinstance(model, TrainedModel):
-        raise DataError(f"{path} does not hold a trained model")
+        raise ConfigError(f"{path} does not hold a trained model")
     return model
 
 

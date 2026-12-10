@@ -1,54 +1,54 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0"?>
 <metadata xml:lang="en">
-  <Esri>
-    <ArcGISFormat>1.0</ArcGISFormat>
-    <SyncOnce>TRUE</SyncOnce>
-  </Esri>
-  <tool name="SettingsAndCheck" displayname="0.1 Check Settings" toolboxalias="sfe" xmlns="">
-    <arcToolboxHelpPath>c:\program files\arcgis\pro\Resources\Help\gp</arcToolboxHelpPath>
-    <parameters>
-      <param name="python" displayname="Python environment" type="Required" direction="Input" datatype="File" expression="python">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The python.exe of the environment that install.ps1 made for the package (by default %LOCALAPPDATA%\structure-from-embeddings\venv\Scripts\python.exe). The tools run the package there, never in ArcGIS Pro's own Python.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The python.exe of the environment that install.ps1 made for the package (by default %LOCALAPPDATA%\structure-from-embeddings\venv\Scripts\python.exe). The tools run the package there, never in ArcGIS Pro's own Python.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="workspace" displayname="Workspace" type="Required" direction="Input" datatype="Folder" expression="workspace">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The folder for what the tools keep between runs: LiDAR landscapes, models, plans, tables, maps and caches. Choose one with room (tens of GB), outside a synced folder such as OneDrive.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The folder for what the tools keep between runs: LiDAR landscapes, models, plans, tables, maps and caches. Choose one with room (tens of GB), outside a synced folder such as OneDrive.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="threads" displayname="Threads per process" type="Required" direction="Input" datatype="Long" expression="threads">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;How many processor cores one run may use. 1, the default, is the safe choice on a shared machine; more makes large maps and trainings faster.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;How many processor cores one run may use. 1, the default, is the safe choice on a shared machine; more makes large maps and trainings faster.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="device" displayname="Device" type="Required" direction="Input" datatype="String" expression="device">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Where models train and predict: auto uses a graphics card (CUDA, NVIDIA only) when the machine has one, cpu never does, cuda requires one.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Where models train and predict: auto uses a graphics card (CUDA, NVIDIA only) when the machine has one, cpu never does, cuda requires one.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="disk_reserve" displayname="Disk reserve (GB)" type="Required" direction="Input" datatype="Double" expression="disk_reserve">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The free space, in GB, to keep on the workspace's drive: a run that would use it is refused before it starts.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The free space, in GB, to keep on the workspace's drive: a run that would use it is refused before it starts.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="keep_point_clouds" displayname="Keep downloaded point clouds" type="Optional" direction="Input" datatype="Boolean" expression="{keep_point_clouds}">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Keep the point-cloud files (LAZ) that a build downloads, once their cells are gridded. Off: they are deleted, which saves tens of GB; on: a rebuild needs no new download. This is the default of 1.4 Build LiDAR Landscapes.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Keep the point-cloud files (LAZ) that a build downloads, once their cells are gridded. Off: they are deleted, which saves tens of GB; on: a rebuild needs no new download. This is the default of 1.4 Build LiDAR Landscapes.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="test_connections" displayname="Test connections" type="Optional" direction="Input" datatype="Boolean" expression="{test_connections}">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Also check that each source of satellite embeddings and the tile index of each LiDAR provider that is not local answer, with one small request each; nothing is downloaded. Off: the check makes no network request.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Also check that each source of satellite embeddings and the tile index of each LiDAR provider that is not local answer, with one small request each; nothing is downloaded. Off: the check makes no network request.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-    </parameters>
-    <summary>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Saves the Python environment, the workspace, the threads per process, the device, the disk reserve and whether downloaded point clouds are kept, then checks the machine: every row OK, or the fix of each row that is not. Run it first, and again after an install or an update. Needs: the Python environment that install.ps1 made, and a folder for the workspace. Writes: the settings (toolbox.json in your Windows profile) and the lists the other dialogs read (&amp;lt;workspace&amp;gt;\cache\lists); nothing is added to the map.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</summary>
-  </tool>
-  <dataIdInfo>
-    <idCitation>
-      <resTitle>0.1 Check Settings</resTitle>
-    </idCitation>
-    <idPurp>Saves the Python environment, the workspace, the threads per process, the device, the disk reserve and whether downloaded point clouds are kept, then checks the machine: every row OK, or the fix of each row that is not. Run it first, and again after an install or an update. Needs: the Python environment that install.ps1 made, and a folder for the workspace. Writes: the settings (toolbox.json in your Windows profile) and the lists the other dialogs read (&lt;workspace&gt;\cache\lists); nothing is added to the map.</idPurp>
-  </dataIdInfo>
-  <distInfo>
-    <distributor>
-      <distorFormat>
-        <formatName>ArcToolbox Tool</formatName>
-      </distorFormat>
-    </distributor>
-  </distInfo>
+	<Esri>
+		<ArcGISFormat>1.0</ArcGISFormat>
+		<SyncOnce>TRUE</SyncOnce>
+	</Esri>
+	<tool name="SettingsAndCheck" displayname="0.1 Check Settings" toolboxalias="sfe" xmlns="">
+		<arcToolboxHelpPath>c:\program files\arcgis\pro\Resources\Help\gp</arcToolboxHelpPath>
+		<parameters>
+			<param name="python" displayname="Python environment" type="Required" direction="Input" datatype="File" expression="python">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The python.exe of the environment that install.ps1 made for the package (by default %LOCALAPPDATA%\structure-from-embeddings\venv\Scripts\python.exe). The tools run the package there, never in ArcGIS Pro's own Python.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The python.exe of the environment that install.ps1 made for the package (by default %LOCALAPPDATA%\structure-from-embeddings\venv\Scripts\python.exe). The tools run the package there, never in ArcGIS Pro's own Python.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="workspace" displayname="Workspace" type="Required" direction="Input" datatype="Folder" expression="workspace">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The folder for what the tools keep between runs: LiDAR landscapes, models, plans, tables, maps and caches. Choose one with room (tens of GB), outside a synced folder such as OneDrive.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The folder for what the tools keep between runs: LiDAR landscapes, models, plans, tables, maps and caches. Choose one with room (tens of GB), outside a synced folder such as OneDrive.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="threads" displayname="Threads per process" type="Required" direction="Input" datatype="Long" expression="threads">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;How many processor cores one run may use. 1, the default, is the safe choice on a shared machine; more makes large maps and trainings faster.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;How many processor cores one run may use. 1, the default, is the safe choice on a shared machine; more makes large maps and trainings faster.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="device" displayname="Device" type="Required" direction="Input" datatype="String" expression="device">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Where models train and predict: auto uses a graphics card (CUDA, NVIDIA only) when the machine has one, cpu never does, cuda requires one.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Where models train and predict: auto uses a graphics card (CUDA, NVIDIA only) when the machine has one, cpu never does, cuda requires one.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="disk_reserve" displayname="Disk reserve (GB)" type="Required" direction="Input" datatype="Double" expression="disk_reserve">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The free space, in GB, to keep on the workspace's drive: a run that would use it is refused before it starts.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The free space, in GB, to keep on the workspace's drive: a run that would use it is refused before it starts.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="keep_point_clouds" displayname="Keep downloaded point clouds" type="Optional" direction="Input" datatype="Boolean" expression="{keep_point_clouds}">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Keep the point-cloud files (LAZ) that a build downloads, once their cells are gridded. Off: they are deleted, which saves tens of GB; on: a rebuild needs no new download. This is the default of 1.4 Build LiDAR Landscapes.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Keep the point-cloud files (LAZ) that a build downloads, once their cells are gridded. Off: they are deleted, which saves tens of GB; on: a rebuild needs no new download. This is the default of 1.4 Build LiDAR Landscapes.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="test_connections" displayname="Test connections" type="Optional" direction="Input" datatype="Boolean" expression="{test_connections}">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Also check that each source of satellite embeddings and the tile index of each LiDAR provider that is not local answer, with one small request each; nothing is downloaded. Off: the check makes no network request.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Also check that each source of satellite embeddings and the tile index of each LiDAR provider that is not local answer, with one small request each; nothing is downloaded. Off: the check makes no network request.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+		</parameters>
+		<summary>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Saves the Python environment, the workspace, the threads per process, the device, the disk reserve and whether downloaded point clouds are kept, then checks the machine: every row OK, or the fix of each row that is not. Run it first, and again after an install or an update. Needs: the Python environment that install.ps1 made, and a folder for the workspace. Writes: the settings (toolbox.json in your Windows profile) and the lists the other dialogs read (&amp;lt;workspace&amp;gt;\cache\lists); nothing is added to the map.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</summary>
+	</tool>
+	<dataIdInfo>
+		<idCitation>
+			<resTitle>0.1 Check Settings</resTitle>
+		</idCitation>
+		<idPurp>Saves the Python environment, the workspace, the threads per process, the device, the disk reserve and whether downloaded point clouds are kept, then checks the machine: every row OK, or the fix of each row that is not. Run it first, and again after an install or an update. Needs: the Python environment that install.ps1 made, and a folder for the workspace. Writes: the settings (toolbox.json in your Windows profile) and the lists the other dialogs read (&lt;workspace&gt;\cache\lists); nothing is added to the map.</idPurp>
+	</dataIdInfo>
+	<distInfo>
+		<distributor>
+			<distorFormat>
+				<formatName>ArcToolbox Tool</formatName>
+			</distorFormat>
+		</distributor>
+	</distInfo>
 </metadata>

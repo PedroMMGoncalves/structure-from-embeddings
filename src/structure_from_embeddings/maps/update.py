@@ -283,7 +283,7 @@ def update_test_lines(test: Mapping[str, Any] | None, untested_reason: str | Non
     def span(values: Mapping[str, Any] | None, digits: int) -> str:
         if not values or values.get("min") is None:
             return "unknown"
-        return f"{values['min']:.{digits}f}-{values['max']:.{digits}f}"
+        return f"{values['min']:.{digits}f} to {values['max']:.{digits}f}"
 
     kept = test.get("persistence") or {}
     lines = [f"unseen-pair test on {len(test.get('landscapes') or [])} landscapes flown twice ({test.get('folds', '')})"]
@@ -336,15 +336,16 @@ def load_update_record(path: str | Path) -> tuple[UpdateModel, dict[str, Any] | 
     try:
         payload = joblib.load(path)
     except (ImportError, AttributeError) as exc:  # ModuleNotFoundError is an ImportError
-        raise DataError(f"{path} was written by an earlier version of structure-from-embeddings "
-                        "(model-file format 1); retrain with sfe map train-update") from exc
+        raise ConfigError(f"{path} was written by an earlier version of structure-from-embeddings "
+                          "(model-file format 1): train it again with sfe map train-update") from exc
     except Exception as exc:  # noqa: BLE001 - any unreadable file is a data error
         raise DataError(f"{path} is not a readable model file: {exc}") from exc
     if not isinstance(payload, dict) or payload.get("format") != UPDATE_FORMAT:
-        raise DataError(f"{path} was not written by this version of structure-from-embeddings; train it again")
+        raise ConfigError(f"{path} was not written by this version of structure-from-embeddings: train it again "
+                          "with sfe map train-update")
     model = payload.get("model")
     if not isinstance(model, UpdateModel):
-        raise DataError(f"{path} does not hold an update model")
+        raise ConfigError(f"{path} does not hold an update model")
     test = payload.get("test")
     reason = payload.get("untested_reason")
     return model, test if isinstance(test, dict) else None, reason if isinstance(reason, str) else None

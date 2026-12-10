@@ -6,17 +6,27 @@ help. ``metadata_files`` gives each file's name and text, written without
 a date so that the same registry gives the same bytes;
 ``scripts/toolbox_help.py`` writes them, and a test holds the files in the
 repository equal to what the registry gives.
+
+The files are written as Pro writes them (tabs, CRLF line ends through
+``.gitattributes``, the toolbox titled by its file name, no empty toolsets):
+Pro rewrites them when it opens the toolbox, and then adds its date stamp
+(``PRO_STAMP``) and writes the values of the user's lists as the expression
+of a parameter that has one; ``as_written`` undoes both for the test.
 """
 
 from __future__ import annotations
 
+import re
 from html import escape as html_escape
 from xml.sax.saxutils import escape, quoteattr
 
 from .parameter_help import PARAMETER_HELP
-from .registry import TOOLBOX_ALIAS, TOOLBOX_LABEL, TOOLBOX_NAME, TOOLS, Param, Tool
+from .registry import TOOLBOX_ALIAS, TOOLBOX_NAME, TOOLS, Param, Tool
 
 HELP_PATH = r"c:\program files\arcgis\pro\Resources\Help\gp"  # as Pro writes it in the files it makes
+# the date stamp Pro adds at the end of <Esri> in a file it rewrites: <ModDate>20261210</ModDate><ModTime>132828</ModTime>
+PRO_STAMP = re.compile(r"\n\t\t<ModDate>\d*</ModDate><ModTime>\d*</ModTime></Esri>")
+PARAM_TAG = re.compile(r'(<param name="([^"]*)"[^>]*? type="(Required|Optional)"[^>]*? expression=")([^"]*)(")')
 TOOLBOX_SUMMARY = (
     "Structure and structural fire hazard maps of your polygon study area and year, on 40 m cells, from satellite "
     "embeddings and a model calibrated on airborne LiDAR, each with a one-page map sheet. Run 0.1 Check Settings "
@@ -40,42 +50,51 @@ def _param(tool: Tool, param: Param) -> str:
     types = param.datatype if isinstance(param.datatype, tuple) else (param.datatype,)
     attributes = {
         "name": param.name, "displayname": param.label, "type": "Required" if param.required else "Optional",
-        "direction": param.direction, "datatype": "; ".join(TYPE_NAMES[t] for t in types),
+        "direction": param.direction,
+        "datatype": "Multiple Value" if param.multivalue else " or ".join(TYPE_NAMES[t] for t in types),
         "expression": param.name if param.required else "{" + param.name + "}",
     }
     help_text = escape(_rich(PARAMETER_HELP[tool.key][param.name]))
     opened = " ".join(f"{key}={quoteattr(value)}" for key, value in attributes.items())
-    return (f"      <param {opened}>\n        <dialogReference>{help_text}</dialogReference>\n"
-            f"        <pythonReference>{help_text}</pythonReference>\n      </param>\n")
+    return (f"\t\t\t<param {opened}>\n\t\t\t\t<dialogReference>{help_text}</dialogReference>\n"
+            f"\t\t\t\t<pythonReference>{help_text}</pythonReference>\n\t\t\t</param>\n")
 
 
 def _document(body: str, title: str, purpose: str, kind: str) -> str:
     return (
-        '<?xml version="1.0" encoding="UTF-8"?>\n<metadata xml:lang="en">\n'
-        "  <Esri>\n    <ArcGISFormat>1.0</ArcGISFormat>\n    <SyncOnce>TRUE</SyncOnce>\n  </Esri>\n"
-        f"{body}  <dataIdInfo>\n    <idCitation>\n      <resTitle>{escape(title)}</resTitle>\n    </idCitation>\n"
-        f"    <idPurp>{escape(purpose)}</idPurp>\n  </dataIdInfo>\n"
-        f"  <distInfo>\n    <distributor>\n      <distorFormat>\n        <formatName>{kind}</formatName>\n"
-        "      </distorFormat>\n    </distributor>\n  </distInfo>\n</metadata>\n"
+        '<?xml version="1.0"?>\n<metadata xml:lang="en">\n'
+        "\t<Esri>\n\t\t<ArcGISFormat>1.0</ArcGISFormat>\n\t\t<SyncOnce>TRUE</SyncOnce>\n\t</Esri>\n"
+        f"{body}\t<dataIdInfo>\n\t\t<idCitation>\n\t\t\t<resTitle>{escape(title)}</resTitle>\n\t\t</idCitation>\n"
+        f"\t\t<idPurp>{escape(purpose)}</idPurp>\n\t</dataIdInfo>\n"
+        f"\t<distInfo>\n\t\t<distributor>\n\t\t\t<distorFormat>\n\t\t\t\t<formatName>{kind}</formatName>\n"
+        "\t\t\t</distorFormat>\n\t\t</distributor>\n\t</distInfo>\n</metadata>\n"
     )
+
+
+def as_written(text: str) -> str:
+    """The text of a file Pro has rewritten as the registry writes it: without Pro's date stamp, and with each
+    parameter's expression its name (``{name}`` when optional) where Pro wrote the values of the user's list."""
+    text = PRO_STAMP.sub("\n\t</Esri>", text)
+    return PARAM_TAG.sub(lambda m: m[1] + (m[2] if m[3] == "Required" else "{" + m[2] + "}") + m[5], text)
 
 
 def tool_metadata(tool: Tool) -> str:
     """The ``.pyt.xml`` of one tool: its summary and the help of each parameter."""
     params = "".join(_param(tool, param) for param in tool.parameters)
-    body = (f"  <tool name={quoteattr(tool.name)} displayname={quoteattr(tool.label)} "
+    body = (f"\t<tool name={quoteattr(tool.name)} displayname={quoteattr(tool.label)} "
             f"toolboxalias={quoteattr(TOOLBOX_ALIAS)} xmlns=\"\">\n"
-            f"    <arcToolboxHelpPath>{escape(HELP_PATH)}</arcToolboxHelpPath>\n"
-            f"    <parameters>\n{params}    </parameters>\n"
-            f"    <summary>{escape(_rich(tool.description))}</summary>\n  </tool>\n")
+            f"\t\t<arcToolboxHelpPath>{escape(HELP_PATH)}</arcToolboxHelpPath>\n"
+            f"\t\t<parameters>\n{params}\t\t</parameters>\n"
+            f"\t\t<summary>{escape(_rich(tool.description))}</summary>\n\t</tool>\n")
     return _document(body, tool.label, tool.description, "ArcToolbox Tool")
 
 
 def toolbox_metadata() -> str:
-    """The ``.pyt.xml`` of the toolbox itself: its name, alias and summary."""
-    body = (f"  <toolbox name={quoteattr(TOOLBOX_NAME)} alias={quoteattr(TOOLBOX_ALIAS)}>\n"
-            f"    <arcToolboxHelpPath>{escape(HELP_PATH)}</arcToolboxHelpPath>\n    <toolsets/>\n  </toolbox>\n")
-    return _document(body, TOOLBOX_LABEL, TOOLBOX_SUMMARY, "ArcToolbox Toolbox")
+    """The ``.pyt.xml`` of the toolbox itself: its name, alias and summary, titled by its file name as Pro titles
+    it (the dialogs show ``TOOLBOX_LABEL`` from the toolbox class)."""
+    body = (f"\t<toolbox name={quoteattr(TOOLBOX_NAME)} alias={quoteattr(TOOLBOX_ALIAS)}>\n"
+            f"\t\t<arcToolboxHelpPath>{escape(HELP_PATH)}</arcToolboxHelpPath>\n\t</toolbox>\n")
+    return _document(body, TOOLBOX_NAME, TOOLBOX_SUMMARY, "ArcToolbox Toolbox")
 
 
 def metadata_files() -> dict[str, str]:

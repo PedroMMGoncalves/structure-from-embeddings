@@ -1,62 +1,62 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0"?>
 <metadata xml:lang="en">
-  <Esri>
-    <ArcGISFormat>1.0</ArcGISFormat>
-    <SyncOnce>TRUE</SyncOnce>
-  </Esri>
-  <tool name="ProposeLidarLandscapes" displayname="1.2 Propose LiDAR Landscapes" toolboxalias="sfe" xmlns="">
-    <arcToolboxHelpPath>c:\program files\arcgis\pro\Resources\Help\gp</arcToolboxHelpPath>
-    <parameters>
-      <param name="study_area" displayname="Study area" type="Required" direction="Input" datatype="Feature Layer" expression="study_area">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The polygon layer of the area the landscapes are drawn in. Only the features in use count: a selection or a definition query limits them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The polygon layer of the area the landscapes are drawn in. Only the features in use count: a selection or a definition query limits them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="n" displayname="Number of landscapes" type="Required" direction="Input" datatype="Long" expression="n">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;How many landscapes to propose, from 3 to 100. A landscape is a square where LiDAR is gridded for training; 8 or more give a model test with useful ranges.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;How many landscapes to propose, from 3 to 100. A landscape is a square where LiDAR is gridded for training; 8 or more give a model test with useful ranges.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="size_km" displayname="Landscape side (km)" type="Required" direction="Input" datatype="Double" expression="size_km">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The side of each square, in km, a multiple of 0.04 (one 40 m cell); 2 km holds 2,500 cells.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The side of each square, in km, a multiple of 0.04 (one 40 m cell); 2 km holds 2,500 cells.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="output" displayname="Output landscapes" type="Optional" direction="Output" datatype="File" expression="{output}">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The GeoPackage of the proposed squares. Empty: &amp;lt;workspace&amp;gt;\proposals\&amp;lt;layer&amp;gt;_proposed.gpkg, or the next free name.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The GeoPackage of the proposed squares. Empty: &amp;lt;workspace&amp;gt;\proposals\&amp;lt;layer&amp;gt;_proposed.gpkg, or the next free name.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="forest" displayname="Forest layer" type="Optional" direction="Input" datatype="Feature Layer" expression="{forest}">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;A polygon layer of forest types, such as a land-cover or forest map: with it, only squares with enough forest are proposed. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;A polygon layer of forest types, such as a land-cover or forest map: with it, only squares with enough forest are proposed. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="forest_field" displayname="Forest field" type="Optional" direction="Input" datatype="Field" expression="{forest_field}">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The field of the forest layer that names each polygon's forest type. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The field of the forest layer that names each polygon's forest type. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="table" displayname="Mapping table" type="Optional" direction="Input" datatype="File" expression="{table}">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The mapping table from the forest types of that field to the hazard types of the rules: a CSV written by 3.2 Make Forest-Type Mapping Table and filled by you. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The mapping table from the forest types of that field to the hazard types of the rules: a CSV written by 3.2 Make Forest-Type Mapping Table and filled by you. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="min_forest" displayname="Minimum forest share (0-1)" type="Optional" direction="Input" datatype="Double" expression="{min_forest}">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The least share of a square, from 0 to 1, that must be forest; 0.5 by default.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The least share of a square, from 0 to 1, that must be forest; 0.5 by default.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-      <param name="seed" displayname="Seed" type="Required" direction="Input" datatype="Long" expression="seed">
-        <dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The number that fixes the random draw: the same seed and inputs give the same squares; another seed gives another draw.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
-        <pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The number that fixes the random draw: the same seed and inputs give the same squares; another seed gives another draw.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
-      </param>
-    </parameters>
-    <summary>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Proposes LiDAR landscapes inside a study area: squares on the 40 m grid, each wholly inside the area and inside one provider's survey, at least 1 km apart, drawn at random with the seed; with a forest layer, only squares with enough forest. Nothing is downloaded. Needs: a polygon layer of the study area; for the forest filter, a forest layer, its field and a mapping table from 3.2 Make Forest-Type Mapping Table. Writes: a GeoPackage of the squares, and adds it to the map. Edit it if you wish, then build it with 1.4 Build LiDAR Landscapes.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</summary>
-  </tool>
-  <dataIdInfo>
-    <idCitation>
-      <resTitle>1.2 Propose LiDAR Landscapes</resTitle>
-    </idCitation>
-    <idPurp>Proposes LiDAR landscapes inside a study area: squares on the 40 m grid, each wholly inside the area and inside one provider's survey, at least 1 km apart, drawn at random with the seed; with a forest layer, only squares with enough forest. Nothing is downloaded. Needs: a polygon layer of the study area; for the forest filter, a forest layer, its field and a mapping table from 3.2 Make Forest-Type Mapping Table. Writes: a GeoPackage of the squares, and adds it to the map. Edit it if you wish, then build it with 1.4 Build LiDAR Landscapes.</idPurp>
-  </dataIdInfo>
-  <distInfo>
-    <distributor>
-      <distorFormat>
-        <formatName>ArcToolbox Tool</formatName>
-      </distorFormat>
-    </distributor>
-  </distInfo>
+	<Esri>
+		<ArcGISFormat>1.0</ArcGISFormat>
+		<SyncOnce>TRUE</SyncOnce>
+	</Esri>
+	<tool name="ProposeLidarLandscapes" displayname="1.2 Propose LiDAR Landscapes" toolboxalias="sfe" xmlns="">
+		<arcToolboxHelpPath>c:\program files\arcgis\pro\Resources\Help\gp</arcToolboxHelpPath>
+		<parameters>
+			<param name="study_area" displayname="Study area" type="Required" direction="Input" datatype="Feature Layer" expression="study_area">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The polygon layer of the area the landscapes are drawn in. Only the features in use count: a selection or a definition query limits them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The polygon layer of the area the landscapes are drawn in. Only the features in use count: a selection or a definition query limits them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="n" displayname="Number of landscapes" type="Required" direction="Input" datatype="Long" expression="n">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;How many landscapes to propose, from 3 to 100. A landscape is a square where LiDAR is gridded for training; 8 or more give a model test with useful ranges.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;How many landscapes to propose, from 3 to 100. A landscape is a square where LiDAR is gridded for training; 8 or more give a model test with useful ranges.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="size_km" displayname="Landscape side (km)" type="Required" direction="Input" datatype="Double" expression="size_km">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The side of each square, in km, a multiple of 0.04 (one 40 m cell); 2 km holds 2,500 cells.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The side of each square, in km, a multiple of 0.04 (one 40 m cell); 2 km holds 2,500 cells.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="output" displayname="Output landscapes" type="Optional" direction="Output" datatype="File" expression="{output}">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The GeoPackage of the proposed squares. Empty: &amp;lt;workspace&amp;gt;\proposals\&amp;lt;layer&amp;gt;_proposed.gpkg, or the next free name.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The GeoPackage of the proposed squares. Empty: &amp;lt;workspace&amp;gt;\proposals\&amp;lt;layer&amp;gt;_proposed.gpkg, or the next free name.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="forest" displayname="Forest layer" type="Optional" direction="Input" datatype="Feature Layer" expression="{forest}">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;A polygon layer of forest types, such as a land-cover or forest map: with it, only squares with enough forest are proposed. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;A polygon layer of forest types, such as a land-cover or forest map: with it, only squares with enough forest are proposed. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="forest_field" displayname="Forest field" type="Optional" direction="Input" datatype="Field" expression="{forest_field}">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The field of the forest layer that names each polygon's forest type. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The field of the forest layer that names each polygon's forest type. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="table" displayname="Mapping table" type="Optional" direction="Input" datatype="File" expression="{table}">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The mapping table from the forest types of that field to the hazard types of the rules: a CSV written by 3.2 Make Forest-Type Mapping Table and filled by you. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The mapping table from the forest types of that field to the hazard types of the rules: a CSV written by 3.2 Make Forest-Type Mapping Table and filled by you. Give the forest layer, its field and the table together, or none of them.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="min_forest" displayname="Minimum forest share (0-1)" type="Optional" direction="Input" datatype="Double" expression="{min_forest}">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The least share of a square, from 0 to 1, that must be forest; 0.5 by default.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The least share of a square, from 0 to 1, that must be forest; 0.5 by default.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+			<param name="seed" displayname="Seed" type="Required" direction="Input" datatype="Long" expression="seed">
+				<dialogReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The number that fixes the random draw: the same seed and inputs give the same squares; another seed gives another draw.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</dialogReference>
+				<pythonReference>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;The number that fixes the random draw: the same seed and inputs give the same squares; another seed gives another draw.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</pythonReference>
+			</param>
+		</parameters>
+		<summary>&lt;DIV STYLE="text-align:Left;"&gt;&lt;P&gt;&lt;SPAN&gt;Proposes LiDAR landscapes inside a study area: squares on the 40 m grid, each wholly inside the area and inside one provider's survey, at least 1 km apart, drawn at random with the seed; with a forest layer, only squares with enough forest. Nothing is downloaded. Needs: a polygon layer of the study area; for the forest filter, a forest layer, its field and a mapping table from 3.2 Make Forest-Type Mapping Table. Writes: a GeoPackage of the squares, and adds it to the map. Edit it if you wish, then build it with 1.4 Build LiDAR Landscapes.&lt;/SPAN&gt;&lt;/P&gt;&lt;/DIV&gt;</summary>
+	</tool>
+	<dataIdInfo>
+		<idCitation>
+			<resTitle>1.2 Propose LiDAR Landscapes</resTitle>
+		</idCitation>
+		<idPurp>Proposes LiDAR landscapes inside a study area: squares on the 40 m grid, each wholly inside the area and inside one provider's survey, at least 1 km apart, drawn at random with the seed; with a forest layer, only squares with enough forest. Nothing is downloaded. Needs: a polygon layer of the study area; for the forest filter, a forest layer, its field and a mapping table from 3.2 Make Forest-Type Mapping Table. Writes: a GeoPackage of the squares, and adds it to the map. Edit it if you wish, then build it with 1.4 Build LiDAR Landscapes.</idPurp>
+	</dataIdInfo>
+	<distInfo>
+		<distributor>
+			<distorFormat>
+				<formatName>ArcToolbox Tool</formatName>
+			</distorFormat>
+		</distributor>
+	</distInfo>
 </metadata>

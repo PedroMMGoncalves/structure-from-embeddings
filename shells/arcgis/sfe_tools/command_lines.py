@@ -131,6 +131,16 @@ def _keep_clouds_flag(values: Mapping[str, object]) -> str:
     return "--keep-point-clouds" if values.get("keep_point_clouds") else "--no-keep-point-clouds"
 
 
+def without_schema(name: str) -> str:
+    """A GeoPackage layer's name without the ``main.`` Pro puts before it: ``main.lousa`` -> ``lousa``.
+
+    Pro names a layer added from a GeoPackage ``main.<layer>``; taken as given, the prefix went into default
+    outputs (``main.lousa_plan.gpkg``), landscape names (``main_lousa_01``), layer names and sheet titles
+    (toolbox trial).
+    """
+    return name.split(".", 1)[1] if name.lower().startswith("main.") and len(name) > 5 else name
+
+
 def split_catalog_path(path: str) -> tuple[str, str | None]:
     """A feature class path as a file and a layer: ``x.gpkg\\main.roads`` -> ``(x.gpkg, roads)``.
 
@@ -145,7 +155,7 @@ def split_catalog_path(path: str) -> tuple[str, str | None]:
         if marker >= 0:
             end = marker + len(suffix)
             layer = normal[end + 1:].split("\\")[-1]
-            return normal[:end], (layer.split(".", 1)[1] if layer.lower().startswith("main.") else layer)
+            return normal[:end], without_schema(layer)
     return normal, None
 
 
@@ -419,7 +429,8 @@ def _plan_calls(values: Mapping[str, object]) -> list[list[str]]:
 def _propose_calls(values: Mapping[str, object]) -> list[list[str]]:
     """1.2: ``data propose`` of the exported study area (and forest layer, when one is given).
 
-    ``prefix`` is the name of the user's study area layer, which names the landscapes.
+    ``prefix`` is the name of the user's study area layer, which names the landscapes. With a ``workspace`` the
+    squares keep away from its landscapes, which 1.4 would refuse or flag.
     """
     output = str(values["output"])
     propose = ["data", "propose", _option("aoi", values["aoi"]), _option("n", _number(values["n"], "Number")),
@@ -432,6 +443,8 @@ def _propose_calls(values: Mapping[str, object]) -> list[list[str]]:
             raise ToolError(FOREST_TOGETHER)
         propose += [*_forest_options(values),
                     _option("min-forest", _number(float(values.get("min_forest") or 0.0), "Minimum forest share"))]
+    if values.get("workspace"):
+        propose += _workspace_options(str(values["workspace"]))
     propose += [_option("output", output), _option("json-out", os.path.join(run_folder(output), "propose.json"))]
     return [propose]
 

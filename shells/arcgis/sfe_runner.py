@@ -48,7 +48,7 @@ EXIT_HEADERS = {
     0: "Done",
     1: "Internal error",
     2: "Input or configuration problem",
-    3: "Data problem: rerun to resume",
+    3: "Data problem",  # a rerun resumes a failed build, whose message says so, but cannot mend an input
     4: "Not enough disk or memory",
     5: "Cancelled: rerun to resume",
 }
@@ -74,12 +74,13 @@ REQUEST_FILE = "request.json"
 CANCEL_WAIT_S = 10.0  # from the cancel request to the kill of the process tree
 SILENCE_S = 120.0  # "Still running" after this long without a line or a progress event
 POLL_S = 0.25
-# variables ArcGIS Pro sets for its own Python and GDAL: inherited, they make another environment load the
-# wrong PROJ and GDAL data
+# variables ArcGIS Pro sets for its own Python, GDAL and notebooks: inherited, they make another environment load
+# the wrong PROJ and GDAL data, or a matplotlib backend it lacks (every map command failed, toolbox trial)
 INHERITED_TO_DROP = (
     "PYTHONHOME", "PYTHONPATH", "PYTHONSTARTUP", "GDAL_DATA", "GDAL_DRIVER_PATH",
-    "PROJ_LIB", "PROJ_DATA", "CONDA_PREFIX", "CONDA_DEFAULT_ENV",
+    "PROJ_LIB", "PROJ_DATA", "CONDA_PREFIX", "CONDA_DEFAULT_ENV", "MPLBACKEND",
 )
+WARNING_PREFIX = "warning: "  # the package echoes its warnings so, beside their events
 THREAD_VARIABLES = (
     "OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS",
     "VECLIB_MAXIMUM_THREADS", "GDAL_NUM_THREADS", "RAYON_NUM_THREADS",
@@ -460,6 +461,7 @@ def run_calls(
             on_message("message", f"... more lines in {log}")
 
     outcome = Outcome(0, header(0), log=str(log))
+    warned: list[str] = []
 
     def event(record: dict[str, object]) -> None:
         if record.get("event") == "progress":
@@ -468,7 +470,9 @@ def run_calls(
             peak = float(record["peak_memory_gb"])
             outcome.peak_memory_gb = max(peak, outcome.peak_memory_gb or 0.0)
         elif record.get("event") == "warning" and record.get("message"):
-            on_message("warning", str(record["message"]))
+            if str(record["message"]) not in warned:  # each command may repeat a note on the same registry
+                warned.append(str(record["message"]))
+                on_message("warning", warned[-1])
         if on_event is not None:
             on_event(record)
 
@@ -489,7 +493,10 @@ def run_calls(
         secret = secrets.pop(index, None) if secrets is not None else None
         code, lines = run(command, show, env=env, log=log, on_event=event, cancelled=cancelled, run_dir=folder,
                           on_silence=silence, secret=secret)
-        tail = lines[-TAIL_LINES:]
+        # the lines that may explain a failure, without the warnings: Pro showed a registry note first in the
+        # tail as the run's error, instead of the refusal under it (toolbox trial)
+        tail = [line for line in lines if line not in warned and not line.lower().startswith(WARNING_PREFIX)]
+        tail = tail[-TAIL_LINES:]
         if code == CANCELLED or (cancelled is not None and code != 0 and cancelled()):
             code, tail = CANCELLED, _units_done(outcome)
         elif code == 0:

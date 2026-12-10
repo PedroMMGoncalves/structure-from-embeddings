@@ -41,7 +41,11 @@ It makes the package's own environment in
 checks that the package starts and prints its `python.exe`. ArcGIS Pro's own
 Python is never changed. Then, in ArcGIS Pro: Catalog pane, Toolboxes, Add
 Toolbox, and choose `shells\arcgis\structure-from-embeddings.pyt`. Keep the
-folder together: the toolbox imports the files beside it.
+folder together: the toolbox imports the files beside it. ArcGIS Pro 3.8
+asks "Allow this toolbox code to run?" when a tool is first opened: answer
+Yes. Until then the toolbox shows a red mark; if the question was
+dismissed, right-click the toolbox and choose Refresh Python Toolbox Access
+Permission.
 
 ## 2. 0.1 Check Settings
 
@@ -80,8 +84,9 @@ test a model, 8 or more for a test with useful ranges) and their side (1 or
 table, all three or none, to keep only squares with enough forest (see step
 8 for the table; only 3.3 and 3.4 find a ready-made table when the field and
 the table are left empty). Expect the layer "<layer> proposed landscapes",
-named after your layer (`<layer>_01`, ...). About a second. Look at the
-squares, move or delete some if you wish.
+named after your layer (`<layer>_01`, ...), each 1 km from the other
+squares and from the landscapes already in the workspace. About a second.
+Look at the squares, move or delete some if you wish.
 
 ## 6. 1.4 Build LiDAR Landscapes
 
@@ -89,7 +94,8 @@ Give the proposed layer (or polygons of your own); select a few squares for
 a first try. Run: the progressor shows the download, then the blocks being
 gridded. Expect about 2 to 4 minutes per landscape of 1 km² on one thread, a
 large part of it the download (a tile of 1 km² of the Portuguese survey is
-about 270 MB), and the layer "LiDAR landscapes" with the status of each. A
+about 220 MB on average and up to 500 MB in dense forest; the estimate uses
+340 MB, so that it errs high), and the layer "LiDAR landscapes" with the status of each. A
 build above 20 GB of download stops before it starts unless you tick Allow
 downloads above 20 GB. Cancel stops within about 15 seconds; run the tool
 again to resume: built landscapes are kept and a stopped download resumes (a
