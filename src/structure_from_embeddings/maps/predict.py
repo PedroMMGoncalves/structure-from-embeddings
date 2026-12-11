@@ -24,7 +24,7 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 
 from ..base.constants import PT_TM06
-from ..base.errors import DataError
+from ..base.errors import ConfigError, DataError
 from ..base.files import write_text_atomic
 from ..data.landscapes import Landscape
 from ..geo.area import Grid
@@ -128,6 +128,9 @@ def _predict_cells(
     """Predict the given cells of a grid and write the map and its types raster."""
     from ..data.embeddings import embedding_table  # noqa: PLC0415
 
+    if getattr(model, "context", None):
+        raise ConfigError("this model reads context inputs (neighbourhood, forest type, fire, terrain or years): "
+                          "map a study area with --aoi")
     features = list(model.features)
     embeddings = embedding_table(
         rows, cols, left=left, top=top, n_rows=n_rows, n_cols=n_cols, year=year, crs=crs

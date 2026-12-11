@@ -15,15 +15,17 @@ from .boosting import LGBM_FAMILY, XGB_FAMILY
 from .net import NET_FAMILY
 from .sklearn_models import SKLEARN_FAMILIES
 from .tabm_net import TABM_FAMILY
+from .temporal_net import TEMPORAL_FAMILY
 from .torch_mlp import MLP_FAMILY
 
 AUTO = "auto"
 GPU_DEFAULT = "mlp"
 CPU_DEFAULT = "hgb"
 FAMILIES: dict[str, Family] = {family.id: family for family in (*SKLEARN_FAMILIES, XGB_FAMILY, LGBM_FAMILY, MLP_FAMILY,
-                                                                 NET_FAMILY, TABM_FAMILY)}
-# the order families are listed in: SPEC_v1 5.6, then the entries that keep the kinds of earlier versions
-ORDER = ("ridge", "rf", "hgb", "xgb", "lgbm", "knn", "mlp", "net", "tabm", "trees", "mlp-sk")
+                                                                 NET_FAMILY, TABM_FAMILY, TEMPORAL_FAMILY)}
+# the order families are listed in: SPEC_v1 5.6, the temporal network of the study, then the entries that keep the
+# kinds of earlier versions
+ORDER = ("ridge", "rf", "hgb", "xgb", "lgbm", "knn", "mlp", "net", "tabm", "temporal", "trees", "mlp-sk")
 
 
 def family(name: str) -> Family:

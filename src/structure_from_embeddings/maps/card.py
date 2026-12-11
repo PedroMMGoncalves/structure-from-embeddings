@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from ..base.files import write_json_atomic, write_text_atomic
+from ..base.portable import portable, portable_path
 from .limits import structure_limits
 from .test import evidence_block, range_lines
 
@@ -37,12 +38,35 @@ def card_record(model: Mapping[str, Any], test: Mapping[str, Any] | None) -> dic
         "typology": {"id": model["typology"]["id"], "source": model["typology"].get("source"),
                      "classes": model["typology"].get("classes", [])},
         "inputs": model["inputs"].get("sources", {}),
+        "context": _context(model["inputs"].get("context")),
         "test": evidence_block(test),
         "tested": test is not None,
         "untested_reason": model.get("untested_reason") if test is None else None,
         "limits": structure_limits(test),
         "versions": model["versions"],
     }
+
+
+def _context(context: Mapping[str, Any] | None) -> list[str]:
+    """The context inputs of a model in words, one line per block with its source (empty without any)."""
+    from ..data.context import BLOCK_WORDS  # noqa: PLC0415
+
+    if not context:
+        return []
+    found = []
+    for block in context["blocks"]:
+        source = ""
+        if block == "type" and context.get("forest"):
+            forest = context["forest"]
+            source = f": {portable_path(forest['path'])} ({forest['field']}), table {portable_path(forest['table'])}"
+        elif block == "fire" and context.get("burned"):
+            source = f": {portable_path(context['burned']['path'])}"
+        elif block == "terrain" and context.get("dem"):
+            source = f": {context['dem'].get('id') or context['dem'].get('source')}"
+        elif block == "years":
+            source = f": the year and the {int(context.get('positions') or 9) - 1} before it"
+        found.append(f"{BLOCK_WORDS[block]}{source}")
+    return found
 
 
 def summary(card: Mapping[str, Any]) -> list[str]:
@@ -79,6 +103,7 @@ def card_markdown(card: Mapping[str, Any]) -> str:
     out += ["", "## Inputs", ""]
     out += [f"- {source}: {facts.get('columns')} columns, version {facts.get('version') or 'not recorded'}"
             for source, facts in card["inputs"].items()]
+    out += [f"- context: {line}" for line in card.get("context") or []]
     out += ["", f"## Typology {typology['id']}", "", "| code | name |", "| --- | --- |"]
     out += [f"| {c['code']} | {c['name']} |" for c in typology.get("classes", [])]
     out += ["", "## Unseen-landscape test", ""]
@@ -97,9 +122,9 @@ def card_markdown(card: Mapping[str, Any]) -> str:
 
 
 def write_card(folder: str | Path, model: Mapping[str, Any], test: Mapping[str, Any] | None) -> list[Path]:
-    """Write ``card.json`` and ``card.md`` into a model folder; return their paths."""
+    """Write ``card.json`` and ``card.md`` into a model folder, their paths made portable; return their paths."""
     folder = Path(folder)
-    card = card_record(model, test)
+    card = portable(card_record(model, test))
     return [write_json_atomic(folder / "card.json", card), write_text_atomic(folder / "card.md", card_markdown(card))]
 
 

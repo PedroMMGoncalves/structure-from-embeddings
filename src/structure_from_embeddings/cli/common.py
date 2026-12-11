@@ -39,6 +39,18 @@ FOREST_FIELD_HELP = "field of --forest with the forest types"
 FOREST_TABLE_HELP = "CSV value,hazard_type[,label] from the field's values to hazard types (sfe map forest-table writes one)"
 SHIPPED_FIELD = " [default: the field a shipped mapping table declares]"
 SHIPPED_TABLE = " [default: the shipped table that declares the field]"
+# the context inputs of a model folder (data.context): sfe map train asks for them, sfe map predict may replace
+# their sources
+INPUTS_OPTION = typer.Option(
+    "", "--inputs", help="context inputs beside the embeddings: study (those of the retained model, with --model "
+                         "temporal) or a comma list of ctx, type, fire, terrain, years; none when empty"
+)
+BURNED_OPTION = typer.Option(
+    None, "--burned", help="burned areas for the fire inputs: a polygon layer with a year field (--burned-field), or "
+                           "a folder of zipped burned-area layers, one per period (ardida_<period>.zip)"
+)
+BURNED_FIELD_OPTION = typer.Option(None, "--burned-field", help="field of --burned with the year of each fire")
+DEM_HELP = "terrain model for the terrain inputs: copernicus (Copernicus DEM GLO-30, read online) or a raster file"
 
 
 def write_json_items(

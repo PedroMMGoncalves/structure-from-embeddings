@@ -105,6 +105,23 @@ year 2024.
    trained but untested. `sfe map test --model-file <folder>`, with the same
    `--registry` and `--data-root`, runs the test again.
 
+   The model the study retained reads more than the embeddings of the
+   year: the 8 cells around, the forest type, the fire history, the terrain
+   and the embeddings of the 8 years before. Train it with
+
+   ```bash
+   sfe map train --registry D:/sfe-workspace/landscapes.yaml \
+       --data-root D:/sfe-workspace/landscapes --model temporal --inputs study \
+       --forest cos.gpkg --burned D:/data/icnf_burned \
+       --output D:/sfe-workspace/models/retained.sfemodel
+   ```
+
+   Its maps (`sfe map predict --aoi`) and its test (`sfe map test`) read
+   the same inputs: give them `--forest` and `--burned` again, since a model
+   folder names its sources without the folders of the computer that trained
+   it. The terrain comes from the Copernicus DEM GLO-30, read online, unless
+   `--dem` names a raster, which is then given again too.
+
 7. **Write and fill the forest-type mapping table.**
 
    ```bash

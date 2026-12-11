@@ -457,3 +457,57 @@ with four bands (cover, height, shrub-layer density, structure type). Cells
 without embedding coverage are NoData. The JSON sidecar records the model,
 the training landscapes, the meaning of each structure type and a warning
 that the map is not validated at the target location.
+
+## The retained model in the program (`structure_from_embeddings.data.context`, `structure_from_embeddings.methods.families.temporal_net`)
+
+`sfe map train --model temporal --inputs study` trains the model the study
+retained ([RESULTS.md](RESULTS.md)) as a model folder, and its maps read the
+same inputs. The inputs of a cell, built the same way for a training
+landscape and for a tile of a map:
+
+- the embeddings of the year (AlphaEarth and TESSERA, 192 values);
+- the mean of the embeddings of the 8 neighbouring cells, over those with
+  values; at the edge of a tile the ring across the edge is read, so a map in
+  one tile and in four give the same values;
+- the forest type, one of six, from the forest layer and its mapping table
+  (the layer of the hazard part of the test, `--forest`);
+- the fire history before the year from burned-area layers (`--burned`):
+  years since the last fire (60 when none), number of fires and the largest
+  share burned in the last 10 and 20 years, a cell burned in a year when at
+  least half of it burned;
+- elevation, slope, northness and eastness;
+- the embeddings of the year and of the 8 years before it, back to 2017,
+  each with a flag that says whether it has every value.
+
+The network is the study's: a linear embedding of each year to 128 units
+plus a learned embedding of its offset to the year, a two-layer transformer
+encoder (4 heads, 256 feed-forward units) over the usable years, a masked
+mean, and a trunk of 1024, 1024 and 512 units on the history and the other
+inputs. Training as in the study: AdamW, OneCycle to 2e-3, 30 epochs,
+Huber losses, closed and low cells weighted 8.
+
+Where the program differs from the study, and why:
+
+- **Terrain.** The study read the 2 m LiDAR terrain model of each landscape;
+  a map has no LiDAR. The training cells and the mapped cells read one DEM,
+  the Copernicus DEM GLO-30 by default (`--dem` gives another). The
+  Copernicus DEM is a surface model from radar, which in a forest smooths
+  the slope.
+- **Outputs.** The study's network gave cover, height and a closed-and-low
+  score; here it gives cover, height and the shrub layer, each divided by
+  its spread, and the structure types of the typology, whose cross-entropy
+  takes the weight of the study's closed-and-low score (0.2).
+- **Training cells.** The study trained on every cell of 180 landscapes; a
+  model folder caps the cells per landscape (`--max-train-cells`, 6000 by
+  default) and shrinks the batch when an epoch would have fewer than 16
+  steps.
+- **Other places.** The burned areas are any polygon layer with a year
+  field, or the folder of the ICNF layers of Portugal; the forest types are
+  those of any layer through its mapping table.
+
+The yearly embeddings of a training landscape are read once and kept in its
+folder (`embeddings_10m_<year>.npz`; a year the sources lack is noted in
+`missing_<year>.txt`); those of a map go through the embedding cache, one
+read per year. A map of the retained model therefore reads up to nine years
+of embeddings. The context blocks also go with the other families, without
+the yearly block: `--inputs ctx,type,fire,terrain`.

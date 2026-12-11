@@ -160,17 +160,25 @@ def test_labels_fit_and_the_parameter_order_is_kept() -> None:  # T1
         assert all(len(p.label) <= 60 for p in tool.parameters), tool.key
         assert len({p.name for p in tool.parameters}) == len(tool.parameters)
     assert [p.name for p in tools.TOOLS["3.3"].parameters] == [
-        "study_area", "year", "model", "forest", "forest_field", "table", "output", "sheet", "cover_cut",
-        "height_cut", "grid_crs",
+        "study_area", "year", "model", "forest", "forest_field", "table", "output", "sheet", "burned", "burned_field",
+        "dem", "cover_cut", "height_cut", "grid_crs",
     ]
-    assert [p.name for p in tools.TOOLS["3.1"].parameters] == ["study_area", "year", "model", "output", "grid_crs"]
+    assert [p.name for p in tools.TOOLS["3.1"].parameters] == ["study_area", "year", "model", "output", "forest",
+                                                               "forest_field", "table", "burned", "burned_field",
+                                                               "dem", "grid_crs"]
+    assert [p.name for p in tools.TOOLS["2.2"].parameters] == ["model", "forest", "forest_field", "table", "burned",
+                                                               "burned_field", "dem"]
     assert [p.name for p in tools.TOOLS["3.4"].parameters] == [
         "structure", "forest", "forest_field", "table", "output", "sheet", "cover_cut", "height_cut",
     ]
     for key in ("3.1", "3.4"):  # as 3.3 (SPEC_v1 4.4), but for the output of the structure map
         for param in tools.TOOLS[key].parameters:
-            if param.name in {p.name for p in tools.TOOLS["3.3"].parameters} and (key, param.name) != ("3.1", "output"):
+            own = {("3.1", "output"), ("3.1", "forest"), ("3.1", "forest_field"), ("3.1", "table")}
+            if param.name in {p.name for p in tools.TOOLS["3.3"].parameters} and (key, param.name) not in own:
                 assert param == tools.TOOLS["3.3"].parameter(param.name), (key, param.name)
+    for name in ("forest", "forest_field", "table"):  # 3.1: only for a model with forest-type inputs
+        assert not tools.TOOLS["3.1"].parameter(name).required
+        assert tools.TOOLS["3.1"].parameter(name).category == tools.CONTEXT
     assert tools.TOOLS["3.1"].parameter("output").label == "Output structure raster"
     assert tools.TOOLS["3.4"].parameter("structure").datatype == "DERasterDataset"
     assert tools.TOOLS["3.4"].description.endswith(tools.HAZARD_HELP)
@@ -210,9 +218,8 @@ def test_labels_fit_and_the_parameter_order_is_kept() -> None:  # T1
         "2", "7,18")
     assert [p.name for p in tools.TOOLS["2.1"].parameters] == [
         "landscapes", "family", "typology", "typology_file", "test", "output", "forest", "forest_field", "table",
-        "settings",
+        "inputs", "burned", "burned_field", "dem", "settings",
     ]
-    assert [p.name for p in tools.TOOLS["2.2"].parameters] == ["model", "forest", "forest_field", "table"]
     train = tools.TOOLS["2.1"]
     assert train.parameter("landscapes").multivalue and train.parameter("family").default == "auto"
     assert train.parameter("typology").values == ("own", "project", "file")
@@ -262,9 +269,11 @@ def test_every_dialog_asks_in_the_order_it_is_filled_with_its_categories_last() 
         if tools.ADVANCED in categories:
             assert categories[categories.index(tools.ADVANCED):] == [tools.ADVANCED] * categories.count(
                 tools.ADVANCED), key
-    for key in ("2.1", "2.2"):
+    for key, category in (("2.1", tools.FOREST_INPUTS), ("2.2", tools.FOREST_INPUTS)):
         assert [p.category for p in tools.TOOLS[key].parameters if p.name in ("forest", "forest_field", "table")] == [
-            tools.HAZARD_TEST] * 3
+            category] * 3
+    assert [p.name for p in tools.TOOLS["2.1"].parameters if p.category == tools.CONTEXT] == [
+        "inputs", "burned", "burned_field", "dem"]
     assert {p.name for p in tools.TOOLS["1.2"].parameters if p.category == tools.FOREST_FILTER} == {
         "forest", "forest_field", "table", "min_forest"}
     local = {p.name: p.category for p in tools.TOOLS["1.3"].parameters}
@@ -472,6 +481,7 @@ class _Parameter:
     def __init__(self, name: str, value: object) -> None:
         self.name, self.value = name, value
         self.valueAsText = None if value is None else str(value)
+        self.values: list | None = None  # a multivalue parameter's list
         self.messages: list[tuple[str, str]] = []
 
     def setErrorMessage(self, text: str) -> None:  # noqa: N802 - the arcpy name
@@ -522,7 +532,7 @@ def test_the_dialog_passes_the_layers_state_to_the_checks(pyt, tmp_path: Path) -
         values = {"study_area": "area", "year": 2024, "model": "C:/m.joblib", "forest": "stands", "forest_field": None,
                   "table": None, "output": str(tmp_path / "h.tif"), "sheet": True, "cover_cut": 0.5, "height_cut": 8.0,
                   "grid_crs": None, **changes}
-        parameters = [_Parameter(p.name, values[p.name]) for p in spec.parameters]
+        parameters = [_Parameter(p.name, values.get(p.name)) for p in spec.parameters]
         module._validate(spec, parameters)
         return {p.name: [level for level, _text in p.messages] for p in parameters if p.messages}
 
@@ -557,7 +567,7 @@ def test_a_dialog_reads_each_layer_once_and_counts_a_selection_without_a_tool(py
     values = {"study_area": "area", "year": 2024, "model": "C:/m.joblib", "forest": "stands", "forest_field": None,
               "table": None, "output": str(tmp_path / "h.tif"), "sheet": True, "cover_cut": 0.5, "height_cut": 8.0,
               "grid_crs": None}
-    parameters = [Counting(p.name, values[p.name]) for p in spec.parameters]
+    parameters = [Counting(p.name, values.get(p.name)) for p in spec.parameters]
     module._validate(spec, parameters)
     layer_reads = sorted(name for name in reads if name in ("study_area", "forest"))
     assert layer_reads == ["forest", "study_area"] and counted == ["area"]
@@ -741,7 +751,7 @@ def test_every_tool_but_0_1_asks_for_it_first_and_0_1_checks_its_values(pyt, tmp
     def validate(**changes: object) -> dict[str, list[str]]:
         values = {"python": sys.executable, "workspace": str(tmp_path), "threads": 1, "device": "auto",
                   "disk_reserve": 20.0, "keep_point_clouds": False, "test_connections": False, **changes}
-        parameters = [_Parameter(p.name, values[p.name]) for p in settings.parameters]
+        parameters = [_Parameter(p.name, values.get(p.name)) for p in settings.parameters]
         module._validate(settings, parameters)
         return {p.name: [level for level, _text in p.messages] for p in parameters if p.messages}
 
@@ -910,7 +920,7 @@ def test_tool_2_1_offers_the_families_of_the_package_and_names_the_extra_one_lac
     assert result.exit_code == 0, result.output
     _defaults, values = tools.dialog_values("2.1", {"workspace": str(workspace)})
     # each a distinct choice (Phase C, C5): the alias trees (hgb) and the former mlp kind stay on the command line
-    assert values["family"] == ("auto", "ridge", "rf", "hgb", "xgb", "lgbm", "knn", "mlp", "net", "tabm")
+    assert values["family"] == ("auto", "ridge", "rf", "hgb", "xgb", "lgbm", "knn", "mlp", "net", "tabm", "temporal")
     listed = {item["id"]: item for item in json.loads((lists / "models.json").read_text(encoding="utf-8"))["items"]
               if item.get("kind") == "family"}
     assert set(tools.EARLIER_FAMILIES) <= set(listed) and listed["trees"]["alias_of"] == "hgb"
@@ -1080,7 +1090,7 @@ def test_an_error_is_never_hidden_by_a_warning_on_the_same_parameter(pyt, tmp_pa
 
     def shown(output: Path) -> dict[str, list[tuple[str, str]]]:
         values = {"study_area": "area", "year": 2024, "model": "C:/m.joblib", "output": str(output), "grid_crs": None}
-        parameters = [_LastMessage(p.name, values[p.name]) for p in spec.parameters]
+        parameters = [_LastMessage(p.name, values.get(p.name)) for p in spec.parameters]
         module._validate(spec, parameters)
         return {p.name: p.messages for p in parameters if p.messages}
 
@@ -1133,7 +1143,7 @@ def test_the_train_tool_runs_in_the_model_folder_with_its_extension(pyt, tmp_pat
     given = str(tmp_path / "ws" / "models" / "hgb_20261125")
     values = {"landscapes": None, "family": "hgb", "settings": None, "typology": "own", "typology_file": None,
               "test": True, "forest": None, "forest_field": None, "table": None, "output": given}
-    parameters = [_Parameter(p.name, values[p.name]) for p in spec.parameters]
+    parameters = [_Parameter(p.name, values.get(p.name)) for p in spec.parameters]
     parameters[0].values = ["arga", "geres", "lousa"]
     module._model_tool(spec, parameters)
     ((values_run, (train, _models)),) = ran

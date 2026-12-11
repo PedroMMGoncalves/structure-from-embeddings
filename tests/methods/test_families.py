@@ -26,7 +26,19 @@ FAMILIES_DIR = Path(registry.__file__).resolve().parent
 # small settings, so that every family fits in about a second on one thread
 SMALL = {"rf": {"n_estimators": 20}, "hgb": {"max_iter": 40}, "trees": {"max_iter": 40}, "mlp": {"epochs": 3},
          "net": {"steps": 20, "batch": 256}, "xgb": {"n_estimators": 20}, "lgbm": {"n_estimators": 20},
-         "tabm": {"epochs": 3, "k": 4, "n_blocks": 2, "d_block": 32}}
+         "tabm": {"epochs": 3, "k": 4, "n_blocks": 2, "d_block": 32},
+         "temporal": {"epochs": 2, "d": 16, "heads": 2, "ff": 32}}
+
+
+def _with_years(x: np.ndarray, features: list[str], seed: int = 0) -> tuple[np.ndarray, list[str]]:
+    """The inputs with a yearly block of the first 4 embedding columns (data.context), some years unusable."""
+    from structure_from_embeddings.data.context import POSITIONS, block_columns
+
+    rng = np.random.default_rng(seed)
+    columns = block_columns("years", features[:4])
+    years = rng.normal(size=(len(x), POSITIONS * 4))
+    ok = (rng.random((len(x), POSITIONS)) > 0.3).astype(float)
+    return np.hstack([x, years, ok]), [*features, *columns]
 
 
 def _arrays(data, rows: int | None = None):
@@ -43,6 +55,9 @@ def _fits_predicts_and_loads(family_id: str, data, folder: Path) -> list[Path]:
     assert all(setting.value(setting.default) == setting.default for setting in family.settings)
     x, y, classes = _arrays(data, rows=600)
     estimator = family.make(SMALL.get(family_id, {}), device="cpu", threads=1)
+    if family.sequence:  # the temporal family reads a yearly block, found by the names of the columns
+        x, columns = _with_years(x, embedding_columns(data))
+        estimator.describe_inputs(columns, list(CONTINUOUS_TARGETS))
     seen: list[float] = []
     estimator.fit(x, y, classes, progress=seen.append, cancelled=lambda: False)
     continuous, codes = estimator.predict(x[:300])
@@ -215,15 +230,16 @@ def test_lgbm_saves_lightgbm_text_and_refuses_another_record(data, tmp_path) -> 
 
 
 def test_the_families_of_this_version() -> None:
-    assert registry.ORDER == ("ridge", "rf", "hgb", "xgb", "lgbm", "knn", "mlp", "net", "tabm", "trees", "mlp-sk")
+    assert registry.ORDER == ("ridge", "rf", "hgb", "xgb", "lgbm", "knn", "mlp", "net", "tabm", "temporal", "trees",
+                              "mlp-sk")
     assert set(registry.ORDER) == set(FAMILIES)
-    assert {f.id for f in FAMILIES.values() if f.device == "gpu-optional"} == {"mlp", "net", "xgb", "tabm"}
+    assert {f.id for f in FAMILIES.values() if f.device == "gpu-optional"} == {"mlp", "net", "xgb", "tabm", "temporal"}
     assert all(f.device in base.FAMILY_DEVICES for f in FAMILIES.values())
-    assert FAMILIES["mlp"].extras == FAMILIES["net"].extras == ("nn",)
+    assert FAMILIES["mlp"].extras == FAMILIES["net"].extras == FAMILIES["temporal"].extras == ("nn",)
     assert FAMILIES["xgb"].requires == (("xgboost", "xgboost"),)
     assert FAMILIES["lgbm"].requires == (("lightgbm", "lightgbm"),)
     assert FAMILIES["tabm"].requires == (("tabm", "tabm"), ("torch", "tabm")) and FAMILIES["tabm"].extras == ("tabm",)
-    assert all(not f.requires for f in FAMILIES.values() if f.id not in ("mlp", "net", "xgb", "lgbm", "tabm"))
+    assert all(not f.requires for f in FAMILIES.values() if f.id not in ("mlp", "net", "xgb", "lgbm", "tabm", "temporal"))
     assert FAMILIES["trees"].alias_of == "hgb" and FAMILIES["trees"].seed == 0
     assert all(f.seed == base.SEED == 1977 for f in FAMILIES.values() if f.id != "trees")
     defaults = {fid: FAMILIES[fid].defaults() for fid in ("rf", "hgb", "xgb", "lgbm", "knn", "mlp", "tabm")}

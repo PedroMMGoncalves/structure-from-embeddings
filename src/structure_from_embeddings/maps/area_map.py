@@ -16,12 +16,18 @@ area in one tile or in four gives the same map. The tiles of a run read
 AlphaEarth through one reader (``catalog.alphaearth_reader``): the COG
 headers of a zone are opened once and a block fetched for one tile serves the
 next, kept beside the embedding cache (in a temporary folder without one).
+A model with context inputs (``data.context``) gets them for each tile: the
+neighbourhood from the embeddings of the tile's cells and of a ring of one
+cell around them, the yearly embeddings from a read of each year (each
+through the cache), the forest type, fire history and terrain from the
+sources it was trained with or those given.
 
 ``preflight`` checks, before anything is read, the memory of the largest
 tile to read (one the cache lacks a cell of, by the read's rule) against the
 memory free, and the disk the map, the tile state and the cells the cache
 lacks will take against the free disk above the reserve: ResourceError
-(exit 4) with the numbers.
+(exit 4) with the numbers. ``years``: every embedding year the map reads
+(``maps.context_inputs.context_years``), each counted.
 """
 
 from __future__ import annotations
@@ -40,9 +46,11 @@ from ..base.jobs import current
 from ..base.machine import available_memory_gb
 from ..catalog.alphaearth_reader import AlphaEarthReader
 from ..data.attribution import embedding_record
+from ..data.context import CellGrid, ContextSources, context_frame, sources_from_record
 from ..data.embedding_cache import EmbeddingCache, source_of
 from ..geo.area import Grid
 from ..methods.models import CONFIDENCE_COLUMNS, OUTPUT_COLUMNS, predict_outputs
+from .context_inputs import embedding_part
 from .geotiff import NODATA, TYPE_NODATA, type_colours, write_band_raster, write_class_raster
 from .limits import limit_tags, structure_limits
 from .model_file import TrainedModel
@@ -129,6 +137,7 @@ def preflight(
     reserve_gb: float,
     free_memory: Callable[[], float | None] | None = None,
     usage: Callable[[str], Any] | None = None,
+    years: Sequence[int] = (),
 ) -> None:
     """Refuse a map that does not fit, before anything is read (ResourceError, exit 4, with the numbers).
 
@@ -148,7 +157,7 @@ def preflight(
     uncached = 0
     for tile in tiles:
         rows, cols = tile.inside(mask)
-        lacking = _uncached(cache, grid, year, tile, rows, cols)
+        lacking = sum(_uncached(cache, grid, when, tile, rows, cols) for when in (years or [year]))
         if lacking:
             to_read.append((rows, cols))
             uncached += lacking
@@ -205,6 +214,52 @@ def _tile_embeddings(grid: Grid, year: int, tile: Tile, rows: np.ndarray, cols: 
     return table, False
 
 
+def _tile_inputs(model: TrainedModel, sources: ContextSources | None, grid: Grid, year: int, tile: Tile,
+                 rows: np.ndarray, cols: np.ndarray, cache: EmbeddingCache | None) -> tuple[Any, bool]:
+    """The inputs of a tile's cells inside the area, in their order, and whether the cache gave the year's.
+
+    Without context inputs, the embeddings (``_tile_embeddings``); with them,
+    the embeddings of the cells and of the ring around them are read once
+    for the year, each other year once for the cells, and a year the sources
+    lack is NaN (unusable in the yearly block).
+    """
+    context = getattr(model, "context", None)
+    features = list(model.features)
+    if not context:
+        return _tile_embeddings(grid, year, tile, rows, cols, features, cache)
+    import pandas as pd  # noqa: PLC0415
+
+    embedding = embedding_part(features)
+    if "ctx" in context["blocks"]:  # the cells and the ring of one cell around them
+        ring = np.unique(np.column_stack([(rows[:, None] + np.array([-1, -1, -1, 0, 0, 0, 1, 1, 1])).ravel(),
+                                          (cols[:, None] + np.array([-1, 0, 1, -1, 0, 1, -1, 0, 1])).ravel()]), axis=0)
+        first_rows, first_cols = ring[:, 0], ring[:, 1]
+    else:
+        first_rows, first_cols = rows, cols
+    year_table, cached = _tile_embeddings(grid, year, tile, first_rows, first_cols, embedding, cache)
+    known = {year: ({(int(a), int(b)): i for i, (a, b) in enumerate(zip(first_rows, first_cols, strict=True))},
+                    year_table[embedding].to_numpy(np.float32))}
+
+    def read(when: int, r: np.ndarray, c: np.ndarray) -> Any:
+        if when not in known:
+            try:
+                table, _ = _tile_embeddings(grid, when, tile, rows, cols, embedding, cache)
+                values = table[embedding].to_numpy(np.float32)
+            except (DataError, ConfigError):  # a year the sources do not have
+                values = np.full((len(rows), len(embedding)), np.nan, dtype=np.float32)
+            known[when] = ({(int(a), int(b)): i for i, (a, b) in enumerate(zip(rows, cols, strict=True))}, values)
+        index, values = known[when]
+        at = np.array([index.get((int(a), int(b)), -1) for a, b in zip(r, c, strict=True)], dtype=np.int64)
+        out = np.full((len(r), len(embedding)), np.nan, dtype=np.float32)
+        out[at >= 0] = values[at[at >= 0]]
+        return pd.DataFrame(out, columns=embedding)
+
+    own = read(year, rows, cols)
+    extra = context_frame(context["blocks"], sources_from_record(context, sources),
+                          CellGrid(grid.crs, grid.left, grid.top, grid.cell_m), rows, cols, year, read, embedding)
+    return pd.concat([own, extra], axis=1)[features], cached
+
+
 def _resumed(folder: Path, tile: Tile, rows: np.ndarray, cols: np.ndarray,
              bands: Sequence[str]) -> tuple[dict[str, np.ndarray], dict[str, int]] | None:
     """The predictions of a tile an earlier run finished, when its state and file hold these cells."""
@@ -237,8 +292,8 @@ def _finish_tile(folder: Path, tile: Tile, rows: np.ndarray, cols: np.ndarray, v
 
 
 def _map_tiles(model: TrainedModel, grid: Grid, mask: np.ndarray, year: int, tiles: Sequence[Tile],
-               bands: Sequence[str], cache: EmbeddingCache | None, made: AreaMap,
-               log: Callable[[str], None]) -> tuple[dict[str, np.ndarray], np.ndarray, dict[str, int]]:
+               bands: Sequence[str], cache: EmbeddingCache | None, made: AreaMap, log: Callable[[str], None],
+               sources: ContextSources | None = None) -> tuple[dict[str, np.ndarray], np.ndarray, dict[str, int]]:
     """Every tile read or resumed, predicted and laid into the grids of the bands and of the types."""
     job = current()
     grids = {band: np.full((grid.rows, grid.cols), NODATA, dtype=np.float32) for band in bands}
@@ -253,7 +308,7 @@ def _map_tiles(model: TrainedModel, grid: Grid, mask: np.ndarray, year: int, til
             values, tile_gaps = kept
             made.resumed += 1
         else:
-            embeddings, cached = _tile_embeddings(grid, year, tile, rows, cols, features, cache)
+            embeddings, cached = _tile_inputs(model, sources, grid, year, tile, rows, cols, cache)
             tile_gaps = _gaps(embeddings, features)
             predictions = predict_outputs(model.models, embeddings, features, bands=model.bands)
             values = {band: predictions[band].to_numpy(dtype=np.float32) for band in bands}
@@ -288,12 +343,14 @@ def predict_area(
     log: Callable[[str], None] = print,
     cache: EmbeddingCache | None = None,
     tile_cells: int = TILE_CELLS,
+    sources: ContextSources | None = None,
 ) -> AreaMap:
     """Map the cells of a study area (``mask`` True) for ``year``, tile by tile (see the module).
 
     ``area`` is the area's record (``geo.area.area_record``), ``test`` the
     model's unseen-landscape test (None when it has none), ``cache`` the
-    embedding cache (None: every tile is read).
+    embedding cache (None: every tile is read), ``sources`` those of a model
+    with context inputs (None: the ones it was trained with).
     """
     from rasterio.transform import Affine  # noqa: PLC0415
 
@@ -309,7 +366,7 @@ def predict_area(
     bands = product_bands(model)
     # the tiles share one AlphaEarth reader: the header index of a zone is read once, a byte fetched once
     with AlphaEarthReader(None if cache is None else cache.cog_folder()):
-        grids, types, gaps = _map_tiles(model, grid, mask, year, tiles, bands, cache, made, log)
+        grids, types, gaps = _map_tiles(model, grid, mask, year, tiles, bands, cache, made, log, sources)
     for prefix, count in gaps.items():
         if inside and count / inside >= GAP_SHARE:
             made.warnings.append(f"{SOURCE_NAMES[prefix]} has no {year} data here: {count / inside:.0%} of cells have "
@@ -326,7 +383,13 @@ def predict_area(
         tags={**({"TYPOLOGY": typology} if typology else {}), **limit_tags(limits)}, tiled=True,
     )
     head = {"area": dict(area), "year": year, "crs": grid.crs}
+    context = getattr(model, "context", None)
+    used = sources_from_record(context, sources) if context else None
     tail = {"cells_outside_area": int(mask.size - inside), "model_file": model_file,
+            "context": None if used is None else {
+                "blocks": list(context["blocks"]),  # type: ignore[index]
+                "forest": None if used.forest is None else str(used.forest.path), "burned": used.burned,
+                "dem": used.dem},
             "embeddings": embedding_record(model.features), "limits": limits, "test": dict(test) if test else None}
     sidecar = structure_record(model, head, predicted=made.predicted, missing=inside - made.predicted,
                                types_raster=types_path.name, type_names=type_names, tail=tail)

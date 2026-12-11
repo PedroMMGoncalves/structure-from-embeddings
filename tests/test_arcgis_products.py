@@ -117,7 +117,7 @@ def test_a_sheet_that_stops_leaves_3_3_done_with_its_layers(pyt, tmp_path: Path,
         script.write_text(STAND_IN.replace("FAILS", fails), encoding="utf-8")
         added.clear()
         shown.clear()
-        module._hazard_map(spec, [_Parameter(p.name, values[p.name]) for p in spec.parameters])
+        module._hazard_map(spec, [_Parameter(p.name, values.get(p.name)) for p in spec.parameters])
 
     execute("map-sheet")  # no exception: the tool succeeds
     assert added == [("structure", str(tmp_path / "lousa_structure.tif"), "Lousã 2024"),

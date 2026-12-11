@@ -131,7 +131,10 @@ class Family:
     chosen). ``fixed_seed`` keeps the seed of an older estimator whose
     results are documented with it; other families take ``SEED``.
     ``alias_of`` names the family whose estimator this entry uses, with its
-    own defaults.
+    own defaults. ``sequence``: the family reads the yearly inputs
+    (``data.context``, block ``years``) and needs the names of its input
+    columns and targets before the fit (``describe_inputs``); no other
+    family takes that block.
     """
 
     id: str
@@ -146,6 +149,7 @@ class Family:
     fixed_seed: int | None = None
     alias_of: str | None = None
     note: str = ""
+    sequence: bool = False
 
     @property
     def extras(self) -> tuple[str, ...]:
@@ -198,7 +202,8 @@ class Family:
         ok, why = self.available()
         return {"id": self.id, "label": self.label, "device": self.device, "extras": list(self.extras),
                 "saved_as": self.saved_as, "max_train_cells": self.max_train_cells, "seed": self.seed,
-                "alias_of": self.alias_of, "note": self.note, "available": ok, "reason": why,
+                "alias_of": self.alias_of, "note": self.note, "sequence": self.sequence, "available": ok,
+                "reason": why,
                 "settings": [s.describe() for s in self.settings]}
 
 

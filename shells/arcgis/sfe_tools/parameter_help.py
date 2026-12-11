@@ -37,11 +37,22 @@ def _forest(purpose: str, empty: str) -> dict[str, str]:
 
 
 _TOGETHER = "Give the forest layer, its field and the table together, or none of them."
+_BURNED = ("Burned areas for the fire-history inputs: a polygon layer with the year of each fire in a field, or the "
+           "folder of zipped burned-area layers, one per period (ardida_<period>.zip).")
+_BURNED_FIELD = "The field of the burned-area layer that holds the year of each fire; not needed for a folder of period layers."
+_DEM = ("The terrain model (a raster in any coordinate system) for the terrain inputs. Empty: the Copernicus DEM "
+        "GLO-30, read online for the cells it needs.")
+_MAP_SOURCE = " Give the one the model was trained with; only for a model with context inputs (2.1)."
+_MAP_CONTEXT = {"burned": _BURNED + _MAP_SOURCE, "burned_field": _BURNED_FIELD,
+                "dem": _DEM.split(" Empty")[0] + " Empty: the Copernicus DEM GLO-30, when the model was trained "
+                "with it; only for a model with context inputs (2.1)."}
 _SHIPPED = ("Empty, with the field and the table both empty: those of the ready-made table that the package ships "
             "for a forest layer it knows.")
 _STUDY_AREA = f"The polygon layer of the study area. {_FIRST}"
 _HAZARD_FOREST = _forest("each cell takes the forest type that covers most of its 10 m pixels; a cell with no "
                          "pixel in a polygon is no data.", _SHIPPED)
+_MAP_FOREST = _forest("for a model with forest-type inputs, the layer it was trained with (a model names its "
+                      "sources without the folders of the computer that trained it).", _SHIPPED)
 
 PARAMETER_HELP: dict[str, dict[str, str]] = {
     "0.1": {
@@ -120,8 +131,9 @@ PARAMETER_HELP: dict[str, dict[str, str]] = {
         "landscapes": ("The built landscapes the model learns from; every built landscape by default. The list "
                        "comes from 0.1 Check Settings and 1.4 Build LiDAR Landscapes."),
         "family": ("The kind of machine-learning model. auto: the default of this machine; rf is a random forest, "
-                   "hgb, lgbm and xgb are gradient boosting, ridge a linear model, knn nearest neighbours, mlp, net "
-                   "and tabm neural networks. Some need an optional package or a graphics card."),
+                   "hgb, lgbm and xgb are gradient boosting, ridge a linear model, knn nearest neighbours, mlp, net, "
+                   "tabm and temporal (the study's model, with the inputs study) neural networks. Some need an "
+                   "optional package or a graphics card."),
         "typology": ("The structure types the model predicts: own fits six types to the training landscapes; "
                      "project takes the six types shipped with the package; file reuses the types of an earlier "
                      "model, so that their maps compare."),
@@ -131,15 +143,22 @@ PARAMETER_HELP: dict[str, dict[str, str]] = {
         "output": ("The model folder (.sfemodel) to write. By default <workspace>\\models\\<auto family>_<date>"
                    ".sfemodel, filled when the dialog opens with the family auto picks on this machine, or the next "
                    "free name; a folder whose training stopped is resumed."),
-        **_forest("with it, the test also compares the hazard groups of the predicted and the LiDAR structure. "
-                  + _TOGETHER, _TOGETHER),
+        **_forest("with it, the test also compares the hazard groups of the predicted and the LiDAR structure, "
+                  "and the forest-type inputs read it. " + _TOGETHER, _TOGETHER),
+        "inputs": ("What the model reads beside each cell's embeddings, as its maps will: study, the five inputs "
+                   "of the study's model (temporal family); neighbourhood (8 cells around), forest type, fire "
+                   "history, terrain, yearly embeddings (the year and 8 before; temporal only). Empty: none."),
+        "burned": _BURNED,
+        "burned_field": _BURNED_FIELD,
+        "dem": _DEM,
         "settings": ("Settings of the family, as name=value; name=value (such as max_iter=200). Empty: the "
                      "family's defaults. Needs a family other than auto."),
     },
     "2.2": {
         "model": "The model folder (.sfemodel) to test again; the newest of the workspace by default.",
-        **_forest("with it, the test also compares the hazard groups of the predicted and the LiDAR structure. "
-                  + _TOGETHER, _TOGETHER),
+        **_forest("with it, the test also compares the hazard groups of the predicted and the LiDAR structure; "
+                  "a model with forest-type inputs reads it again. " + _TOGETHER, _TOGETHER),
+        **_MAP_CONTEXT,
     },
     "3.1": {
         "study_area": f"{_STUDY_AREA} It needs no LiDAR: an area of any size is mapped in tiles of 10 km.",
@@ -147,6 +166,8 @@ PARAMETER_HELP: dict[str, dict[str, str]] = {
         "model": _MODEL,
         "output": ("The structure raster (GeoTIFF) to write; its types raster (<name>_types.tif) and records go "
                    "beside it. Empty: <workspace>\\maps\\<layer>_<year>_structure.tif, or the next free name."),
+        **_MAP_FOREST,
+        **_MAP_CONTEXT,
         "grid_crs": _GRID,
     },
     "3.2": {
@@ -166,6 +187,7 @@ PARAMETER_HELP: dict[str, dict[str, str]] = {
                    "and the sheet go beside it. Empty: <workspace>\\maps\\<layer>_<year>_hazard.tif, or the next "
                    "free name."),
         "sheet": _SHEET,
+        **_MAP_CONTEXT,
         "cover_cut": _COVER,
         "height_cut": _HEIGHT,
         "grid_crs": _GRID,

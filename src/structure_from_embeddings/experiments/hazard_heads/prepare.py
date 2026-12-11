@@ -26,6 +26,7 @@ import numpy as np
 import pandas as pd
 
 from ...base.errors import DataError
+from ...data.context import BURNED_SHARE, fire_features, neighbourhood
 from ...data.landscapes import Landscape
 from ...methods.hazard import FOREST_TYPES
 from .base import RESERVE, TERRAIN, first_reserve, save_array, write_frame
@@ -33,51 +34,8 @@ from .roots import HeadRoots
 from .variants import Catalogue
 
 NEAR_DEG = 0.007  # more than 500 m, in degrees of latitude or longitude at the latitudes of Portugal
-FIRE_PERIODS = {"burned_1975_1989": 1982, "burned_1990_1999": 1995, "burned_2000_2008": 2004}
-BURNED_SHARE = 0.5  # a cell burned in a year when at least this share of it burned
 PANEL_KEEP = ["cell_id", "landscape", "row", "col", "cover", "height", "type",
               "fire_years_since", "fire_count", "fire_share_10y", "fire_share_20y"]
-
-
-def fire_features(burned: pd.DataFrame, survey: int) -> pd.DataFrame:
-    """Years since the last fire, number of fires and the largest burned share of the last 10 and 20 years.
-
-    Only the years before the survey enter (the survey year itself is left
-    out: whether its fire came before or after the flight is not known); a
-    cell burned in a year when at least ``BURNED_SHARE`` of it burned. No fire:
-    60 years since the last one. Until 2026-12-04 the reserve cells of the
-    scratch battery took fires of every year, later ones included, at any share.
-    """
-    years = dict(FIRE_PERIODS)
-    years.update({c: int(c.split("_")[1]) for c in burned.columns if c.startswith("burned_") and c not in FIRE_PERIODS})
-    cols = [c for c, y in years.items() if c in burned.columns and y < survey]
-    share = burned[cols].to_numpy(dtype=float)
-    when = np.array([years[c] for c in cols], dtype=float)
-    hit = share >= BURNED_SHARE
-    last = np.where(hit, when[None, :], -np.inf).max(axis=1, initial=-np.inf)
-    return pd.DataFrame({"cell_id": burned["cell_id"].to_numpy(),
-                         "fire_years_since": np.where(np.isfinite(last), survey - last, 60.0),
-                         "fire_count": hit.sum(axis=1).astype(float),
-                         "fire_share_10y": share[:, when >= survey - 10].max(axis=1, initial=0.0),
-                         "fire_share_20y": share[:, when >= survey - 20].max(axis=1, initial=0.0)})
-
-
-def neighbourhood(e: np.ndarray, r: np.ndarray, c: np.ndarray) -> np.ndarray:
-    """Mean of the 8 neighbours of each cell (3 x 3 without the cell), over those present; NaN when none is."""
-    rows, cols = int(r.max()) + 1, int(c.max()) + 1
-    grid = np.zeros((rows + 2, cols + 2, e.shape[1]), np.float32)
-    count = np.zeros((rows + 2, cols + 2), np.float32)
-    grid[r + 1, c + 1], count[r + 1, c + 1] = e, 1.0
-    total, n = np.zeros_like(grid), np.zeros_like(count)
-    for dr in (-1, 0, 1):
-        for dc in (-1, 0, 1):
-            if dr or dc:
-                total += np.roll(grid, (dr, dc), axis=(0, 1))
-                n += np.roll(count, (dr, dc), axis=(0, 1))
-    ctx = (total / np.maximum(n, 1.0)[..., None])[r + 1, c + 1]
-    ctx[n[r + 1, c + 1] == 0] = np.nan
-    result: np.ndarray = ctx.astype(np.float32)
-    return result
 
 
 def near(a: tuple[float, ...], b: tuple[float, ...]) -> bool:

@@ -200,7 +200,7 @@ def test_a_default_follows_its_inputs_until_the_user_types_one(pyt, tmp_path: Pa
     spec = tools.TOOLS["1.3"]
     values = {"name": None, "folder": str(tmp_path / "My Clouds"), "recursive": True, "crs": None, "year": None,
               "ground": "2", "exclude": "7,18"}
-    parameters = [_ProParameter(p.name, values[p.name]) for p in spec.parameters]
+    parameters = [_ProParameter(p.name, values.get(p.name)) for p in spec.parameters]
     by_name = {p.name: p for p in parameters}
     pyt._update(spec, parameters)
     assert by_name["name"].value == "my-clouds" and by_name["name"].altered

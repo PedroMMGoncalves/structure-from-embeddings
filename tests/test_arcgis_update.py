@@ -163,7 +163,7 @@ def test_the_update_tool_adds_the_cover_and_height_of_its_map(pyt, tmp_path: Pat
     output = tmp_path / "solo 2024.tif"
     values = {"landscape": "solo", "model": str(tmp_path / "u.joblib"), "year": 2024, "output": str(output),
               "extrapolation": True}
-    module._update_map(spec, [_Parameter(p.name, values[p.name]) for p in spec.parameters])
+    module._update_map(spec, [_Parameter(p.name, values.get(p.name)) for p in spec.parameters])
     assert added == [(str(output), "solo 2024", True)]  # cover and height, shown; no type layer
     request = json.loads((Path(tools.run_folder(str(output))) / "request.json").read_text(encoding="utf-8"))
     assert request["argv"][0][:3] == ["map", "update", "solo"] and ("message", "Done") in shown
@@ -171,5 +171,5 @@ def test_the_update_tool_adds_the_cover_and_height_of_its_map(pyt, tmp_path: Pat
     added.clear()
     values["extrapolation"] = False  # a script that skips the dialog: refused before anything runs
     with pytest.raises(module.tools.ToolError, match="^Tick this box"):  # the class of the .pyt's own import
-        module._update_map(spec, [_Parameter(p.name, values[p.name]) for p in spec.parameters])
+        module._update_map(spec, [_Parameter(p.name, values.get(p.name)) for p in spec.parameters])
     assert added == []

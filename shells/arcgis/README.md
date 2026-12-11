@@ -196,12 +196,17 @@ Spanish regional surveys need none).
 
 - **Needs:** the training landscapes (every built landscape, by default),
   the model family (auto: mlp with a GPU and torch, else hgb; also ridge,
-  rf, knn, net and the optional lgbm, xgb and tabm, which say what to
-  install when it is missing), the typology (own: six types fitted on the
+  rf, knn, net and the optional lgbm, xgb, tabm and temporal, which say
+  what to install when it is missing), the typology (own: six types fitted on the
   landscapes; project: the shipped six; file: those of an earlier model, so
   that the types of two models compare), whether to run the unseen-landscape
-  test (on); under Hazard test (optional), a forest layer with its field and
-  table; in Advanced, the model settings (`name=value; ...`).
+  test (on); under Forest layer (optional), a forest layer with its field
+  and table, for the hazard part of the test and the forest-type inputs;
+  under Context inputs (optional), what the model reads beside the
+  embeddings (study: the five inputs of the model the study retained, with
+  the temporal family), the burned areas with their year field and the
+  terrain model (empty: the Copernicus DEM GLO-30); in Advanced, the model
+  settings (`name=value; ...`).
 - **Writes:** a model folder (`<workspace>\models\<family>_<date>.sfemodel`
   by default): `model.json`, the estimator, `typology.json`, `test.json`
   (when tested), the card (`card.md`, `card.json`) and a manifest.
@@ -218,7 +223,12 @@ Spanish regional surveys need none).
 ## 2.2 Test a Model on Unseen Landscapes
 
 - **Needs:** a model folder (the newest by default; Browse for another);
-  under Hazard test (optional), a forest layer with its field and table.
+  under Forest layer (optional), a forest layer with its field and table,
+  for the hazard part of the test and the forest-type inputs; under Context
+  inputs (optional), the burned areas and the terrain model a model with
+  context inputs was trained with (a model folder names its sources without
+  the folders of the computer that trained it; the Copernicus DEM needs
+  nothing).
 - **Writes:** `test.json`, the card and a manifest into the model folder.
   Nothing is added to the map.
 
@@ -226,7 +236,9 @@ Spanish regional surveys need none).
 
 - **Needs:** a polygon study area, a year (from the year list), a model (a
   model folder of 2.1, the newest by default, or a `.joblib` file of an
-  earlier version); in Advanced, the grid coordinate system.
+  earlier version); for a model with context inputs, under Context inputs,
+  the forest layer, the burned areas and the terrain model it was trained
+  with; in Advanced, the grid coordinate system.
 - **Writes:** the structure raster (`<workspace>\maps\<layer>_<year>_structure.tif`
   by default), a GeoTIFF with the bands `cover`, `height`, `shrub` and
   `stype`; the types raster `<name>_types.tif` with the types' colours and

@@ -242,6 +242,20 @@ def _forest_source(value, run_dir):
     return edge.feature_source(value, os.path.join(run_dir, "forest.gpkg"))
 
 
+def _context_sources(by_name, plain, run_dir):
+    """The burned areas (a folder as it is, a layer as its own file or an export), their year field and the DEM."""
+    value, burned = by_name["burned"].value, None
+    if value is not None:
+        text = by_name["burned"].valueAsText or ""
+        if os.path.isdir(text) and not text.lower().endswith((".gdb", ".gpkg")):
+            burned = text  # the folder of the ICNF layers
+        else:
+            burned, layer = edge.feature_source(value, os.path.join(run_dir, "burned.gpkg"))
+            if layer is not None:  # a layer of a multi-layer file: the package reads one file
+                burned, _used, _total = edge.export_features(value, os.path.join(run_dir, "burned.gpkg"))
+    return {"burned": burned, "burned_field": plain.get("burned_field"), "dem": plain.get("dem")}
+
+
 def _epsg(crs):
     """The EPSG code of a coordinate system parameter's plain value; None when it is not set."""
     return crs["code"] if crs else None
@@ -298,6 +312,7 @@ def _hazard_map(spec, parameters):
         "output": output, "cover_cut": plain["cover_cut"], "height_cut": plain["height_cut"],
         "grid_epsg": _epsg(plain["grid_crs"]), "force": plain["overwrite"],
         "sheet": bool(plain["sheet"]), "title": tools.hazard_title(area_name, plain["year"]),
+        **_context_sources(by_name, plain, run_dir),
     }
     structure = os.path.splitext(output)[0] + "_structure.tif"
     edge.release_outputs(output, structure, os.path.splitext(structure)[0] + "_types.tif")
@@ -312,9 +327,11 @@ def _structure_map(spec, parameters):
     by_name = {p.name: p for p in parameters}
     plain, settings, run_dir = _prepare(spec, parameters, "output")
     output = plain["output"]
+    forest, forest_layer = _forest_source(by_name["forest"].value, run_dir)
     values = {"aoi": _export_area(by_name["study_area"].value, run_dir), "year": plain["year"],
               "model": plain["model"], "output": output, "grid_epsg": _epsg(plain["grid_crs"]),
-              "force": plain["overwrite"]}
+              "forest": forest, "forest_layer": forest_layer, "forest_field": plain["forest_field"],
+              "table": plain["table"], "force": plain["overwrite"], **_context_sources(by_name, plain, run_dir)}
     edge.release_outputs(output, os.path.splitext(output)[0] + "_types.tif")
     _run(spec, values, tools.calls(spec.key, values), settings.python, settings.threads)
     prefix = f"{edge.layer_name(by_name['study_area'].value)} {plain['year']}"
@@ -420,11 +437,13 @@ def _model_tool(spec, parameters):
     plain, settings, run_dir = _prepare(spec, parameters, "output" if spec.key == "2.1" else "model", workspace=True)
     forest, forest_layer = _forest_source(by_name["forest"].value, run_dir)
     values = {"workspace": settings.workspace, "forest": forest, "forest_layer": forest_layer,
-              "forest_field": plain["forest_field"], "table": plain["table"], "force": plain["overwrite"]}
+              "forest_field": plain["forest_field"], "table": plain["table"], "force": plain["overwrite"],
+              **_context_sources(by_name, plain, run_dir)}
     if spec.key == "2.1":
         values.update(landscapes=plain["landscapes"], family=plain["family"], settings=plain["settings"],
                       typology=plain["typology"], typology_file=plain["typology_file"],
-                      test=plain["test"] is not False, output=tools.model_folder(plain["output"]))
+                      test=plain["test"] is not False, output=tools.model_folder(plain["output"]),
+                      inputs=plain["inputs"])
     else:
         values["model"] = plain["model"]
     _run(spec, values, tools.calls(spec.key, values), settings.python, settings.threads)

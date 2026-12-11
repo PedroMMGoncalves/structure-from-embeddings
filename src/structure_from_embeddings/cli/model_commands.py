@@ -12,9 +12,13 @@ from ..base.errors import ConfigError, DataError
 from ..data.landscapes import choose, load_registry
 from ..data.tables import refuse_other_cell_size, table_inputs
 from .common import (
+    BURNED_FIELD_OPTION,
+    BURNED_OPTION,
     DATA_ROOT_OPTION,
+    DEM_HELP,
     FOREST_FIELD_HELP,
     FOREST_TABLE_HELP,
+    INPUTS_OPTION,
     JSON_OUT_OPTION,
     REGISTRY_OPTION,
     RESTART_OPTION,
@@ -33,6 +37,7 @@ from .common import (
 from .groups import map_app
 
 if TYPE_CHECKING:
+    from ..data.context import ContextSources
     from ..data.landscapes import Landscape
     from ..maps.test import ForestInputs
 
@@ -51,8 +56,8 @@ def train_command(
     ),
     train_on: str = typer.Option("", "--train-on", help="comma list of landscapes; all built ones when empty"),
     model: str = typer.Option(
-        "trees", "--model", help="family: auto, ridge, rf, hgb, xgb, lgbm, knn, mlp, net, tabm, trees or mlp-sk "
-                                 "(a .joblib file: ridge, trees, mlp or net, the kinds of earlier versions)"
+        "trees", "--model", help="family: auto, ridge, rf, hgb, xgb, lgbm, knn, mlp, net, tabm, temporal, trees or "
+                                 "mlp-sk (a .joblib file: ridge, trees, mlp or net, the kinds of earlier versions)"
     ),
     registry: list[Path] = REGISTRY_OPTION,
     data_root: Path | None = DATA_ROOT_OPTION,
@@ -72,6 +77,10 @@ def train_command(
     forest_layer: str | None = typer.Option(None, "--forest-layer", help="layer of --forest [default: the first]"),
     forest_field: str | None = typer.Option(None, "--forest-field", help=FOREST_FIELD_HELP + SHIPPED_FIELD),
     forest_table: Path | None = typer.Option(None, "--forest-table", help=FOREST_TABLE_HELP + SHIPPED_TABLE),
+    inputs: str = INPUTS_OPTION,
+    burned: Path | None = BURNED_OPTION,
+    burned_field: str | None = BURNED_FIELD_OPTION,
+    dem: str = typer.Option("copernicus", "--dem", help=DEM_HELP),
     json_out: Path | None = JSON_OUT_OPTION,
     force: bool = RESTART_OPTION,
 ) -> None:
@@ -82,6 +91,12 @@ def train_command(
     never blocks (fewer than 3 landscapes: trained but untested). Any other
     output is a model file of earlier versions (ridge, trees, mlp or net).
     With --run-dir, a model folder that finished with the same values is kept.
+
+    --inputs adds context inputs beside the embeddings: study for those of the
+    model the study retained (with --model temporal), or a comma list of ctx
+    (neighbourhood), type (forest type, from --forest), fire (fire history,
+    from --burned), terrain (from --dem) and years (the yearly embeddings,
+    temporal only). Its maps read the same inputs (sfe map predict --aoi).
     """
     from ..maps.model_folder import is_model_folder
 
@@ -91,11 +106,13 @@ def train_command(
                               "unseen-landscape test instead")
         train_model_folder(output=output, train_on=train_on, model=model, registry=registry, data_root=data_root,
                            max_train_cells=max_train_cells, params=params, typology=typology, test=test,
-                           forest=_forest_inputs(forest, forest_layer, forest_field, forest_table),
+                           forest=forest_inputs(forest, forest_layer, forest_field, forest_table),
+                           context=(inputs, None if burned is None else str(burned), burned_field, dem),
                            json_out=json_out, force=force)
         return
     folder_only = [f"--{name.replace('_', '-')}" for name in ("params", "typology", "test", "forest", "forest_layer",
-                                                              "forest_field", "forest_table")
+                                                              "forest_field", "forest_table", "inputs", "burned",
+                                                              "burned_field", "dem")
                    if (source := ctx.get_parameter_source(name)) is not None and source.name != "DEFAULT"]
     if folder_only:
         raise ConfigError(f"{', '.join(folder_only)} go with a model folder: give --output NAME.sfemodel")
@@ -157,7 +174,7 @@ def _train_file(
     typer.echo(f"wrote {path} ({path.stat().st_size / 1e6:.1f} MB)")
 
 
-def _forest_inputs(forest: Path | None, layer: str | None, field: str | None,
+def forest_inputs(forest: Path | None, layer: str | None, field: str | None,
                    table: Path | None) -> ForestInputs | None:
     """The forest inputs of the hazard part of a test, gaps filled from the shipped tables; None without --forest."""
     if forest is None:
@@ -191,6 +208,7 @@ def _forest_stamps(forest: ForestInputs | None) -> dict[str, Any]:
 def train_model_folder(
     *, output: Path, train_on: str, model: str, registry: list[Path], data_root: Path | None, max_train_cells: int,
     params: str, typology: str, test: str, forest: ForestInputs | None, json_out: Path | None, force: bool,
+    context: tuple[str, str | None, str | None, str] = ("", None, None, "copernicus"),
 ) -> None:
     """``sfe map train`` with a ``.sfemodel`` output: the model folder, its test and its card."""
     import sys
@@ -211,15 +229,21 @@ def train_model_folder(
         raise ConfigError(f"{output} is a file; the output must be a model folder (.sfemodel)")
     if typology not in CHOICES and not Path(typology).exists():
         raise ConfigError(f"--typology must be own, project or the path of a typology.json; {typology} does not exist")
+    from ..data.context import parse_blocks
+
     settings = load_run_settings()
+    inputs, burned, burned_field, dem = context
+    blocks = parse_blocks(inputs)
     request = TrainRequest(family=model, params=params, typology=typology, test=test,
                            max_train_cells=cap(max_train_cells), forest=forest, device=settings.device,
-                           threads=run_threads(), command=list(sys.argv))
+                           threads=run_threads(), command=list(sys.argv), inputs=blocks, burned=burned,
+                           burned_field=burned_field, dem=dem)
     plan = plan_training(request)  # a refused request leaves no folder and no manifest
     arguments = {"output": output, "train_on": train_on, "model": model, "registry": registry, "data_root": data_root,
                  "max_train_cells": max_train_cells, "params": params, "typology": typology, "test": test,
                  "forest": None if forest is None else forest.path, "forest_layer": forest and forest.layer,
                  "forest_field": forest and forest.field, "forest_table": None if forest is None else forest.table,
+                 "inputs": ",".join(blocks), "burned": burned, "burned_field": burned_field, "dem": dem,
                  "json_out": json_out}
     data_root = default_data_root(data_root)
     refuse_other_cell_size(data_root, "maps")
@@ -245,7 +269,9 @@ def train_model_folder(
         config={"training": [ls.name for ls in training], "model": model, "params": params, "typology": typology,
                 "test": test, "max_train_cells": cap(max_train_cells), "device": settings.device,
                 "forest": None if forest is None else {"path": str(forest.path), "layer": forest.layer,
-                                                       "field": forest.field, "table": str(forest.table)}},
+                                                       "field": forest.field, "table": str(forest.table)},
+                "inputs": list(blocks), "burned": burned, "burned_field": burned_field,
+                "dem": dem if "terrain" in blocks else None},
         arguments=arguments,
         seeds={"training_sample": TRAINING_SAMPLE_SEED, "bootstrap": BLOCK_BOOTSTRAP_SEED},
         routing={"model": model},
@@ -290,6 +316,9 @@ def model_test_command(
     forest_layer: str | None = typer.Option(None, "--forest-layer", help="layer of --forest [default: the first]"),
     forest_field: str | None = typer.Option(None, "--forest-field", help=FOREST_FIELD_HELP + SHIPPED_FIELD),
     forest_table: Path | None = typer.Option(None, "--forest-table", help=FOREST_TABLE_HELP + SHIPPED_TABLE),
+    burned: Path | None = BURNED_OPTION,
+    burned_field: str | None = BURNED_FIELD_OPTION,
+    dem: str = typer.Option("", "--dem", help=DEM_HELP + " [default: the model's, when it is copernicus]"),
     json_out: Path | None = JSON_OUT_OPTION,
     force: bool = RESTART_OPTION,
 ) -> None:
@@ -298,6 +327,11 @@ def model_test_command(
     Each training landscape is predicted by the same family, settings, cap
     and typology trained on the others, without their cells within 500 m of
     it. The test informs; it never changes the model.
+
+    A model with context inputs (sfe map train --inputs) names its sources
+    without the folders of the computer that trained it: give again those it
+    reads, --forest (forest type, and the hazard part), --burned and a --dem
+    file; the Copernicus DEM and the tables of the package need nothing.
     """
     import sys
 
@@ -315,13 +349,14 @@ def model_test_command(
     from ..maps.test import evidence_block
     from ..maps.train import retest_folder, run_threads
 
-    inputs = _forest_inputs(forest, forest_layer, forest_field, forest_table)
+    inputs = forest_inputs(forest, forest_layer, forest_field, forest_table)
+    sources = context_sources(inputs, burned, burned_field, dem)
     if not model_file.is_dir():
         raise ConfigError(f"--model-file must be a model folder (.sfemodel); {model_file} is not one")
     record = read_model_record(model_file)
     arguments = {"model_file": model_file, "registry": registry, "data_root": data_root, "forest": forest,
                  "forest_layer": forest_layer, "forest_field": forest_field, "forest_table": forest_table,
-                 "json_out": json_out}
+                 "burned": burned, "burned_field": burned_field, "dem": dem, "json_out": json_out}
     data_root = default_data_root(data_root)
     refuse_other_cell_size(data_root, "maps")
     reg = load_registry(registry)
@@ -335,8 +370,8 @@ def model_test_command(
                           "forest": None if inputs is None else str(inputs.path)},
                   arguments=arguments) as run:
         result = retest_folder(model_file, reg, data_root, device_setting=load_run_settings().device,
-                               threads=run_threads(), forest=inputs, command=list(sys.argv), progress=job.progress,
-                               cancelled=job.cancel_requested)
+                               threads=run_threads(), forest=inputs, sources=sources, command=list(sys.argv),
+                               progress=job.progress, cancelled=job.cancel_requested)
         for name, path in result.files.items():
             run.add_output(name, path)
         for text in result.warnings:
@@ -344,6 +379,18 @@ def model_test_command(
         run.extra["model_stamp"] = model_stamp(model_file)
     place_manifest(staged, model_file, TEST_MANIFEST)
     _finish("map test", model_file, result, json_out, structure_limits(result.test), evidence_block(result.test))
+
+
+def context_sources(forest: ForestInputs | None, burned: Path | None, burned_field: str | None,
+                    dem: str) -> ContextSources | None:
+    """The context sources given to a model with context inputs (None when none is given)."""
+    from ..data.context import ContextSources, ForestSource
+
+    if forest is None and burned is None and burned_field is None and not dem.strip():
+        return None
+    return ContextSources(None if forest is None else ForestSource(forest.path, forest.layer, forest.field,
+                                                                   forest.table),
+                          None if burned is None else str(burned), burned_field, dem.strip())
 
 
 def _test_stamps(folder: Path, record: Mapping[str, Any], registry: Mapping[str, Landscape],

@@ -252,7 +252,7 @@ def test_the_build_dialog_offers_the_surveys_of_the_chosen_provider(pyt, tmp_pat
     spec = tools.TOOLS["1.4"]
     values = {"landscapes": None, "name_field": None, "provider": "es-navarra", "survey": "national",
               "keep_point_clouds": False, "allow_above_budget": False}
-    parameters = [_Parameter(p.name, values[p.name]) for p in spec.parameters]
+    parameters = [_Parameter(p.name, values.get(p.name)) for p in spec.parameters]
     for parameter in parameters:
         parameter.filter = types.SimpleNamespace(list=[])
     survey = next(p for p in parameters if p.name == "survey")
@@ -281,7 +281,7 @@ def test_the_propose_tool_names_the_landscapes_after_the_study_area(pyt, tmp_pat
     output = str(tmp_path / "ws" / "landscapes" / "area_proposed.gpkg")
     values = {"study_area": "area", "n": 3, "size_km": 1.0, "forest": None, "forest_field": None, "table": None,
               "min_forest": 0.5, "output": output, "seed": 2027}
-    pyt._propose_landscapes(spec, [_Parameter(p.name, values[p.name]) for p in spec.parameters])
+    pyt._propose_landscapes(spec, [_Parameter(p.name, values.get(p.name)) for p in spec.parameters])
     ((propose,),) = ran
     assert "--prefix=Serra da Lousã" in propose
     assert "--aoi=" + join(tools.run_folder(output), "aoi.gpkg") in propose

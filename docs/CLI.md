@@ -757,11 +757,17 @@ never blocks (fewer than 3 landscapes: trained but untested). Any other
 output is a model file of earlier versions (ridge, trees, mlp or net).
 With --run-dir, a model folder that finished with the same values is kept.
 
+--inputs adds context inputs beside the embeddings: study for those of the
+model the study retained (with --model temporal), or a comma list of ctx
+(neighbourhood), type (forest type, from --forest), fire (fire history,
+from --burned), terrain (from --dem) and years (the yearly embeddings,
+temporal only). Its maps read the same inputs (sfe map predict --aoi).
+
 | Argument or option | Type | Default | Description |
 | --- | --- | --- | --- |
 | `--output` | Path | required | model folder to write, e.g. models/hgb.sfemodel; or a model file, e.g. models/trees.joblib |
 | `--train-on` | str | `""` | comma list of landscapes; all built ones when empty |
-| `--model` | str | `trees` | family: auto, ridge, rf, hgb, xgb, lgbm, knn, mlp, net, tabm, trees or mlp-sk (a .joblib file: ridge, trees, mlp or net, the kinds of earlier versions) |
+| `--model` | str | `trees` | family: auto, ridge, rf, hgb, xgb, lgbm, knn, mlp, net, tabm, temporal, trees or mlp-sk (a .joblib file: ridge, trees, mlp or net, the kinds of earlier versions) |
 | `--registry` | Path, repeatable | `configs/landscapes.yaml` | landscape registry (YAML); repeat to merge several |
 | `--data-root` | Path | paths.data | folder holding one folder per landscape |
 | `--max-train-cells` | int | `6000` | cells per training landscape; 0 for all |
@@ -773,6 +779,10 @@ With --run-dir, a model folder that finished with the same values is kept.
 | `--forest-layer` | str | none | layer of --forest [default: the first] |
 | `--forest-field` | str | none | field of --forest with the forest types [default: the field a shipped mapping table declares] |
 | `--forest-table` | Path | none | CSV value,hazard_type[,label] from the field's values to hazard types (sfe map forest-table writes one) [default: the shipped table that declares the field] |
+| `--inputs` | str | `""` | context inputs beside the embeddings: study (those of the retained model, with --model temporal) or a comma list of ctx, type, fire, terrain, years; none when empty |
+| `--burned` | Path | none | burned areas for the fire inputs: a polygon layer with a year field (--burned-field), or a folder of zipped burned-area layers, one per period (ardida_<period>.zip) |
+| `--burned-field` | str | none | field of --burned with the year of each fire |
+| `--dem` | str | `copernicus` | terrain model for the terrain inputs: copernicus (Copernicus DEM GLO-30, read online) or a raster file |
 | `--json-out` | Path | none | write the outputs, a short summary, the warnings and the limits of the run as JSON |
 | `--force` | flag | off | with --run-dir: forget what the run folder kept of earlier runs and start again |
 
@@ -786,6 +796,11 @@ Each training landscape is predicted by the same family, settings, cap
 and typology trained on the others, without their cells within 500 m of
 it. The test informs; it never changes the model.
 
+A model with context inputs (sfe map train --inputs) names its sources
+without the folders of the computer that trained it: give again those it
+reads, --forest (forest type, and the hazard part), --burned and a --dem
+file; the Copernicus DEM and the tables of the package need nothing.
+
 | Argument or option | Type | Default | Description |
 | --- | --- | --- | --- |
 | `--model-file` | Path | required | model folder (.sfemodel) written by `sfe map train` |
@@ -795,6 +810,9 @@ it. The test informs; it never changes the model.
 | `--forest-layer` | str | none | layer of --forest [default: the first] |
 | `--forest-field` | str | none | field of --forest with the forest types [default: the field a shipped mapping table declares] |
 | `--forest-table` | Path | none | CSV value,hazard_type[,label] from the field's values to hazard types (sfe map forest-table writes one) [default: the shipped table that declares the field] |
+| `--burned` | Path | none | burned areas for the fire inputs: a polygon layer with a year field (--burned-field), or a folder of zipped burned-area layers, one per period (ardida_<period>.zip) |
+| `--burned-field` | str | none | field of --burned with the year of each fire |
+| `--dem` | str | `""` | terrain model for the terrain inputs: copernicus (Copernicus DEM GLO-30, read online) or a raster file [default: the model's, when it is copernicus] |
 | `--json-out` | Path | none | write the outputs, a short summary, the warnings and the limits of the run as JSON |
 | `--force` | flag | off | with --run-dir: forget what the run folder kept of earlier runs and start again |
 
@@ -825,7 +843,11 @@ workspace is set (sfe config set), and any later map of those cells and
 that year reads them from there. The result is a prediction that has not
 been checked at the target location. With --run-dir, an --aoi map that
 finished with the same values is kept, not made again, and one that
-stopped resumes at the tiles it had not done.
+stopped resumes at the tiles it had not done. A model folder with context
+inputs (sfe map train --inputs) maps a study area only. It names its
+sources without the folders of the computer that trained it: give again
+those it reads, --forest, --burned and a --dem file; the Copernicus DEM
+and the tables of the package need nothing.
 
 | Argument or option | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -841,6 +863,13 @@ stopped resumes at the tiles it had not done.
 | `--max-train-cells` | int | `6000` | cells per training landscape; 0 for all |
 | `--aoi` | Path | none | polygon layer of the study area (GeoPackage, shapefile, file geodatabase); or give --bbox |
 | `--aoi-layer` | str | none | layer of --aoi [default: the first] |
+| `--forest` | Path | none | model with forest-type inputs: the forest-type polygon layer it was trained with |
+| `--forest-layer` | str | none | layer of --forest [default: the first] |
+| `--forest-field` | str | none | field of --forest with the forest types |
+| `--forest-table` | Path | none | CSV value,hazard_type[,label] from the field's values to hazard types (sfe map forest-table writes one) |
+| `--burned` | Path | none | burned areas for the fire inputs: a polygon layer with a year field (--burned-field), or a folder of zipped burned-area layers, one per period (ardida_<period>.zip) |
+| `--burned-field` | str | none | field of --burned with the year of each fire |
+| `--dem` | str | `""` | terrain model for the terrain inputs: copernicus (Copernicus DEM GLO-30, read online) or a raster file [default: the model's, when it is copernicus] |
 | `--json-out` | Path | none | write the outputs, a short summary, the warnings and the limits of the run as JSON |
 | `--force` | flag | off | with --run-dir: forget what the run folder kept of earlier runs and start again |
 

@@ -10,6 +10,7 @@ argument, so that a value starting with a minus is never read as an option.
 
 from __future__ import annotations
 
+import json
 import os
 from collections.abc import Callable, Mapping
 from functools import partial
@@ -108,6 +109,37 @@ def _forest_options(values: Mapping[str, object],
     """``--forest`` and those of its ``parts`` that are given: its layer, its field, the mapping table."""
     return [_option("forest", values["forest"]),
             *(_option(flag, values[name]) for flag, name in parts if values.get(name))]
+
+
+# the context inputs of the dialog of 2.1 as the package names them (sfe map train --inputs)
+INPUT_BLOCKS = {"study (all five)": "study", "neighbourhood": "ctx", "forest type": "type", "fire history": "fire",
+                "terrain": "terrain", "yearly embeddings": "years"}
+
+
+def _context_options(values: Mapping[str, object], *, inputs: bool) -> list[str]:
+    """``--inputs`` (2.1), ``--burned``, ``--burned-field`` and ``--dem`` of those given."""
+    found = []
+    if inputs:
+        names = landscape_names(values.get("inputs"))
+        unknown = [str(n) for n in names if str(n) not in INPUT_BLOCKS]
+        if unknown:
+            raise ToolError(f"Unknown context input {unknown[0]}; choose from {', '.join(INPUT_BLOCKS)}.")
+        if names:
+            found.append(_option("inputs", ",".join(INPUT_BLOCKS[str(n)] for n in names)))
+    found += [_option(flag, values[name]) for flag, name in (("burned", "burned"), ("burned-field", "burned_field"),
+                                                             ("dem", "dem")) if values.get(name)]
+    return found
+
+
+def model_blocks(model: object) -> list[str]:
+    """The context blocks a model folder records (its ``model.json``); none for a model file or an unreadable one."""
+    path = os.path.join(str(model), "model.json")
+    try:
+        with open(path, encoding="utf-8") as handle:
+            record = json.load(handle)
+        return list(((record.get("inputs") or {}).get("context") or {}).get("blocks") or [])
+    except (OSError, ValueError, AttributeError):
+        return []
 
 
 def _crs_option(epsg: object, what: str) -> list[str]:
@@ -235,7 +267,9 @@ def _predict_call(values: Mapping[str, object], output: str, run: str) -> list[s
     """3.1 and 3.3: ``map predict`` of the exported study area into ``output``, its JSON result in ``run``."""
     predict = ["map", "predict", _option("aoi", values["aoi"]), _option("year", _number(values["year"], "Year")),
                _option("model-file", values["model"]), _option("output", output)]
-    predict += [*_crs_option(values.get("grid_epsg"), "Grid coordinate system"),
+    if values.get("forest") and "type" in model_blocks(values["model"]):  # the forest layer of the model's inputs
+        predict += _forest_options(values)
+    predict += [*_context_options(values, inputs=False), *_crs_option(values.get("grid_epsg"), "Grid coordinate system"),
                 _option("json-out", os.path.join(run, "predict.json"))]
     return _with_force(predict, values)
 
@@ -265,7 +299,7 @@ def _model_calls(key: str, values: Mapping[str, object]) -> list[list[str]]:
     forest = _forest_options(values) if values.get("forest") else []
     if key == "2.2":
         command = ["map", "test", _option("model-file", folder), *common, *forest,
-                   _option("json-out", os.path.join(run, "test.json"))]
+                   *_context_options(values, inputs=False), _option("json-out", os.path.join(run, "test.json"))]
     else:
         names = landscape_names(values.get("landscapes"))
         if not names:
@@ -283,7 +317,8 @@ def _model_calls(key: str, values: Mapping[str, object]) -> list[list[str]]:
             command.append(_option("params", str(values["settings"]).strip()))
         command += [_option("typology", typology),
                     _option("test", "none" if values.get("test") is False else "unseen"),
-                    *forest, _option("output", folder), _option("json-out", os.path.join(run, "train.json"))]
+                    *forest, *_context_options(values, inputs=True), _option("output", folder),
+                    _option("json-out", os.path.join(run, "train.json"))]
     return [_with_force(command, values), _models_call(workspace)]
 
 

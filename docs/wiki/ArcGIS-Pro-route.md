@@ -62,6 +62,12 @@ ArcGIS Pro asks "Allow this toolbox code to run?" the first time: answer Yes.
 
    ![The dialog of 2.1 Train a Model](../figures/toolbox_21_train.png)
 
+   For the model the study retained, choose the family temporal and, under
+   Context inputs, study; give the forest layer (Forest layer group) and
+   the burned areas. 3.1 and 3.3 read the same inputs for the map: give
+   them the same forest layer and burned areas, since a model folder names
+   its sources without the folders of the computer that trained it.
+
 7. **3.2 Make Forest-Type Mapping Table.** Give the forest layer and the
    field that names its types, then fill the column `hazard_type` of the
    CSV (step 7 of [A first map on the command line](Command-line-route.md)). A forest layer with a ready-made table in the

@@ -44,6 +44,7 @@ from ..methods.stats import (
     regression_scores,
 )
 from ..methods.validation import BUFFER_M, block_labels, far_from
+from .context_inputs import make_estimator
 
 SCHEMA = 1
 MIN_LANDSCAPES = 3
@@ -239,7 +240,7 @@ def unseen_test(
         dropped = data.loc[others & ~keep, "landscape"].value_counts()
         left_out = {n: int(dropped[n]) for n in names if n in dropped.index}
         train = cap_per_landscape(data[keep], cap, seed=TRAINING_SAMPLE_SEED)
-        estimator = family.make(settings, device=device, threads=threads)
+        estimator = make_estimator(family, settings, device=device, threads=threads, features=features)
         estimator.fit(train[list(features)].to_numpy(float), train[list(CONTINUOUS_TARGETS)].to_numpy(float),
                       train[TYPE_TARGET].to_numpy(), progress=lambda done: None, cancelled=cancelled)
         for name in tested:

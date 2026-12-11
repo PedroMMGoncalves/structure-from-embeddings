@@ -242,7 +242,7 @@ def test_the_dialogs_fill_the_defaults_that_follow_and_check_the_name(pyt, tmp_p
     spec = tools.TOOLS["1.3"]
     values = {"name": None, "folder": str(tmp_path / "My Clouds"), "recursive": True, "crs": None, "year": None,
               "ground": "2", "exclude": "7,18"}
-    parameters = [_Parameter(p.name, values[p.name]) for p in spec.parameters]
+    parameters = [_Parameter(p.name, values.get(p.name)) for p in spec.parameters]
     by_name = {p.name: p for p in parameters}
     pyt._update(pyt.tools.TOOLS["1.3"], parameters)
     assert by_name["name"].value == "my-clouds"

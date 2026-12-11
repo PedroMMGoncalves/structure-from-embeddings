@@ -2,8 +2,10 @@
 
 ``train_folder`` chooses the family (``auto``: ``methods.families.registry``),
 checks its settings and device, reads the training landscapes, gives their
-cells the types of the chosen typology (``data.typology``), caps the cells
-per landscape, fits the estimator, writes the folder (``maps.model_folder``),
+cells the types of the chosen typology (``data.typology``), adds the context
+inputs asked for (``maps.context_inputs``: neighbourhood, forest type, fire
+history, terrain, yearly embeddings), caps the cells per landscape, fits
+the estimator, writes the folder (``maps.model_folder``),
 runs the unseen-landscape test (``maps.test``) unless it is turned off or
 impossible, and writes the card (``maps.card``). ``retest_folder`` runs the
 test again on a model folder. A model is never refused for lacking a test.
@@ -25,6 +27,16 @@ import pandas as pd
 from ..base.errors import ConfigError, DataError
 from ..base.files import read_json
 from ..base.manifest import sha256_file
+from ..data.context import (
+    ContextSources,
+    ForestSource,
+    check_sources,
+    context_record,
+    parse_blocks,
+    source_warnings,
+    sources_from_record,
+)
+from ..data.dem import COPERNICUS
 from ..data.embeddings import embedding_columns
 from ..data.landscapes import Landscape
 from ..data.loading import load_landscapes
@@ -41,6 +53,7 @@ from ..data.typology import (
 )
 from ..methods.families.base import Family, parse_settings
 from .card import card_record, summary, write_card
+from .context_inputs import add_landscape_context, check_family, embedding_part, make_estimator
 from .model_folder import (
     clear_folder,
     embedding_inputs,
@@ -72,6 +85,16 @@ class TrainRequest:
     device: str = "auto"
     threads: int = 1
     command: list[str] = field(default_factory=list)
+    inputs: tuple[str, ...] = ()  # context blocks (data.context.BLOCKS)
+    burned: str | None = None
+    burned_field: str | None = None
+    dem: str = COPERNICUS
+
+    def sources(self) -> ContextSources:
+        """Where the context blocks come from: the forest layer of the test, the burned areas, the DEM."""
+        forest = None if self.forest is None else ForestSource(self.forest.path, self.forest.layer,
+                                                               self.forest.field, self.forest.table)
+        return ContextSources(forest, self.burned, self.burned_field, self.dem)
 
 
 @dataclass
@@ -144,6 +167,9 @@ def plan_training(request: TrainRequest) -> TrainPlan:
     family, chosen, device = choose_family(request.family, request.device)
     with family_errors():
         settings = family.resolve(parse_settings(request.params))
+    blocks = parse_blocks(list(request.inputs))
+    check_family(family, blocks)
+    check_sources(blocks, request.sources())
     return TrainPlan(family, chosen, device, settings)
 
 
@@ -222,12 +248,17 @@ def train_folder(
     typology = resolve_typology(request.typology, data, names)
     data[TYPE_TARGET] = assign_types(typology, data)
     features = embedding_columns(data)
+    blocks = parse_blocks(list(request.inputs))
+    if blocks:
+        progress("training", 0, 4, f"context inputs of {len(training)} landscapes")
+        data, extra = add_landscape_context(data, training, data_root, blocks, request.sources(), features, log)
+        features = [*features, *extra]
     cap = _cap(request.max_train_cells, family)
     cells = cap_per_landscape(data, cap, seed=TRAINING_SAMPLE_SEED)
     log(f"training {family.id} ({chosen}) on {len(cells)} cells from {len(training)} landscape(s), device {device}")
     progress("training", 1, 4, f"fitting {family.id} on {len(cells)} cells")
     with family_errors():
-        estimator = family.make(settings, device=device, threads=request.threads)
+        estimator = make_estimator(family, settings, device=device, threads=request.threads, features=features)
         estimator.fit(cells[features].to_numpy(float), cells[list(CONTINUOUS_TARGETS)].to_numpy(float),
                       cells[TYPE_TARGET].to_numpy(),
                       progress=lambda done: progress("fit", int(round(100 * done)), 100, family.id),
@@ -262,7 +293,7 @@ def train_folder(
         "family": {"id": family.id, "label": family.label, "chosen": chosen, "saved_as": family.saved_as,
                    "alias_of": family.alias_of},
         "settings": {name: {"value": value, "default": value == defaults[name]} for name, value in settings.items()},
-        "inputs": embedding_inputs(features),
+        "inputs": {**embedding_inputs(features), "context": context_record(blocks, request.sources())},
         "targets": {"continuous": list(CONTINUOUS_TARGETS), "classes": TYPE_TARGET},
         "typology": {"id": typology["id"], "sha256": typology["sha256"], "source": typology["source"]["kind"],
                      "classes": [{"code": c["code"], "name": c["name"]} for c in typology["classes"]]},
@@ -325,11 +356,16 @@ def retest_folder(
     device_setting: str = "auto",
     threads: int = 1,
     forest: ForestInputs | None = None,
+    sources: ContextSources | None = None,
     command: Sequence[str] = (),
     progress: Progress = lambda phase, done, total, message: None,
     cancelled: Callable[[], bool] = lambda: False,
 ) -> TrainResult:
-    """Run the unseen-landscape test of a model folder again, on the landscapes it was trained on."""
+    """Run the unseen-landscape test of a model folder again, on the landscapes it was trained on.
+
+    A model with context inputs reads them again, from ``sources`` where given, else from those its record
+    names (``data.context.sources_from_record``).
+    """
     from ..methods.families.registry import family as family_of  # noqa: PLC0415
 
     folder, data_root = Path(folder), Path(data_root)
@@ -359,6 +395,14 @@ def retest_folder(
     data = load_landscapes(training, data_root)
     data[TYPE_TARGET] = assign_types(typology, data)
     features = list(record["inputs"]["columns"])
+    context = record["inputs"].get("context")
+    if context:
+        used = sources_from_record(context, sources)
+        check_sources(context["blocks"], used)
+        warnings += source_warnings(context, used)
+        progress("unseen test", 0, 1, f"context inputs of {len(training)} landscapes")
+        data, _extra = add_landscape_context(data, training, data_root, context["blocks"], used,
+                                             embedding_part(features))
     lacking = [c for c in features if c not in data.columns]
     if lacking:
         raise DataError(f"the tables lack {len(lacking)} input column(s) of the model, e.g. {lacking[0]}")

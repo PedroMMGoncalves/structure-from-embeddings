@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import contextlib
 import hashlib
+import json
 import shutil
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field
@@ -38,6 +39,7 @@ import numpy as np
 from ..base.errors import Cancelled, ConfigError, DataError, MissingDependencyError
 from ..base.files import atomic_path, read_json, write_json_atomic
 from ..base.manifest import package_version, sha256_file
+from ..base.portable import portable
 from ..data.embeddings import ALPHAEARTH_COLUMNS, TESSERA_COLUMNS, TESSERA_STORE
 from ..data.targets import CONTINUOUS_TARGETS, TYPE_TARGET
 from ..data.typology import TYPOLOGY_FILE, class_names, read_typology
@@ -93,8 +95,13 @@ def embedding_inputs(features: list[str]) -> dict[str, Any]:
 
 def check_inputs(record: Mapping[str, Any], where: str) -> list[str]:
     """The input columns of a model; ConfigError (exit 2) when this version cannot read some of them."""
+    from ..data.context import known_columns  # noqa: PLC0415
+
     columns = list(record["inputs"]["columns"])
+    embedding = [c for c in columns if c in ALPHAEARTH_COLUMNS or c in TESSERA_COLUMNS]
     readable = {*ALPHAEARTH_COLUMNS, *TESSERA_COLUMNS}
+    if record["inputs"].get("context"):
+        readable |= known_columns(embedding)
     unknown = [c for c in columns if c not in readable]
     if unknown:
         raise ConfigError(f"{where} was trained on inputs this version does not read: {', '.join(unknown[:8])}"
@@ -177,6 +184,7 @@ class FolderModel(TrainedModel):
     record: dict[str, Any] = field(default_factory=dict)
     typology: dict[str, Any] = field(default_factory=dict)
     test: dict[str, Any] | None = None
+    context: dict[str, Any] | None = None  # the context inputs of the model (data.context.context_record)
 
     def type_names(self) -> dict[int, str]:
         """The legend of the model's typology (the same for every model on that typology)."""
@@ -255,6 +263,7 @@ def load_model_folder(folder: str | Path, *, device: str = "cpu") -> FolderModel
         landscapes=tuple(ls["name"] for ls in record["landscapes"]), cells=int(record["training_cells"]),
         types=types, created=str(record["created"]), version=str(record["versions"]["package"]),
         folder=str(folder), record=record, typology=typology, test=read_test(folder),
+        context=record["inputs"].get("context"),
     )
 
 
@@ -288,10 +297,14 @@ def product_facts(path: str | Path | None) -> tuple[dict[str, Any] | None, list[
 
 
 def write_record(folder: Path, record: dict[str, Any]) -> dict[str, Any]:
-    """Write ``model.json`` with the sha256 of its own content (``sha256``) and return it."""
+    """Write ``model.json`` with the sha256 of its own content (``sha256``) and return it.
+
+    Every absolute path in it is made portable (``base.portable``): the folder can go to another computer
+    without the folders of this one.
+    """
     from ..base.manifest import sha256_json  # noqa: PLC0415
 
-    content = {key: value for key, value in record.items() if key != "sha256"}
+    content = portable({key: value for key, value in record.items() if key != "sha256"})
     sealed = {**content, "sha256": sha256_json(content)}
     write_json_atomic(folder / MODEL_FILE, sealed)
     return sealed
@@ -324,10 +337,15 @@ def staged_manifest(folder: str | Path, name: str, run_folder: str | Path | None
 
 
 def place_manifest(staged: str | Path, folder: str | Path, name: str) -> Path:
-    """Copy the manifest of a run that succeeded into the model folder, through a part file; an attempt file goes."""
+    """Copy the manifest of a run that succeeded into the model folder, its paths made portable, through a part
+    file; an attempt file goes. The run folder keeps the manifest as written, with the paths of this computer."""
     staged, target = Path(staged), Path(folder) / name
+    manifest = read_json(staged)
     with atomic_path(target) as part:
-        shutil.copyfile(staged, part)
+        if manifest is None:
+            shutil.copyfile(staged, part)
+        else:
+            part.write_text(json.dumps(portable(manifest), indent=2, sort_keys=True, default=str), encoding="utf-8")
     if staged.name == ATTEMPT_MANIFESTS[name]:
         staged.unlink(missing_ok=True)
     return target
@@ -339,7 +357,7 @@ def write_test(folder: Path, test: Mapping[str, Any] | None) -> Path | None:
     if test is None:
         path.unlink(missing_ok=True)
         return None
-    write_json_atomic(path, dict(test))
+    write_json_atomic(path, portable(dict(test)))
     return path
 
 

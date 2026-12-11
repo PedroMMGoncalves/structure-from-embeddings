@@ -21,7 +21,12 @@ YEARS = tuple(range(2017, 2026))  # the embedding years until tool 0.1 has writt
 COVER_CUT = 0.5  # copies of the defaults of `sfe map hazard`, tested equal to the package's
 HEIGHT_CUT = 8.0
 ADVANCED = "Advanced"  # the categories of the dialogs, after the parameters every run needs
-HAZARD_TEST = "Hazard test (optional)"
+FOREST_INPUTS = "Forest layer: hazard test and forest-type inputs (optional)"
+CONTEXT = "Context inputs (optional)"
+# the context inputs of 2.1 in the words of its dialog (the package's blocks: ctx, type, fire, terrain, years)
+INPUT_CHOICES = ("study (all five)", "neighbourhood", "forest type", "fire history", "terrain", "yearly embeddings")
+BURNED_TYPES = ("GPFeatureLayer", "DEFolder")  # a burned-area layer with a year field, or the folder of ICNF layers
+DEM_FILES = ("tif", "tiff", "vrt", "img")
 FOREST_FILTER = "Forest filter (optional)"
 INCOMPLETE_HEADERS = "When the file headers are incomplete"
 VALUE_LIST_TYPES = ("GPString", "GPLong", "GPDouble")  # the Pro types whose filter can be a value list
@@ -109,6 +114,17 @@ def _forest_params(category: str | None = None, *, required: bool = False) -> tu
               field_types=("Text", "Short", "Long"), category=category),
         Param("table", "Mapping table", "DEFile", required=False, file_types=("csv",), category=category),
     )
+
+
+def _context_params(*, inputs: bool) -> tuple[Param, ...]:
+    """The context inputs of 2.1 (which blocks, burned areas, terrain model), or the sources a map may replace."""
+    found = (Param("inputs", "Context inputs", "GPString", required=False, multivalue=True, values=INPUT_CHOICES,
+                   category=CONTEXT),) if inputs else ()
+    return (*found,
+            Param("burned", "Burned areas", BURNED_TYPES, required=False, category=CONTEXT),
+            Param("burned_field", "Burned year field", "Field", required=False, depends_on="burned",
+                  field_types=("Short", "Long", "Double", "Text"), category=CONTEXT),
+            Param("dem", "Terrain model", "DEFile", required=False, file_types=DEM_FILES, category=CONTEXT))
 
 
 def _described(does: str, needs: str, writes: str, limits: str = "") -> str:
@@ -293,7 +309,8 @@ _add(Tool(
               enabled_when=("typology", "file")),
         Param("test", "Test on unseen landscapes", "GPBoolean", required=False, default=True),
         Param("output", "Output model", "DEFolder", direction="Output"),
-        *_forest_params(HAZARD_TEST),
+        *_forest_params(FOREST_INPUTS),
+        *_context_params(inputs=True),
         Param("settings", "Model settings", "GPString", required=False, category=ADVANCED),
     ),
 ))
@@ -313,7 +330,8 @@ _add(Tool(
     description=TEST_HELP,
     parameters=(
         Param("model", "Model", "DEFolder"),
-        *_forest_params(HAZARD_TEST),
+        *_forest_params(FOREST_INPUTS),
+        *_context_params(inputs=False),
     ),
 ))
 
@@ -338,6 +356,8 @@ _add(Tool(
         Param("model", "Model", MODEL_TYPES),
         Param("output", "Output structure raster", "DEFile", required=False, direction="Output",
               file_types=RASTER_FILE),
+        *_forest_params(CONTEXT),
+        *_context_params(inputs=False),
         Param("grid_crs", "Grid coordinate system", "GPCoordinateSystem", required=False, category=ADVANCED),
     ),
 ))
@@ -396,6 +416,7 @@ _add(Tool(
         Param("output", "Output hazard raster", "DEFile", required=False, direction="Output",
               file_types=RASTER_FILE),
         Param("sheet", "Map sheet", "GPBoolean", required=False, default=True),
+        *_context_params(inputs=False),
         Param("cover_cut", "Cover threshold (0-1)", "GPDouble", default=COVER_CUT, category=ADVANCED),
         Param("height_cut", "Height threshold (m)", "GPDouble", default=HEIGHT_CUT, category=ADVANCED),
         Param("grid_crs", "Grid coordinate system", "GPCoordinateSystem", required=False, category=ADVANCED),

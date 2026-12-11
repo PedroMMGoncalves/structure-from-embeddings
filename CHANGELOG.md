@@ -1,5 +1,36 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- The model the study retained in the program: `sfe map train --model
+  temporal --inputs study` trains the temporal network over the yearly
+  embeddings, with the neighbourhood, the forest type, the fire history and
+  the terrain beside the embeddings, as a model folder; `sfe map test` tests
+  it and `sfe map predict --aoi` maps it, reading the same inputs for each
+  tile. The terrain of training and maps comes from one DEM, the Copernicus
+  DEM GLO-30 unless `--dem` gives another; the burned areas from `--burned`
+  (a layer with a year field, or the ICNF folder); the forest types from
+  the forest layer of `--forest`. The other families take the same context
+  inputs without the yearly block. [METHOD.md](docs/METHOD.md) lists where
+  the program differs from the study.
+- Toolbox: 2.1 Train a Model asks for the context inputs, the burned areas
+  and the terrain model; 2.2, 3.1 and 3.3 take the forest layer, the burned
+  areas and the terrain model that a model with context inputs reads.
+
+### Changed
+
+- A model folder records no absolute path of the computer that trained it:
+  `model.json`, `test.json`, the card and the manifests in it name a file of
+  the package by its place in the package and any other file by its name,
+  beside the sha256 they already kept. The run folder keeps the full paths.
+  A model with context inputs is therefore given its sources again
+  (`--forest`, `--burned`, a `--dem` file) by `sfe map test` and `sfe map
+  predict`; the Copernicus DEM and the tables of the package need nothing.
+  A forest-type table other than the one the model was trained with (by
+  its sha256) gives a warning.
+
 ## 0.3.0 (2026-12-10)
 
 The licence changes from Apache-2.0 to the GNU General Public License,

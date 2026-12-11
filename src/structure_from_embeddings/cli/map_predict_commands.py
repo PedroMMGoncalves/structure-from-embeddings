@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import typer
 
@@ -11,7 +12,12 @@ from ..base.errors import ConfigError, MissingDependencyError
 from ..data.landscapes import choose, load_registry
 from ..data.tables import refuse_other_cell_size
 from .common import (
+    BURNED_FIELD_OPTION,
+    BURNED_OPTION,
     DATA_ROOT_OPTION,
+    DEM_HELP,
+    FOREST_FIELD_HELP,
+    FOREST_TABLE_HELP,
     JSON_OUT_OPTION,
     REGISTRY_OPTION,
     RESTART_OPTION,
@@ -25,6 +31,9 @@ from .common import (
     write_json_out,
 )
 from .groups import map_app
+
+if TYPE_CHECKING:
+    from ..data.context import ContextSources
 
 
 @map_app.command("predict")
@@ -52,6 +61,14 @@ def predict(
         None, "--aoi", help="polygon layer of the study area (GeoPackage, shapefile, file geodatabase); or give --bbox"
     ),
     aoi_layer: str | None = typer.Option(None, "--aoi-layer", help="layer of --aoi [default: the first]"),
+    forest: Path | None = typer.Option(None, "--forest", help="model with forest-type inputs: the forest-type "
+                                                              "polygon layer it was trained with"),
+    forest_layer: str | None = typer.Option(None, "--forest-layer", help="layer of --forest [default: the first]"),
+    forest_field: str | None = typer.Option(None, "--forest-field", help=FOREST_FIELD_HELP),
+    forest_table: Path | None = typer.Option(None, "--forest-table", help=FOREST_TABLE_HELP),
+    burned: Path | None = BURNED_OPTION,
+    burned_field: str | None = BURNED_FIELD_OPTION,
+    dem: str = typer.Option("", "--dem", help=DEM_HELP + " [default: the model's, when it is copernicus]"),
     json_out: Path | None = JSON_OUT_OPTION,
     force: bool = RESTART_OPTION,
 ) -> None:
@@ -67,16 +84,23 @@ def predict(
     that year reads them from there. The result is a prediction that has not
     been checked at the target location. With --run-dir, an --aoi map that
     finished with the same values is kept, not made again, and one that
-    stopped resumes at the tiles it had not done.
+    stopped resumes at the tiles it had not done. A model folder with context
+    inputs (sfe map train --inputs) maps a study area only. It names its
+    sources without the folders of the computer that trained it: give again
+    those it reads, --forest, --burned and a --dem file; the Copernicus DEM
+    and the tables of the package need nothing.
     """
     if (bbox is None) == (aoi is None):
         raise ConfigError("give --bbox or --aoi, one of the two")
+    context = _context_sources(forest, forest_layer, forest_field, forest_table, burned, burned_field, dem)
+    if aoi is None and context is not None:
+        raise ConfigError("--forest, --burned and --dem go with a model with context inputs, which maps --aoi")
     if aoi is not None:
         given = ctx.get_parameter_source("crs")
         _predict_area(
             aoi=aoi, aoi_layer=aoi_layer, crs=None if given is not None and given.name == "DEFAULT" else crs,
             year=year, output=output, model_file=model_file, train_on=train_on, model=model, registry=registry,
-            data_root=data_root, max_train_cells=max_train_cells, json_out=json_out, force=force,
+            data_root=data_root, max_train_cells=max_train_cells, json_out=json_out, force=force, context=context,
         )
         return
     from ..base.runs import open_run
@@ -136,6 +160,15 @@ def predict(
     write_json_out(json_out, command="map predict", outputs=outputs, summary=[f"wrote {written}"])
 
 
+def _context_sources(forest: Path | None, forest_layer: str | None, forest_field: str | None,
+                     forest_table: Path | None, burned: Path | None, burned_field: str | None,
+                     dem: str) -> ContextSources | None:
+    """The context sources given to a model with context inputs (None when none is given)."""
+    from .model_commands import context_sources, forest_inputs
+
+    return context_sources(forest_inputs(forest, forest_layer, forest_field, forest_table), burned, burned_field, dem)
+
+
 def _map_outputs(written: Path) -> dict[str, Path]:
     """The files of a structure map that exist: the map, its sidecar, the types raster and the quicklook."""
     found = {"map": written, "sidecar": written.with_suffix(".json"),
@@ -158,6 +191,7 @@ def _predict_area(
     max_train_cells: int,
     json_out: Path | None,
     force: bool = False,
+    context: ContextSources | None = None,
 ) -> None:
     """``sfe map predict --aoi``: the study area read, laid on its grid and mapped tile by tile (``crs`` None: auto).
 
@@ -172,20 +206,25 @@ def _predict_area(
     from ..base.settings import load_run_settings
     from ..catalog.coverage import area_grid_for
     from ..catalog.providers import configured_providers
+    from ..data.context import check_sources, source_warnings, sources_from_record
     from ..data.embedding_cache import EmbeddingCache, cache_root
     from ..data.subsample import TRAINING_SAMPLE_SEED
     from ..data.targets import TYPOLOGY_SEED
     from ..geo.area import area_record, area_warnings, cell_mask, read_area
     from ..maps.area_map import predict_area, preflight
+    from ..maps.context_inputs import context_years
     from ..maps.limits import UNTESTED
     from ..maps.model_file import train_model
-    from ..maps.model_folder import load_trained, model_stamp, product_facts
+    from ..maps.model_folder import load_trained, model_stamp, product_facts, read_model_record
     from ..maps.tiles import area_tiles
 
     arguments = {
         "aoi": aoi, "aoi_layer": aoi_layer, "crs": crs, "year": year, "output": output, "model_file": model_file,
         "train_on": train_on, "model": model, "registry": registry, "data_root": data_root,
         "max_train_cells": max_train_cells, "json_out": json_out,
+        **({} if context is None else {"context": {"forest": None if context.forest is None else str(context.forest.path),
+                                                   "burned": context.burned, "burned_field": context.burned_field,
+                                                   "dem": context.dem}}),
     }
     if year not in EMBEDDING_YEARS:
         years = list(EMBEDDING_YEARS)
@@ -201,6 +240,15 @@ def _predict_area(
     if not mask.any():
         raise ConfigError(f"no cell centre lies inside {area.name}: the study area is smaller than one 40 m cell")
     folder = model_file is not None and model_file.is_dir()  # a model folder is stamped by its records
+    model_context = read_model_record(model_file)["inputs"].get("context") if folder and model_file else None
+    if context is not None and not model_context:
+        raise ConfigError("--forest, --burned and --dem go with a model folder with context inputs (sfe map train "
+                          "--inputs)")
+    given_warnings: list[str] = []
+    if model_context:
+        used = sources_from_record(model_context, context)
+        check_sources(model_context["blocks"], used)
+        given_warnings = source_warnings(model_context, used)
     if replay_finished("map predict", arguments, json_out, force=force,
                        inputs={} if folder else {"model_file": model_file},
                        stamps={"area cells": _cells_stamp(grid, mask),
@@ -210,9 +258,9 @@ def _predict_area(
     root = cache_root(settings.workspace)
     cache = EmbeddingCache(root, grid.cell_m) if root is not None else None
     preflight(grid, mask, area_tiles(grid, mask), year=year, output=output, cache=cache,
-              reserve_gb=settings.disk_reserve_gb)
+              reserve_gb=settings.disk_reserve_gb, years=context_years(model_context, year))
     record = area_record(area, grid, mask)
-    warnings = area_warnings(area, grid)
+    warnings = [*area_warnings(area, grid), *given_warnings]
     training = []
     if model_file is None:
         wanted = comma_list(train_on)
@@ -245,7 +293,8 @@ def _predict_area(
                                   log=typer.echo)
         job.progress("structure map", 2, 4, f"{record['cells_inside']} cells: embeddings and prediction")
         made = predict_area(trained, grid, mask, year, output, area=record, test=test,
-                            model_file=None if model_file is None else str(model_file), log=typer.echo, cache=cache)
+                            model_file=None if model_file is None else str(model_file), log=typer.echo, cache=cache,
+                            sources=context)
         written = made.path
         for text in made.warnings:
             run.warn(text)

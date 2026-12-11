@@ -231,7 +231,7 @@ def test_the_structure_tool_adds_cover_height_and_type(pyt, tmp_path: Path, monk
     spec = tools.TOOLS["3.1"]
     output = tmp_path / "lousa_structure.tif"
     values = {"study_area": "area", "year": 2024, "model": "C:/m.joblib", "output": str(output), "grid_crs": None}
-    module._structure_map(spec, [_Parameter(p.name, values[p.name]) for p in spec.parameters])
+    module._structure_map(spec, [_Parameter(p.name, values.get(p.name)) for p in spec.parameters])
     assert added == [("bands", str(output), "Lousã 2024", True), ("types", str(output), "Lousã 2024 type")]
     request = json.loads((Path(tools.run_folder(str(output))) / "request.json").read_text(encoding="utf-8"))
     assert request["argv"][0][:2] == ["map", "predict"] and ("message", "Done") in shown
@@ -255,7 +255,7 @@ def test_the_hazard_tool_from_a_structure_raster_adds_its_layer_when_the_sheet_f
         script.write_text(STAND_IN.replace("FAILS", fails), encoding="utf-8")
         added.clear()
         shown.clear()
-        module._hazard_from_structure(spec, [_Parameter(p.name, values[p.name]) for p in spec.parameters])
+        module._hazard_from_structure(spec, [_Parameter(p.name, values.get(p.name)) for p in spec.parameters])
 
     execute("map-sheet")
     assert added == [("hazard", str(output), "Arga 2022 structural fire hazard")]  # the structure is not added again

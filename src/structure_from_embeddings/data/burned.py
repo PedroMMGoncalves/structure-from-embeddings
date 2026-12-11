@@ -11,9 +11,10 @@ from the polygons rasterised on a 10 m grid aligned with the cells, and
 ``burned_<period>`` per layer) into the landscape folder or a folder apart.
 
 The table is a predictor, not a target: the fire history of the hazard
-heads (``experiments.hazard_heads.prepare.fire_features``) reads it, taking
-only the years before the survey. It describes past fires as mapped by the
-ICNF and says nothing of fire behaviour.
+heads reads it (``data.context.fire_features``), taking only the years
+before the survey; the context inputs of a model compute the same shares
+from the layers (``data.context.fire_block``). It describes past fires as
+mapped by the ICNF and says nothing of fire behaviour.
 
 Restored during 0.3.0 from the code of the fire-susceptibility test
 (removed before the release); the computation is unchanged, so

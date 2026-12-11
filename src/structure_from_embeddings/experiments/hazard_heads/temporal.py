@@ -209,34 +209,13 @@ def relative(seq: np.ndarray, mask: np.ndarray, flight: np.ndarray) -> tuple[np.
 def make_net(n_ctx: int, spec: Mapping[str, Any]) -> Any:
     """The temporal network: per-year linear embedding 192 -> d plus a learned embedding of the offset to the
     flight year, a transformer encoder over the usable years (key-padding mask), masked mean pooling, then the
-    trunk of the network head on [context, pooled history]."""
-    torch = load_torch()
-    nn = torch.nn
-    d, heads, layers, ff = spec.get("d", 128), spec.get("heads", 4), spec.get("layers", 2), spec.get("ff", 256)
+    trunk of the network head on [context, pooled history]; the network of the ``temporal`` family
+    (``methods.families.temporal_net.build_network``) with three outputs."""
+    from ...methods.families.temporal_net import build_network
 
-    class TemporalNet(nn.Module):  # type: ignore[name-defined,misc]
-        def __init__(self) -> None:
-            super().__init__()
-            self.year = nn.Linear(D, d)
-            self.offset = nn.Embedding(NY, d)  # position p = offset -p (0, -1, ..., -8)
-            layer = nn.TransformerEncoderLayer(d, heads, ff, dropout=0.1, activation="gelu", batch_first=True,
-                                               norm_first=True)
-            self.encoder = nn.TransformerEncoder(layer, layers, enable_nested_tensor=False)
-            self.norm = nn.LayerNorm(d)
-            self.trunk = nn.Sequential(nn.Linear(n_ctx + d, 1024), nn.GELU(), nn.Dropout(0.1), nn.Linear(1024, 1024),
-                                       nn.GELU(), nn.Dropout(0.1), nn.Linear(1024, 512), nn.GELU(), nn.Linear(512, 3))
-
-        def forward(self, seq: Any, valid: Any, ctx: Any) -> Any:
-            seq = torch.where(valid[..., None], seq, torch.zeros((), dtype=seq.dtype, device=seq.device))  # never NaN
-            h = self.year(seq) + self.offset.weight[None]
-            none = ~valid.any(dim=1)
-            pad = ~valid & ~none[:, None]  # a cell without usable years attends to empty tokens; its pooled vector is 0
-            h = self.norm(self.encoder(h, src_key_padding_mask=pad))
-            w = valid.to(h.dtype)[..., None]
-            pooled = (h * w).sum(dim=1) / w.sum(dim=1).clamp_min(1.0)
-            return self.trunk(torch.cat([ctx, pooled], dim=1))
-
-    return TemporalNet()
+    sizes = {"d": spec.get("d", 128), "heads": spec.get("heads", 4), "layers": spec.get("layers", 2),
+             "ff": spec.get("ff", 256)}
+    return build_network(load_torch(), n_ctx, NY, D, 3, sizes)
 
 
 class SequenceReader:

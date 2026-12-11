@@ -178,8 +178,8 @@ def test_map_models_lists_the_families_and_the_folders_newest_first(tmp_path, re
     listed = json.loads((tmp_path / "models.json").read_text(encoding="utf-8"))
     families = [item for item in listed["items"] if item["kind"] == "family"]
     folders = [item for item in listed["items"] if item["kind"] == "model"]
-    assert [f["id"] for f in families] == ["ridge", "rf", "hgb", "xgb", "lgbm", "knn", "mlp", "net", "tabm", "trees",
-                                           "mlp-sk"]
+    assert [f["id"] for f in families] == ["ridge", "rf", "hgb", "xgb", "lgbm", "knn", "mlp", "net", "tabm",
+                                           "temporal", "trees", "mlp-sk"]
     assert [f["id"] for f in families if f["auto"]] == ["hgb"]
     assert {s["name"] for s in families[2]["settings"]} == {"max_iter", "learning_rate", "max_leaf_nodes", "l2"}
     assert [m["name"] for m in folders] == ["b", "a"] and folders[0]["family"] == "knn"
