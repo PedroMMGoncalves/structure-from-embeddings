@@ -17,8 +17,8 @@ those obligations.
 - The sources box of each map sheet lists the sources of that map with
   their licences, as the records state them.
 - To cite the package, use the file `CITATION.cff` at the root of the
-  repository; release 0.3.0 is archived on Zenodo as
-  [doi:10.5281/zenodo.25070547](https://doi.org/10.5281/zenodo.25070547).
+  repository; release 0.4.0 is archived on Zenodo as
+  [doi:10.5281/zenodo.25077326](https://doi.org/10.5281/zenodo.25077326).
 
 The hazard classification is that of:
 

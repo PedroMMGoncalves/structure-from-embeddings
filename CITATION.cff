@@ -15,4 +15,5 @@ keywords:
   - geospatial foundation models
   - embeddings
   - spatial validation
-# Add `doi:` and `date-released:` when the version is archived.
+doi: 10.5281/zenodo.25077326
+date-released: 2026-12-11

@@ -212,8 +212,8 @@ form of an issue are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Citation
 
-If you use the package, cite release 0.3.0, archived on Zenodo as
-[doi:10.5281/zenodo.25070547](https://doi.org/10.5281/zenodo.25070547), with the metadata in [CITATION.cff](CITATION.cff) (on GitHub:
+If you use the package, cite release 0.4.0, archived on Zenodo as
+[doi:10.5281/zenodo.25077326](https://doi.org/10.5281/zenodo.25077326), with the metadata in [CITATION.cff](CITATION.cff) (on GitHub:
 "Cite this repository"), and cite the data sources a map lists on its sheet ([docs/CREDITS.md](docs/CREDITS.md)).
 
 ## Licence and attribution
