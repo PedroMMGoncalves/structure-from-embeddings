@@ -6,7 +6,7 @@ authors:
   - family-names: Gonçalves
     given-names: Pedro
     affiliation: "LNEG - Laboratório Nacional de Energia e Geologia"
-version: 0.3.0
+version: 0.4.0
 license: GPL-3.0-or-later
 repository-code: "https://github.com/PedroMMGoncalves/structure-from-embeddings"
 keywords:
@@ -15,5 +15,4 @@ keywords:
   - geospatial foundation models
   - embeddings
   - spatial validation
-doi: 10.5281/zenodo.25070547
-date-released: 2026-12-10
+# Add `doi:` and `date-released:` when the version is archived.

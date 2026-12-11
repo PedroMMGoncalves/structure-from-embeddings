@@ -41,9 +41,13 @@ def stand_ins(monkeypatch, data):
     return reads
 
 
-def test_the_family_and_the_blocks_go_together(landscapes, data_root) -> None:
+def test_the_temporal_family_needs_the_yearly_block(landscapes, data_root) -> None:
+    pytest.importorskip("torch")
     with pytest.raises(ConfigError, match="temporal family reads the yearly embeddings"):
         plan_training(TrainRequest(family="temporal", inputs=("ctx",)))
+
+
+def test_the_family_and_the_blocks_go_together(landscapes, data_root) -> None:
     with pytest.raises(ConfigError, match="go with the temporal family, not ridge"):
         plan_training(TrainRequest(family="ridge", inputs=("years",)))
     with pytest.raises(ConfigError, match="forest layer"):
