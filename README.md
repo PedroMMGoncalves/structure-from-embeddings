@@ -9,7 +9,7 @@
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Checked with mypy](https://www.mypy-lang.org/static/mypy_badge.svg)](https://mypy-lang.org/)
 [![Status: alpha](https://img.shields.io/badge/status-alpha-orange)](CHANGELOG.md)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25070547.svg)](https://doi.org/10.5281/zenodo.25070547)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25077326.svg)](https://doi.org/10.5281/zenodo.25077326)
 
 **Canopy structure and structural fire hazard maps of any study area and year, from frozen satellite
 embeddings and a model calibrated on airborne LiDAR.**
